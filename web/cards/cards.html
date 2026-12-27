@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title data-en="Card editor · Gwent Live">Редактор карт · Gwent Live</title><link rel="stylesheet" href="./cards.css"><link rel="icon" type="image/png" sizes="512x512" href="./favicon.png"><link rel="apple-touch-icon" href="./favicon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Gwent Live">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./webapp.css">
+</head>
+<body data-page="cards"><header class="editor-brand"><img src="./favicon.png" alt="" width="44" height="44"><h1 data-en="Card editor">Редактор карт</h1><button class="audio-toggle" type="button" aria-pressed="true" data-match-audio data-en="Disable audio">Выключить звук</button></header>
+<details class="catalog-transfers"><summary data-en="Import and export">Импорт и экспорт</summary>
+<div class="transfer-grid"><section class="transfer-imports"><h2 data-en="Import ZIP">Импорт ZIP</h2><div class="pack-kind catalog-import"><h3 data-en="Full catalog">Весь реестр</h3><p data-en="Cards, stats, covers, references and both voice languages. Preview changes before importing.">Карты, характеристики, обложки, эталоны и реплики обоих языков. Перед импортом покажем изменения.</p><label class="upload" role="button" tabindex="0"><span data-en="Choose catalog ZIP">Выбрать ZIP реестра</span><input id="catalog-pack" type="file" accept=".zip,application/zip" disabled></label>
+<section id="catalog-preview" hidden><h3 data-en="Review changes">Проверьте изменения</h3><p id="catalog-preview-summary"></p><ul id="catalog-changes"></ul><div class="catalog-import-actions"><button id="catalog-apply" type="button" data-en="Import catalog">Импортировать реестр</button><button id="catalog-cancel" type="button" class="secondary" data-en="Cancel">Отмена</button></div></section></div><div class="pack-kind">
+  <h3 data-en="Import a reference pack">Импорт пакета эталонов</h3>
+  <p data-en="Choose a Gwent reference ZIP to add recognition photos to matching card IDs. The pack keeps the existing rules, covers and voices.">Выберите ZIP-пакет Гвинта, чтобы добавить фото к картам по их ID. Правила, обложки и реплики сохранятся.</p>
+  <label class="upload" role="button" tabindex="0"><span data-en="Choose ZIP file">Выбрать ZIP-файл</span><input id="reference-pack" type="file" accept=".zip,application/zip" disabled></label>
+</div>
+<div class="pack-kind">
+  <h3 data-en="Import artwork suggestions">Импорт пробных изображений</h3>
+  <p data-en="Load an experimental artwork ZIP for the English retail edition. It replaces the previous suggestion pack. The camera offers suggestions on request for unidentified cards and waits for manual confirmation.">Загрузите пробный ZIP для английского настольного издания. Он заменит предыдущий пакет подсказок. Камера предложит варианты по запросу, а карту нужно будет подтвердить вручную.</p>
+  <label class="upload" role="button" tabindex="0"><span data-en="Choose artwork ZIP">Выбрать ZIP с изображениями</span><input id="artwork-pack" type="file" accept=".zip,application/zip" disabled></label>
+</div>
+<div class="pack-kind">
+  <h3 data-en="Import a voice pack">Импорт пакета реплик</h3>
+  <p data-en="Choose a Gwent voice ZIP. The language comes from the pack. New clips are added to the existing voices for that language.">Выберите ZIP-пакет реплик Гвинта. Язык указан в пакете. Новые реплики добавятся к уже сохранённым для этого языка.</p>
+  <label class="upload" role="button" tabindex="0"><span data-en="Choose voice ZIP">Выбрать ZIP с репликами</span><input id="voice-pack" type="file" accept=".zip,application/zip" disabled></label>
+</div>
+</section>
+<section class="transfer-export"><h2 data-en="Export ZIP">Экспорт ZIP</h2>
+<label><span data-en="What to export">Что экспортировать</span><select id="export-kind"><option value="catalog" data-en="Full catalog · all cards and media">Весь реестр · все карты и медиа</option><option value="references" data-en="References · selected deck">Эталоны · выбранная колода</option><option value="voices-en" data-en="Voice lines · English">Реплики · English</option><option value="voices-ru" data-en="Voice lines · Russian">Реплики · Русский</option></select></label>
+<button id="export-pack" type="button" disabled data-en="Download ZIP">Скачать ZIP</button>
+<p id="export-scope" data-en="All cards, stats, descriptions, abilities, covers, references and RU/EN voices. Includes disabled references and every deck. New cards are created by ID; existing cards can be updated after preview. Match and camera setup are not included.">Все карты, характеристики, описания, способности, обложки, эталоны и реплики RU/EN. Включает все колоды и выключенные эталоны. Новые карты создаются по ID, существующие обновляются после предпросмотра. Партия и настройка камеры не входят.</p>
+</section></div><p id="transfer-status" role="status" aria-live="polite"></p></details>
+<main><aside><div class="list-head"><h2><span data-en="Shared catalog">Общий реестр</span> <span id="count"></span></h2><button id="new" type="button" data-en="+ New card">+ Новая карта</button></div><input id="search" type="search" placeholder="Название или фракция" aria-label="Поиск карт" data-en-placeholder="Name or faction" data-en-label="Find cards"><div id="card-list" role="navigation" aria-label="Карты" data-en-label="Cards"></div></aside>
+<section><p id="status" role="status" aria-live="polite" data-en="Connecting to server…">Подключение к серверу…</p><p id="index-status"></p>
+<form id="editor"><div class="form-head"><h2 id="title" data-en="Choose a card">Выберите карту</h2><button id="save" type="submit" data-en="Save card">Сохранить карту</button></div>
+<fieldset id="fields" disabled><legend data-en="Card details">Характеристики</legend><div class="grid">
+<label><span data-en="Card name">Название</span><input name="name" required maxlength="160"></label><label><span data-en="Permanent ID">Постоянный ID</span><input name="id" required maxlength="160"><small data-en="This permanent English ID links the card to its references and stays fixed after creation.">ID связывает карту с эталонами и игрой; после создания не меняется.</small></label>
+<label><span data-en="Faction">Фракция</span><input name="faction" list="factions" maxlength="80"><datalist id="factions"><option>Нейтралитет</option><option>Нильфгаард</option><option>Королевства Севера</option><option>Чудовища</option><option>Скоя’таэли</option><option>Скеллиге</option><option>Специальные</option></datalist></label>
+<label><span data-en="Type">Тип</span><select name="type"><option value="unit" data-en="Unit">Отряд</option><option value="special" data-en="Special">Специальная</option><option value="weather" data-en="Weather">Погода</option><option value="leader" data-en="Leader">Лидер</option></select></label>
+<label><span data-en="Strength">Сила</span><input name="power" type="number" min="0" max="999" step="1" required></label><label><span data-en="Default row">Основной ряд</span><select name="row"><option value="melee" data-en="Close combat">Рукопашный</option><option value="ranged" data-en="Ranged">Дальнобойный</option><option value="siege" data-en="Siege">Осадный</option></select></label>
+</div><div class="toggles"><label><input name="hero" type="checkbox"> <span data-en="Hero">Герой</span></label><label><input name="agile" type="checkbox"> <span data-en="Agile (two rows)">Проворство (два ряда)</span></label><label><input name="recognitionEnabled" type="checkbox"> <span data-en="Recognize with camera">Распознавать камерой</span></label></div>
+<label><span data-en="Description or ability text">Описание / текст способности</span><textarea name="description" rows="5" maxlength="6000"></textarea></label>
+<p id="english-description" hidden></p>
+<div class="notice" data-en="Choose supported abilities below. Base leaders use their card ID. Custom leader descriptions still use the legacy wording for supported effects. Additional mechanics require changes to the game rules.">Выберите поддерживаемые способности ниже. Для базовых лидеров эффект определяется по ID карты. Изменённые описания лидеров по-прежнему используют существующие формулировки. Новые механики требуют изменения правил программы.</div>
+<h3 data-en="Abilities">Способности</h3><div id="abilities" class="toggles"></div><h3 data-en="Weather effect">Погодный эффект</h3><div id="weather" class="toggles"></div><small data-en="Set the effect explicitly when editing a weather card.">Для погодных карт выберите эффект явно; название можно изменить.</small>
+<section class="media-section"><h3 data-en="In-game cover">Обложка в игре</h3><p data-en="The cover appears in the game. Reference photos are uploaded separately. JPG, PNG or WebP, up to 12 MB.">Отдельно от эталонов распознавания. JPG, PNG или WebP, до 12 МБ.</p><label class="upload"><span data-en="Upload cover">Загрузить обложку</span><input id="cover-upload" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="covers" class="media-grid"></div></section>
+<section class="media-section"><h3><span data-en="Recognition photos">Фото-эталоны распознавания</span> <span id="reference-count"></span></h3><p data-en="Up to 32 photos per card. Keep the whole card in frame, close up, with minimal glare and background. You can add photos taken in different lighting. The camera handles upside-down cards.">До 32 фото на карту. Снимайте карту целиком, крупно, без бликов и лишнего фона. Можно добавить несколько вариантов освещения. Перевёрнутые копии не обязательны.</p><label class="upload"><span data-en="Add photos">Добавить фото</span><input id="reference-upload" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="references" class="media-grid"></div></section>
+<section class="media-section"><h3><span data-en="Voice lines">Реплики</span> <span id="voice-count"></span></h3><label><span data-en="Voice language">Язык реплик</span> <select id="voice-edit-language"><option value="en">English</option><option value="ru" data-en="Russian">Русский</option></select></label><p data-en="Up to 30 MP3 or WAV files per language, up to 12 MB each. The game chooses a random voice line when the card is played. Ability and unit effects play separately.">MP3 или WAV, до 12 МБ на файл, до 30 реплик на язык. При выкладывании выбирается случайная реплика. Звуки типа отряда и способностей остаются отдельными эффектами на странице игры.</p><label class="upload"><span data-en="Add voice lines">Добавить реплики</span><input id="voice-upload" type="file" accept="audio/mpeg,audio/wav,.mp3,.wav" multiple></label><div id="voices"></div></section>
+</fieldset><div class="bottom"><button id="save-bottom" type="submit" data-en="Save card">Сохранить карту</button><button id="reload" type="button" class="secondary" data-en="Reload catalog">Перезагрузить реестр</button><button id="retry-index" type="button" class="secondary" data-en="Rebuild recognition index">Пересобрать распознавание</button></div></form>
+</section></main>
+    <nav class="app-nav" aria-label="Разделы Гвинта" data-en-label="Gwent pages">
+      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-en="Game">Игра</span></a>
+      <a href="./camera.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-en="Camera">Камера</span></a>
+      <a href="./players.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-en="Players">Игроки</span></a>
+      <a href="./cards.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-en="Cards">Карты</span></a>
+      <a href="./settings.html?from=cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-en="Settings">Настройки</span></a>
+    </nav>
+    <section id="cards-notice" class="editor-feedback" hidden aria-label="Уведомление редактора" data-en-label="Editor notification">
+      <div class="editor-feedback-head"><strong id="cards-notice-title"></strong><button id="cards-notice-close" type="button" class="secondary" aria-label="Закрыть уведомление" data-en-label="Dismiss notification">×</button></div>
+      <p id="cards-notice-message" role="status" aria-live="polite" aria-atomic="true" tabindex="0"></p>
+      <button id="cards-notice-action" type="button" hidden></button><small id="cards-notice-pending" hidden></small>
+    </section>
+    <dialog id="unsaved-dialog" class="editor-dialog" aria-labelledby="unsaved-title" aria-describedby="unsaved-description">
+      <h2 id="unsaved-title" data-en="Save your card changes?">Сохранить изменения карты?</h2>
+      <p id="unsaved-description" data-en="The card details and media attachments have unsaved changes. Save them before continuing, or continue without saving.">Характеристики или прикреплённые файлы карты изменены. Сохраните их перед продолжением или продолжите без сохранения.</p>
+      <p id="unsaved-error" role="alert" hidden></p>
+      <div class="editor-dialog-actions">
+        <button id="unsaved-save" type="button" data-en="Save and continue">Сохранить и продолжить</button>
+        <button id="unsaved-discard" type="button" class="secondary" data-en="Continue without saving">Продолжить без сохранения</button>
+        <button id="unsaved-stay" type="button" class="secondary" autofocus data-en="Stay here">Остаться</button>
+      </div>
+    </dialog>
+    <script src="./card-ids.js"></script>
+    <script src="./catalog-en.js"></script>
+    <script src="./locale.js"></script>
+    <script src="./field-layouts.js"></script>
+    <script src="./preferences.js"></script>
+    <script src="./card-audio.js"></script>
+    <script src="./pack-client.js"></script>
+    <script src="./cards.js"></script>
+    <script src="./webapp.js" defer></script>
+</body></html>

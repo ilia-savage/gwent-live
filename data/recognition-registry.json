@@ -1,0 +1,3931 @@
+[
+  {
+    "id": "mysterious-elf-neutral",
+    "name": "Таинственный эльф",
+    "power": 0,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [
+      "spy"
+    ],
+    "hero": true,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/67.png",
+      "https://duskworld.ru/images/witcher3/gwent/67a.png"
+    ],
+    "images": [
+      "data/reference-images/таинственный-эльф-нейтралитет-0.png",
+      "data/reference-images/таинственный-эльф-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "yennefer-of-vengerberg-neutral",
+    "name": "Йеннифер из Венгерберга",
+    "power": 7,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [
+      "medic"
+    ],
+    "hero": true,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/54.png",
+      "https://duskworld.ru/images/witcher3/gwent/54a.png"
+    ],
+    "images": [
+      "data/reference-images/йеннифер-из-венгерберга-нейтралитет-0.png",
+      "data/reference-images/йеннифер-из-венгерберга-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "triss-merigold-neutral",
+    "name": "Трисс Меригольд",
+    "power": 7,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/55.png",
+      "https://duskworld.ru/images/witcher3/gwent/55a.png"
+    ],
+    "images": [
+      "data/reference-images/трисс-меригольд-нейтралитет-0.png",
+      "data/reference-images/трисс-меригольд-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "geralt-of-rivia-neutral",
+    "name": "Геральт из Ривии",
+    "power": 15,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/137.png",
+      "https://duskworld.ru/images/witcher3/gwent/137a.png"
+    ],
+    "images": [
+      "data/reference-images/геральт-из-ривии-нейтралитет-0.png",
+      "data/reference-images/геральт-из-ривии-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "cirilla-fiona-elen-riannon-neutral",
+    "name": "Цирилла",
+    "power": 15,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/58.png",
+      "https://duskworld.ru/images/witcher3/gwent/58a.png"
+    ],
+    "images": [
+      "data/reference-images/цирилла-нейтралитет-0.png",
+      "data/reference-images/цирилла-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "letho-of-gulet-nilfgaard",
+    "name": "Лето из Гулеты",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/34.png"
+    ],
+    "images": [
+      "data/reference-images/лето-из-гулеты-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "menno-coehoorn-nilfgaard",
+    "name": "Менно Коегоорн",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [
+      "medic"
+    ],
+    "hero": true,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/35.png"
+    ],
+    "images": [
+      "data/reference-images/менно-коегоорн-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "morvran-voorhis-nilfgaard",
+    "name": "Морвран Воорхис",
+    "power": 10,
+    "row": "siege",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/57.png"
+    ],
+    "images": [
+      "data/reference-images/морвран-воорхис-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "tibor-eggebracht-nilfgaard",
+    "name": "Тибор Эггебрахт",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/56.png"
+    ],
+    "images": [
+      "data/reference-images/тибор-эггебрахт-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "vernon-roche-northern-realms",
+    "name": "Вернон Роше",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/59.png"
+    ],
+    "images": [
+      "data/reference-images/вернон-роше-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "philippa-eilhart-northern-realms",
+    "name": "Филиппа Эйльхарт",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/127.png"
+    ],
+    "images": [
+      "data/reference-images/филиппа-эйльхарт-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "esterad-thyssen-northern-realms",
+    "name": "Эстерад Тиссен",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/60.png"
+    ],
+    "images": [
+      "data/reference-images/эстерад-тиссен-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "john-natalis-northern-realms",
+    "name": "Ян Наталис",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/126.png"
+    ],
+    "images": [
+      "data/reference-images/ян-наталис-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "isengrim-faoiltiarna-scoiatael",
+    "name": "Изенгрим Фаоильтиарна",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [
+      "morale"
+    ],
+    "hero": true,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/69.png"
+    ],
+    "images": [
+      "data/reference-images/изенгрим-фаоильтиарна-специальные-0.png"
+    ]
+  },
+  {
+    "id": "iorveth-scoiatael",
+    "name": "Иорвет",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/145.png"
+    ],
+    "images": [
+      "data/reference-images/иорвет-специальные-0.png"
+    ]
+  },
+  {
+    "id": "saesenthessis-scoiatael",
+    "name": "Саэсентессис",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/49.png"
+    ],
+    "images": [
+      "data/reference-images/саэсентессис-специальные-0.png"
+    ]
+  },
+  {
+    "id": "eithne-scoiatael",
+    "name": "Эитнэ",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/48.png"
+    ],
+    "images": [
+      "data/reference-images/эитнэ-специальные-0.png"
+    ]
+  },
+  {
+    "id": "kayran-monsters",
+    "name": "Кейран",
+    "power": 8,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [
+      "morale"
+    ],
+    "hero": true,
+    "agile": true,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/62.png"
+    ],
+    "images": [
+      "data/reference-images/кейран-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "draug-monsters",
+    "name": "Драуг",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/95.png"
+    ],
+    "images": [
+      "data/reference-images/драуг-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "imlerith-monsters",
+    "name": "Имлерих",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/136.png"
+    ],
+    "images": [
+      "data/reference-images/имлерих-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "leshen-monsters",
+    "name": "Леший",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/96.png"
+    ],
+    "images": [
+      "data/reference-images/леший-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "ermion-skellige",
+    "name": "Мышовур",
+    "power": 8,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [
+      "mardroeme"
+    ],
+    "hero": true,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Мардрём: Обращает всех Берсерков в ряду в мудведей",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/210.png"
+    ],
+    "images": [
+      "data/reference-images/мышовур-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "cerys-skellige",
+    "name": "Керис",
+    "power": 10,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [
+      "muster"
+    ],
+    "hero": true,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Вызов воительниц: Призывает всех воительниц из колоды и из руки",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/211.png"
+    ],
+    "images": [
+      "data/reference-images/керис-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "hjalmar-skellige",
+    "name": "Хьялмар",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/213.png"
+    ],
+    "images": [
+      "data/reference-images/хьялмар-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "hemdall-skellige",
+    "name": "Хеймдалль",
+    "power": 11,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/186.png"
+    ],
+    "images": [
+      "data/reference-images/хеймдалль-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "dandelion-neutral",
+    "name": "Лютик",
+    "power": 2,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "horn"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Командирский рог: Удваивает силу всех отрядов в своем ряду. В ряду может быть только 1 такая карта.",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/68.png",
+      "https://duskworld.ru/images/witcher3/gwent/68a.png"
+    ],
+    "images": [
+      "data/reference-images/лютик-нейтралитет-0.png",
+      "data/reference-images/лютик-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "zoltan-chivay-neutral",
+    "name": "Золтан Хивай",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/24.png",
+      "https://duskworld.ru/images/witcher3/gwent/24a.png"
+    ],
+    "images": [
+      "data/reference-images/золтан-хивай-нейтралитет-0.png",
+      "data/reference-images/золтан-хивай-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "emiel-regis-rohellec-terzieff-neutral",
+    "name": "Эмиель Регис",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/138.png",
+      "https://duskworld.ru/images/witcher3/gwent/138a.png"
+    ],
+    "images": [
+      "data/reference-images/эмиель-регис-нейтралитет-0.png",
+      "data/reference-images/эмиель-регис-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "vesemir-neutral",
+    "name": "Весемир",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/61.png",
+      "https://duskworld.ru/images/witcher3/gwent/61a.png"
+    ],
+    "images": [
+      "data/reference-images/весемир-нейтралитет-0.png",
+      "data/reference-images/весемир-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "villentretenmerth-neutral",
+    "name": "Виллентретемерт",
+    "power": 7,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "scorch"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Казнь  рукопашная: Уничтожает самй сильный рукопашный отряд (или отряды) вашего врага, если общая сила его рукопашных отрядов равна или превышает 10",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/135.png",
+      "https://duskworld.ru/images/witcher3/gwent/135a.png"
+    ],
+    "images": [
+      "data/reference-images/виллентретемерт-нейтралитет-0.png",
+      "data/reference-images/виллентретемерт-нейтралитет-1.png"
+    ]
+  },
+  {
+    "id": "bovine-defense-force-neutral",
+    "name": "Скотские Вооруженные Силы",
+    "power": 8,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/183.png"
+    ],
+    "images": [
+      "data/reference-images/скотские-вооруженные-силы-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "vreemde-nilfgaard",
+    "name": "Вреемде",
+    "power": 2,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/153.png"
+    ],
+    "images": [
+      "data/reference-images/вреемде-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "nausicaa-cavalry-rider-nilfgaard",
+    "name": "Кавалерия «Наузикаа»",
+    "power": 2,
+    "row": "melee",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/46.png"
+    ],
+    "images": [
+      "data/reference-images/кавалерия-наузикаа-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "impera-brigade-guard-nilfgaard",
+    "name": "Бригада «Импера»",
+    "power": 3,
+    "row": "melee",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/41.png"
+    ],
+    "images": [
+      "data/reference-images/бригада-импера-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "morteisen-nilfgaard",
+    "name": "Мортейзен",
+    "power": 3,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/40.png"
+    ],
+    "images": [
+      "data/reference-images/мортейзен-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "vattier-de-rideaux-nilfgaard",
+    "name": "Ваттье де Ридо",
+    "power": 4,
+    "row": "melee",
+    "ability": "spy",
+    "abilities": [
+      "spy"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/144.png"
+    ],
+    "images": [
+      "data/reference-images/ваттье-де-ридо-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "rainfarn-nilfgaard",
+    "name": "Раинфарн",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/45.png"
+    ],
+    "images": [
+      "data/reference-images/раинфарн-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "young-emissary-nilfgaard",
+    "name": "Молодой посланник",
+    "power": 5,
+    "row": "melee",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/38.png"
+    ],
+    "images": [
+      "data/reference-images/молодой-посланник-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "cahir-mawr-dyffryn-aep-ceallach-nilfgaard",
+    "name": "Кагыр Маур аэп Кеаллах",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/119.png"
+    ],
+    "images": [
+      "data/reference-images/кагыр-маур-аэп-кеаллах-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "shilard-fitz-oesterlen-nilfgaard",
+    "name": "Шилярд Фиц-Остерлен",
+    "power": 7,
+    "row": "melee",
+    "ability": "spy",
+    "abilities": [
+      "spy"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/166.png"
+    ],
+    "images": [
+      "data/reference-images/шилярд-фиц-остерлен-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "stefan-skellen-nilfgaard",
+    "name": "Стефан Скеллен",
+    "power": 9,
+    "row": "melee",
+    "ability": "spy",
+    "abilities": [
+      "spy"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/118.png"
+    ],
+    "images": [
+      "data/reference-images/стефан-скеллен-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "poor-fucking-infantry-northern-realms",
+    "name": "Гребаная пехтура",
+    "power": 1,
+    "row": "melee",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/18.png"
+    ],
+    "images": [
+      "data/reference-images/гребаная-пехтура-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "redanian-foot-soldier-northern-realms",
+    "name": "Реданский пехотинец",
+    "power": 1,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/22.png"
+    ],
+    "images": [
+      "data/reference-images/реданский-пехотинец-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "yarpen-zigrin-northern-realms",
+    "name": "Ярпен Зигрин",
+    "power": 2,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/21.png"
+    ],
+    "images": [
+      "data/reference-images/ярпен-зигрин-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "blue-stripes-commando-northern-realms",
+    "name": "Боец Синих Полосок",
+    "power": 4,
+    "row": "melee",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/17.png"
+    ],
+    "images": [
+      "data/reference-images/боец-синих-полосок-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "sigismund-dijkstra-northern-realms",
+    "name": "Сигизмунд Дийкстра",
+    "power": 4,
+    "row": "melee",
+    "ability": "spy",
+    "abilities": [
+      "spy"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/129.png"
+    ],
+    "images": [
+      "data/reference-images/сигизмунд-дийкстра-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "ves-northern-realms",
+    "name": "Бьянка",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/9.png"
+    ],
+    "images": [
+      "data/reference-images/бьянка-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "siegfried-of-denesle-northern-realms",
+    "name": "Зигфрид из Денесле",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/10.png"
+    ],
+    "images": [
+      "data/reference-images/зигфрид-из-денесле-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "prince-stennis-northern-realms",
+    "name": "Принц Стеннис",
+    "power": 5,
+    "row": "melee",
+    "ability": "spy",
+    "abilities": [
+      "spy"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/13.png"
+    ],
+    "images": [
+      "data/reference-images/принц-стеннис-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "dwarven-skirmisher-scoiatael",
+    "name": "Краснолюд-застрельщик",
+    "power": 3,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/87.png"
+    ],
+    "images": [
+      "data/reference-images/краснолюд-застрельщик-специальные-0.png"
+    ]
+  },
+  {
+    "id": "mahakaman-defender-scoiatael",
+    "name": "Махакамские добровольцы",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/79.png"
+    ],
+    "images": [
+      "data/reference-images/махакамские-добровольцы-специальные-0.png"
+    ]
+  },
+  {
+    "id": "havekar-smuggler-scoiatael",
+    "name": "Поддержка гавенкаров",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/76.png"
+    ],
+    "images": [
+      "data/reference-images/поддержка-гавенкаров-специальные-0.png"
+    ]
+  },
+  {
+    "id": "dennis-cranmer-scoiatael",
+    "name": "Деннис Кранмер",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/71.png"
+    ],
+    "images": [
+      "data/reference-images/деннис-кранмер-специальные-0.png"
+    ]
+  },
+  {
+    "id": "ghoul-monsters",
+    "name": "Гуль",
+    "power": 1,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/155.png"
+    ],
+    "images": [
+      "data/reference-images/гуль-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "nekker-monsters",
+    "name": "Накер",
+    "power": 2,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/156.png"
+    ],
+    "images": [
+      "data/reference-images/накер-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "foglet-monsters",
+    "name": "Туманник",
+    "power": 2,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/169.png"
+    ],
+    "images": [
+      "data/reference-images/туманник-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "vampire-bruxa-monsters",
+    "name": "Вампиры: брукса",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/112.png"
+    ],
+    "images": [
+      "data/reference-images/вампиры-брукса-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "vampire-garkain-monsters",
+    "name": "Вампиры: гаркаин",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/111.png"
+    ],
+    "images": [
+      "data/reference-images/вампиры-гаркаин-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "vampire-fleder-monsters",
+    "name": "Вампиры: фледер",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/149.png"
+    ],
+    "images": [
+      "data/reference-images/вампиры-фледер-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "vampire-ekimmara-monsters",
+    "name": "Вампиры: экимма",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/148.png"
+    ],
+    "images": [
+      "data/reference-images/вампиры-экимма-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "arachas-monsters",
+    "name": "Главоглаз",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/147.png"
+    ],
+    "images": [
+      "data/reference-images/главоглаз-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "botchling-monsters",
+    "name": "Игоша",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/108.png"
+    ],
+    "images": [
+      "data/reference-images/игоша-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "vampire-katakan-monsters",
+    "name": "Вампиры: катакан",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/107.png"
+    ],
+    "images": [
+      "data/reference-images/вампиры-катакан-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "forktail-monsters",
+    "name": "Вилохвост",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/102.png"
+    ],
+    "images": [
+      "data/reference-images/вилохвост-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "werewolf-monsters",
+    "name": "Волколак",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/105.png"
+    ],
+    "images": [
+      "data/reference-images/волколак-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "griffin-monsters",
+    "name": "Грифон",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/104.png"
+    ],
+    "images": [
+      "data/reference-images/грифон-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "plague-maiden-monsters",
+    "name": "Моровая дева",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/103.png"
+    ],
+    "images": [
+      "data/reference-images/моровая-дева-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "frightener-monsters",
+    "name": "Пугач",
+    "power": 5,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/151.png"
+    ],
+    "images": [
+      "data/reference-images/пугач-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "fiend-monsters",
+    "name": "Бес",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/98.png"
+    ],
+    "images": [
+      "data/reference-images/бес-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "crone-brewess-monsters",
+    "name": "Ведьма: Кухарка",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/64.png"
+    ],
+    "images": [
+      "data/reference-images/ведьма-кухарка-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "crone-weavess-monsters",
+    "name": "Ведьма: Пряха",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/100.png"
+    ],
+    "images": [
+      "data/reference-images/ведьма-пряха-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "crone-whispess-monsters",
+    "name": "Ведьма: Шептуха",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/101.png"
+    ],
+    "images": [
+      "data/reference-images/ведьма-шептуха-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "kambi-skellige",
+    "name": "Камби",
+    "power": 0,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Призвание мстителя: Когда эта карта уходит с поля боя, она призывает на свое место новую, сильную карту отряда (Хеймдалль)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/199.png"
+    ],
+    "images": [
+      "data/reference-images/камби-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "birna-bran-skellige",
+    "name": "Бирна Бран",
+    "power": 2,
+    "row": "melee",
+    "ability": "medic",
+    "abilities": [
+      "medic"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/201.png"
+    ],
+    "images": [
+      "data/reference-images/бирна-бран-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "berserker-skellige",
+    "name": "Берсерк",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [
+      "berserker"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Берсерк: Под влиянием грибов Мардрём обращается в могучего медведя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/207.png"
+    ],
+    "images": [
+      "data/reference-images/берсерк-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "clan-drummond-shieldmaiden-skellige",
+    "name": "Воительница клана Друммонд",
+    "power": 4,
+    "row": "melee",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/205.png"
+    ],
+    "images": [
+      "data/reference-images/воительница-клана-друммонд-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "donar-an-hindar-skellige",
+    "name": "Донар ан Хиндар",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/192.png"
+    ],
+    "images": [
+      "data/reference-images/донар-ан-хиндар-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "clan-tordarroch-armorsmith-skellige",
+    "name": "Кузнец клана Тордаррох",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/197.png"
+    ],
+    "images": [
+      "data/reference-images/кузнец-клана-тордаррох-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "svanrige-skellige",
+    "name": "Сванриге",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/190.png"
+    ],
+    "images": [
+      "data/reference-images/сванриге-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "clan-heymaey-skald-skellige",
+    "name": "Скальд клана Хеймэй",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/198.png"
+    ],
+    "images": [
+      "data/reference-images/скальд-клана-хеймэй-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "udalryk-skellige",
+    "name": "Удальрик",
+    "power": 4,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/191.png"
+    ],
+    "images": [
+      "data/reference-images/удальрик-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "clan-an-craite-warrior-skellige",
+    "name": "Воин клана ан Крайт",
+    "power": 6,
+    "row": "melee",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/209.png"
+    ],
+    "images": [
+      "data/reference-images/воин-клана-ан-крайт-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "madman-lugos-skellige",
+    "name": "Лугос Безумный",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/195.png"
+    ],
+    "images": [
+      "data/reference-images/лугос-безумный-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "blueboy-lugos-skellige",
+    "name": "Лугос Синий",
+    "power": 6,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/194.png"
+    ],
+    "images": [
+      "data/reference-images/лугос-синий-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "transformed-vildkaarl-skellige",
+    "name": "Обратившийся вильдкаарл",
+    "power": 14,
+    "row": "melee",
+    "ability": "morale",
+    "abilities": [
+      "morale"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/184.png"
+    ],
+    "images": [
+      "data/reference-images/обратившийся-вильдкаарл-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "cow-neutral",
+    "name": "Корова",
+    "power": 0,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Скрытое свойство: После того как карта уходит в отбой, на столе появляется карта «Скотские Вооруженные Силы», автоматом перемещающаяся в ряд рукопашников и имеющая силу 8",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/173.png"
+    ],
+    "images": [
+      "data/reference-images/корова-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "gaunter-odimm-darkness-neutral",
+    "name": "Гюнтер о'Дим: Тьма",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/180.png"
+    ],
+    "images": [
+      "data/reference-images/гюнтер-о-дим-тьма-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "etolian-auxiliary-archers-nilfgaard",
+    "name": "Лучная поддержка",
+    "power": 1,
+    "row": "ranged",
+    "ability": "medic",
+    "abilities": [
+      "medic"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/167.png"
+    ],
+    "images": [
+      "data/reference-images/лучная-поддержка-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "albrich-nilfgaard",
+    "name": "Альбрых",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/124.png"
+    ],
+    "images": [
+      "data/reference-images/альбрых-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "sweers-nilfgaard",
+    "name": "Свирс",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/143.png"
+    ],
+    "images": [
+      "data/reference-images/свирс-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "puttkammer-nilfgaard",
+    "name": "Путткаммер",
+    "power": 3,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/152.png"
+    ],
+    "images": [
+      "data/reference-images/путткаммер-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "vanhemar-nilfgaard",
+    "name": "Вангемар",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/122.png"
+    ],
+    "images": [
+      "data/reference-images/вангемар-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "cynthia-nilfgaard",
+    "name": "Цинтия",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/42.png"
+    ],
+    "images": [
+      "data/reference-images/цинтия-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "renuald-aep-matsen-nilfgaard",
+    "name": "Ренуальд аэп Матсен",
+    "power": 5,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/139.png"
+    ],
+    "images": [
+      "data/reference-images/ренуальд-аэп-матсен-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "assire-var-anahid-nilfgaard",
+    "name": "Ассире вар Анагыд",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/170.png"
+    ],
+    "images": [
+      "data/reference-images/ассире-вар-анагыд-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "fringilla-vigo-nilfgaard",
+    "name": "Фрингилья Виго",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/43.png"
+    ],
+    "images": [
+      "data/reference-images/фрингилья-виго-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "black-infantry-archer-nilfgaard",
+    "name": "Лучник Бурой Хоругви",
+    "power": 10,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/44.png"
+    ],
+    "images": [
+      "data/reference-images/лучник-бурой-хоругви-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "sabrina-glevissig-northern-realms",
+    "name": "Сабрина Глевиссиг",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/15.png"
+    ],
+    "images": [
+      "data/reference-images/сабрина-глевиссиг-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "sheldon-skaggs-northern-realms",
+    "name": "Шелдон Скаггс",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/16.png"
+    ],
+    "images": [
+      "data/reference-images/шелдон-скаггс-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "keira-metz-northern-realms",
+    "name": "Кейра Мец",
+    "power": 5,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/11.png"
+    ],
+    "images": [
+      "data/reference-images/кейра-мец-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "crinfrid-reavers-dragon-hunter-northern-realms",
+    "name": "Рубайлы из Кринфрида",
+    "power": 5,
+    "row": "ranged",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/26.png"
+    ],
+    "images": [
+      "data/reference-images/рубайлы-из-кринфрида-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "sile-de-tansarville-northern-realms",
+    "name": "Шеала де Тансервилль",
+    "power": 5,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/12.png"
+    ],
+    "images": [
+      "data/reference-images/шеала-де-тансервилль-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "dethmold-northern-realms",
+    "name": "Детмольд",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/5.png"
+    ],
+    "images": [
+      "data/reference-images/детмольд-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "havekar-healer-scoiatael",
+    "name": "Лекарь-гавенкар",
+    "power": 0,
+    "row": "ranged",
+    "ability": "medic",
+    "abilities": [
+      "medic"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/94.png"
+    ],
+    "images": [
+      "data/reference-images/лекарь-гавенкар-специальные-0.png"
+    ]
+  },
+  {
+    "id": "riordain-scoiatael",
+    "name": "Риордаин",
+    "power": 1,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/92.png"
+    ],
+    "images": [
+      "data/reference-images/риордаин-специальные-0.png"
+    ]
+  },
+  {
+    "id": "toruviel-scoiatael",
+    "name": "Торувьель",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/133.png"
+    ],
+    "images": [
+      "data/reference-images/торувьель-специальные-0.png"
+    ]
+  },
+  {
+    "id": "elven-skirmisher-scoiatael",
+    "name": "Эльфийский застрельщик",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/91.png"
+    ],
+    "images": [
+      "data/reference-images/эльфийский-застрельщик-специальные-0.png"
+    ]
+  },
+  {
+    "id": "elven-skirmisher-skellige",
+    "name": "Эльфийский застрельщик",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/90.png"
+    ],
+    "images": [
+      "data/reference-images/эльфийский-застрельщик-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "vrihedd-brigade-recruit-scoiatael",
+    "name": "Кадет «Врихедда»",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/84.png"
+    ],
+    "images": [
+      "data/reference-images/кадет-врихедда-специальные-0.png"
+    ]
+  },
+  {
+    "id": "dol-blathanna-archer-scoiatael",
+    "name": "Лучник из Дол Балатанны",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/85.png"
+    ],
+    "images": [
+      "data/reference-images/лучник-из-дол-балатанны-специальные-0.png"
+    ]
+  },
+  {
+    "id": "ida-emean-aep-sivney-scoiatael",
+    "name": "Ида Эмеан",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/134.png"
+    ],
+    "images": [
+      "data/reference-images/ида-эмеан-специальные-0.png"
+    ]
+  },
+  {
+    "id": "milva-scoiatael",
+    "name": "Мильва",
+    "power": 10,
+    "row": "ranged",
+    "ability": "morale",
+    "abilities": [
+      "morale"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/70.png"
+    ],
+    "images": [
+      "data/reference-images/мильва-специальные-0.png"
+    ]
+  },
+  {
+    "id": "cockatrice-monsters",
+    "name": "Василиск",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/131.png"
+    ],
+    "images": [
+      "data/reference-images/василиск-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "wyvern-monsters",
+    "name": "Виверна",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/171.png"
+    ],
+    "images": [
+      "data/reference-images/виверна-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "gargoyle-monsters",
+    "name": "Гаргулья",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/141.png"
+    ],
+    "images": [
+      "data/reference-images/гаргулья-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "endrega-monsters",
+    "name": "Эндриага",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/113.png"
+    ],
+    "images": [
+      "data/reference-images/эндриага-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "grave-hag-monsters",
+    "name": "Кладбищенская баба",
+    "power": 5,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/106.png"
+    ],
+    "images": [
+      "data/reference-images/кладбищенская-баба-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "toad-monsters",
+    "name": "Принц-жаба",
+    "power": 7,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": ["scorch"],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Казнь: если дальнобойный ряд противника набрал не менее 10 силы, уберите все сильнейшие отряды в этом ряду, кроме героев.",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/181.png"
+    ],
+    "images": [
+      "data/reference-images/принц-жаба-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "young-berserker-skellige",
+    "name": "Молодой берсерк",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [
+      "berserker"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Берсерк: Под влиянием грибов Мардрём обращается в могучего медведя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/200.png"
+    ],
+    "images": [
+      "data/reference-images/молодой-берсерк-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "light-longship-skellige",
+    "name": "Легкий драккар",
+    "power": 4,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/206.png"
+    ],
+    "images": [
+      "data/reference-images/легкий-драккар-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "clan-brokvar-archer-skellige",
+    "name": "Лучник клана Броквар",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/193.png"
+    ],
+    "images": [
+      "data/reference-images/лучник-клана-броквар-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "clan-dimun-pirate-skellige",
+    "name": "Пират из клана Димун",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [
+      "scorch"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Казнь: уберите все сильнейшие отряды на поле обеих сторон, кроме героев.",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/212.png"
+    ],
+    "images": [
+      "data/reference-images/пират-из-клана-димун-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "transformed-young-vildkaarl-skellige",
+    "name": "Обратившийся молодой вильдкаарл",
+    "power": 8,
+    "row": "ranged",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/185.png"
+    ],
+    "images": [
+      "data/reference-images/обратившийся-молодой-вильдкаарл-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "gaunter-odimm-neutral",
+    "name": "Гюнтер о'Дим",
+    "power": 2,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/179.png"
+    ],
+    "images": [
+      "data/reference-images/гюнтер-о-дим-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "siege-technician-nilfgaard",
+    "name": "Осадная поддержка",
+    "power": 0,
+    "row": "siege",
+    "ability": "medic",
+    "abilities": [
+      "medic"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/125.png"
+    ],
+    "images": [
+      "data/reference-images/осадная-поддержка-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "rotten-mangonel-nilfgaard",
+    "name": "Сгнившая петрария",
+    "power": 3,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/123.png"
+    ],
+    "images": [
+      "data/reference-images/сгнившая-петрария-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "zerrikanian-fire-scorpion-nilfgaard",
+    "name": "Огненный скорпион",
+    "power": 5,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/47.png"
+    ],
+    "images": [
+      "data/reference-images/огненный-скорпион-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "siege-engineer-nilfgaard",
+    "name": "Сапер",
+    "power": 6,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/65.png"
+    ],
+    "images": [
+      "data/reference-images/сапер-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "heavy-zerrikanian-fire-scorpion-nilfgaard",
+    "name": "Бол. огненный скорпион",
+    "power": 10,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/120.png"
+    ],
+    "images": [
+      "data/reference-images/бол-огненный-скорпион-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "kaedweni-siege-expert-northern-realms",
+    "name": "Каэдвенский осадный мастер",
+    "power": 1,
+    "row": "siege",
+    "ability": "morale",
+    "abilities": [
+      "morale"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/20.png"
+    ],
+    "images": [
+      "data/reference-images/каэдвенский-осадный-мастер-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "thaler-northern-realms",
+    "name": "Талер",
+    "power": 1,
+    "row": "siege",
+    "ability": "spy",
+    "abilities": [
+      "spy"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/140.png"
+    ],
+    "images": [
+      "data/reference-images/талер-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "dun-banner-medic-northern-realms",
+    "name": "Лекарь Бурой Хоругви",
+    "power": 5,
+    "row": "siege",
+    "ability": "medic",
+    "abilities": [
+      "medic"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/14.png"
+    ],
+    "images": [
+      "data/reference-images/лекарь-бурой-хоругви-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "ballista-northern-realms",
+    "name": "Баллиста",
+    "power": 6,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/8.png"
+    ],
+    "images": [
+      "data/reference-images/баллиста-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "siege-tower-northern-realms",
+    "name": "Осадная башня",
+    "power": 6,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/128.png"
+    ],
+    "images": [
+      "data/reference-images/осадная-башня-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "trebuchet-northern-realms",
+    "name": "Требушет",
+    "power": 6,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/7.png"
+    ],
+    "images": [
+      "data/reference-images/требушет-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "catapult-northern-realms",
+    "name": "Катапульта",
+    "power": 8,
+    "row": "siege",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/25.png"
+    ],
+    "images": [
+      "data/reference-images/катапульта-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "schirru-scoiatael",
+    "name": "Ширру",
+    "power": 8,
+    "row": "siege",
+    "ability": "none",
+    "abilities": ["scorch"],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Казнь: если осадный ряд противника набрал не менее 10 силы, уберите все сильнейшие отряды в этом ряду, кроме героев.",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/178.png"
+    ],
+    "images": [
+      "data/reference-images/ширру-специальные-0.png"
+    ]
+  },
+  {
+    "id": "ice-giant-monsters",
+    "name": "Ледяной Великан",
+    "power": 5,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/150.png"
+    ],
+    "images": [
+      "data/reference-images/ледяной-великан-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "arachas-behemoth-monsters",
+    "name": "Огромный главоглаз",
+    "power": 6,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [
+      "muster"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/63.png"
+    ],
+    "images": [
+      "data/reference-images/огромный-главоглаз-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "earth-elemental-monsters",
+    "name": "Элементаль земли",
+    "power": 6,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/97.png"
+    ],
+    "images": [
+      "data/reference-images/элементаль-земли-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "fire-elemental-monsters",
+    "name": "Элементаль огня",
+    "power": 6,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/99.png"
+    ],
+    "images": [
+      "data/reference-images/элементаль-огня-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "draig-bon-dhu-skellige",
+    "name": "Драйк Бон-Дху",
+    "power": 2,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [
+      "horn"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Командирский рог: Удваивает силу всех отрядов в своем ряду. В ряду может быть только 1 такая карта.",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/202.png"
+    ],
+    "images": [
+      "data/reference-images/драйк-бон-дху-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "holger-blackhand-skellige",
+    "name": "Хольгер Чернорукий",
+    "power": 4,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/196.png"
+    ],
+    "images": [
+      "data/reference-images/хольгер-чернорукий-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "war-longship-skellige",
+    "name": "Военный драккар",
+    "power": 6,
+    "row": "siege",
+    "ability": "bond",
+    "abilities": [
+      "bond"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/208.png"
+    ],
+    "images": [
+      "data/reference-images/военный-драккар-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "olgierd-von-everec-neutral",
+    "name": "Ольгред фон Эверек",
+    "power": 6,
+    "row": "ranged",
+    "ability": "morale",
+    "abilities": [
+      "morale"
+    ],
+    "hero": false,
+    "agile": true,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/182.png"
+    ],
+    "images": [
+      "data/reference-images/ольгред-фон-эверек-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "ciaran-aep-easnillien-scoiatael",
+    "name": "Киаран аэп Эасниллен",
+    "power": 3,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/86.png"
+    ],
+    "images": [
+      "data/reference-images/киаран-аэп-эасниллен-специальные-0.png"
+    ]
+  },
+  {
+    "id": "vrihedd-brigade-veteran-scoiatael",
+    "name": "Бригада «Врихедд»",
+    "power": 5,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/77.png"
+    ],
+    "images": [
+      "data/reference-images/бригада-врихедд-специальные-0.png"
+    ]
+  },
+  {
+    "id": "barclay-els-scoiatael",
+    "name": "Барклай Эльс",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/50.png"
+    ],
+    "images": [
+      "data/reference-images/барклай-эльс-специальные-0.png"
+    ]
+  },
+  {
+    "id": "dol-blathanna-scout-scoiatael",
+    "name": "Следопыт из Дол Блатанны",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/51.png"
+    ],
+    "images": [
+      "data/reference-images/следопыт-из-дол-блатанны-специальные-0.png"
+    ]
+  },
+  {
+    "id": "filavandrel-aen-fidhail-scoiatael",
+    "name": "Филавандрель",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/72.png"
+    ],
+    "images": [
+      "data/reference-images/филавандрель-специальные-0.png"
+    ]
+  },
+  {
+    "id": "yaevinn-scoiatael",
+    "name": "Яевинн",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/73.png"
+    ],
+    "images": [
+      "data/reference-images/яевинн-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "harpy-monsters",
+    "name": "Гарпия",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/157.png"
+    ],
+    "images": [
+      "data/reference-images/гарпия-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "celaeno-harpy-monsters",
+    "name": "Гарпия келено",
+    "power": 2,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/142.png"
+    ],
+    "images": [
+      "data/reference-images/гарпия-келено-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "olaf-skellige",
+    "name": "Олаф",
+    "power": 12,
+    "row": "ranged",
+    "ability": "morale",
+    "abilities": [
+      "morale"
+    ],
+    "hero": false,
+    "agile": true,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/214.png"
+    ],
+    "images": [
+      "data/reference-images/олаф-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "torrential-rain-special",
+    "name": "Ливень",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Специальные",
+    "type": "weather",
+    "description": "Ливень: Снижает силу всех осадных отрядов до 1 у обоих игроков",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/3.png"
+    ],
+    "images": [
+      "data/reference-images/ливень-специальные-0.png"
+    ]
+  },
+  {
+    "id": "impenetrable-fog-special",
+    "name": "Мгла",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Специальные",
+    "type": "weather",
+    "description": "Мгла: Снижает силу всех дальнобойных отрядов до 1 у обоих игроков",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/2.png"
+    ],
+    "images": [
+      "data/reference-images/мгла-специальные-0.png"
+    ]
+  },
+  {
+    "id": "biting-frost-special",
+    "name": "Мороз",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Специальные",
+    "type": "weather",
+    "description": "Мороз: Снижает силу рукопашных отрядов до 1 у обоих игроков",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/1.png"
+    ],
+    "images": [
+      "data/reference-images/мороз-специальные-0.png"
+    ]
+  },
+  {
+    "id": "skellige-storm-skellige",
+    "name": "Шторм со Скеллиге",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Специальные",
+    "type": "weather",
+    "description": "Шторм со Скеллиге: Снижает силу всех дальнобойных и осадных отрядов до 1",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/189.png"
+    ],
+    "images": [
+      "data/reference-images/шторм-со-скеллиге-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "clear-weather-special",
+    "name": "Ясное небо",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Специальные",
+    "type": "weather",
+    "description": "Ясное небо: Отменяет эффекты всех погодных карт (Мороза, Мглы и Ливня)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/4.png"
+    ],
+    "images": [
+      "data/reference-images/ясное-небо-специальные-0.png"
+    ]
+  },
+  {
+    "id": "scorch-neutral",
+    "name": "Казнь",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [
+      "scorch"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "special",
+    "description": "Казнь: Уничтожает самые сильные карты (или карту) на поле боя. Сыграв, отправьте в отбой",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/39.png"
+    ],
+    "images": [
+      "data/reference-images/казнь-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "commanders-horn-neutral",
+    "name": "Командирский рог",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [
+      "horn"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "special",
+    "description": "Командирский рог: Удваивает силу всех отрядов в своем ряду. В ряду может быть только 1 такая карта.",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/33.png"
+    ],
+    "images": [
+      "data/reference-images/командирский-рог-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "decoy-neutral",
+    "name": "Чучело",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "special",
+    "description": "Чучело: Обменяйте на уже выложенную карту, чтобы вернуть ее в руку",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/23.png"
+    ],
+    "images": [
+      "data/reference-images/чучело-нейтралитет-0.png"
+    ]
+  },
+  {
+    "id": "mardroeme-skellige",
+    "name": "Мардрём",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [
+      "mardroeme"
+    ],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "special",
+    "description": "Мардрём: Обращает всех Берсерков в ряду в мудведей",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/215.png"
+    ],
+    "images": [
+      "data/reference-images/мардрём-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "emhyr-var-emreis-invader-of-the-north-nilfgaard",
+    "name": "Эмгыр вар Эмрейс: Завоеватель севера",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Завоеватель севера: Способность воскрешения отряда на поле боя восстанавливает произвольный отряд. Влияет на обоих игроков.",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/175.png"
+    ],
+    "images": [
+      "data/reference-images/эмгыр-вар-эмрейс-завоеватель-севера-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "emhyr-var-emreis-his-imperial-majesty-nilfgaard",
+    "name": "Эмгыр вар Эмрейс: Йож из Эрленвальда",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Йож из Эрленвальда: Возьмите из вашей колоды Ливень и сыграйте эту карту немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/162.png"
+    ],
+    "images": [
+      "data/reference-images/эмгыр-вар-эмрейс-йож-из-эрленвальда-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "emhyr-var-emreis-the-emperor-of-nilfgaard-nilfgaard",
+    "name": "Эмгыр вар Эмрейс: Император Нильфгаарда",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Император Нильфгаарда: Посмотрите три случайные карты из руки противника",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/66.png"
+    ],
+    "images": [
+      "data/reference-images/эмгыр-вар-эмрейс-император-нильфгаарда-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "emhyr-var-emreis-the-white-flame-nilfgaard",
+    "name": "Эмгыр вар Эмрейс: Белое Пламя",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Белое Пламя: Отменяет эффекты умения вражеского лидера",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/32.png"
+    ],
+    "images": [
+      "data/reference-images/эмгыр-вар-эмрейс-белое-пламя-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "emhyr-var-emreis-the-relentless-nilfgaard",
+    "name": "Эмгыр вар Эмрейс: Властелин Юга",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Властелин Юга: Возьмите карту из отбоя вашего соперника",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/160.png"
+    ],
+    "images": [
+      "data/reference-images/эмгыр-вар-эмрейс-властелин-юга-нильфгаард-0.png"
+    ]
+  },
+  {
+    "id": "foltest-lord-commander-of-the-north-northern-realms",
+    "name": "Фольтест: Предводитель Севера",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "leader",
+    "description": "Предводитель Севера: Отменяет все эффекты погодных карт (Мороза, Ливня или Мглы)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/163.png"
+    ],
+    "images": [
+      "data/reference-images/фольтест-предводитель-севера-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "foltest-son-of-medell-northern-realms",
+    "name": "Фольтест: Сын Меделла",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "leader",
+    "description": "Сын Меделла: Уничтожает самый сильный дальнобойный отряд (или отряды) вашего противника, если общая сила его дальнобойных отрядов равна или превышает 10",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/177.png"
+    ],
+    "images": [
+      "data/reference-images/фольтест-сын-меделла-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "foltest-the-steel-forged-northern-realms",
+    "name": "Фольтест: Железный Владыка",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "leader",
+    "description": "Железный Владыка: Уничтожает самый сильный осадный отряд (или отряды) противника, если общая сила его осадных отрядов равна или превышает 10",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/29.png"
+    ],
+    "images": [
+      "data/reference-images/фольтест-железный-владыка-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "foltest-the-siegemaster-northern-realms",
+    "name": "Фольтест: Завоеватель",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "leader",
+    "description": "Завоеватель: Удваивает силу всех ваших осадных отрядов (если в этом ряду нет Командирского рога)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/28.png"
+    ],
+    "images": [
+      "data/reference-images/фольтест-завоеватель-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "foltest-king-of-temeria-northern-realms",
+    "name": "Фольтест: Король Темерии",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Королевства Севера",
+    "type": "leader",
+    "description": "Король Темерии: Возьмите из вашей колоды Мглу и сыграйте эту карту немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/164.png"
+    ],
+    "images": [
+      "data/reference-images/фольтест-король-темерии-королевства-севера-0.png"
+    ]
+  },
+  {
+    "id": "francesca-findabair-daisy-of-the-valley-scoiatael",
+    "name": "Францеска Финдабаир: Маргаритка из Долин",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "leader",
+    "description": "Маргаритка из Долин: Возьмите дополнительную карту в начале боя",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/159.png"
+    ],
+    "images": [
+      "data/reference-images/францеска-финдабаир-маргаритка-из-долин-специальные-0.png"
+    ]
+  },
+  {
+    "id": "francesca-findabair-the-beautiful-scoiatael",
+    "name": "Францеска Финдабаир: Прекраснейшая",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "leader",
+    "description": "Прекраснейшая: Удваивает силу всех ваших дальнобойных отрядов (если в этом ряду нет Командирского рога)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/161.png"
+    ],
+    "images": [
+      "data/reference-images/францеска-финдабаир-прекраснейшая-специальные-0.png"
+    ]
+  },
+  {
+    "id": "francesca-findabair-queen-of-dol-blathanna-scoiatael",
+    "name": "Францеска Финдабаир: Королева Дол Блатанны",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "leader",
+    "description": "Королева Дол Блатанны: Уничтожает самй сильный рукопашный отряд (или отряды) вашего противника, если общая сила его рукопашных отрядов равна или превышает 10",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/168.png"
+    ],
+    "images": [
+      "data/reference-images/францеска-финдабаир-королева-дол-блатанны-специальные-0.png"
+    ]
+  },
+  {
+    "id": "francesca-findabair-hope-of-the-aen-seidhe-scoiatael",
+    "name": "Францеска Финдабаир: Надежда Aen Seidhe",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "leader",
+    "description": "Надежда Aen Seidhe: Перемещает проворные отряды в ряд, где их сила максимальна (не влияет на отряды уже находящиеся в таком ряду)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/174.png"
+    ],
+    "images": [
+      "data/reference-images/францеска-финдабаир-надежда-aen-seidhe-специальные-0.png"
+    ]
+  },
+  {
+    "id": "francesca-findabair-pureblood-elf-scoiatael",
+    "name": "Францеска Финдабаир: Истинная эльфийка",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "leader",
+    "description": "Истинная эльфийка: Возьмите из вашей колоды Мороз и сыграйте эту карту немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/30.png"
+    ],
+    "images": [
+      "data/reference-images/францеска-финдабаир-истинная-эльфийка-специальные-0.png"
+    ]
+  },
+  {
+    "id": "eredin-bringer-of-death-monsters",
+    "name": "Эредин Бреакк Глас: Владыка Тир на Лиа",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "leader",
+    "description": "Владыка Тир на Лиа: Верните карту из вашего отбоя в руку",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/146.png"
+    ],
+    "images": [
+      "data/reference-images/эредин-бреакк-глас-владыка-тир-на-лиа-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "eredin-commander-of-the-red-riders-monsters",
+    "name": "Эредин Бреакк Глас: Король Aen Elle",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "leader",
+    "description": "Король Aen Elle: Удваивает силу всех ваших рукопашных отрядов (если в этом ряду нет Командирского рога)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/130.png"
+    ],
+    "images": [
+      "data/reference-images/эредин-бреакк-глас-король-aen-elle-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "eredin-king-of-the-wild-hunt-monsters",
+    "name": "Эредин Бреакк Глас: Командир Дикой Охоты",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "leader",
+    "description": "Командир Дикой Охоты: Возьмите из вашей колоды любую погодную карту и сыграйте эту карту немедленно",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/31.png"
+    ],
+    "images": [
+      "data/reference-images/эредин-бреакк-глас-командир-дикой-охоты-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "eredin-destroyer-of-worlds-monsters",
+    "name": "Эредин Бреакк Глас: Убийца Оберона",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "leader",
+    "description": "Убийца Оберона: Сбросьте две карты и возьмите из вашей колоды одну карту по выбору",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/165.png"
+    ],
+    "images": [
+      "data/reference-images/эредин-бреакк-глас-убийца-оберона-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "eredin-the-treacherous-monsters",
+    "name": "Эредин Бреакк Глас: Вероломный",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "leader",
+    "description": "Вероломный: Пассивная способность: удваивает силу всех карт шпионов (у обоих игроков)",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/176.png"
+    ],
+    "images": [
+      "data/reference-images/эредин-бреакк-глас-вероломный-чудовища-0.png"
+    ]
+  },
+  {
+    "id": "king-bran-skellige",
+    "name": "Король Бран: Король Бран",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "leader",
+    "description": "Король Бран: В плохую погоду отряды утрачивают половину боевой силы",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/187.png"
+    ],
+    "images": [
+      "data/reference-images/король-бран-король-бран-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "crach-an-craite-skellige",
+    "name": "Крах ан Крайт: Крах ан Крайт",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "leader",
+    "description": "Крах ан Крайт: Отбой обоих игроков тасуется и возвращается в колоды",
+    "artwork": [
+      "https://duskworld.ru/images/witcher3/gwent/188.png"
+    ],
+    "images": [
+      "data/reference-images/крах-ан-крайт-крах-ан-крайт-скеллиге-0.png"
+    ]
+  },
+  {
+    "id": "retail-2025-geralt",
+    "name": "Геральт из Ривии (настольное издание)",
+    "power": 15,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Найдите Плотву в своей руке или колоде и сразу сыграйте её.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-ciri",
+    "name": "Цирилла (настольное издание)",
+    "power": 15,
+    "row": "melee",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Найдите Плотву в своей руке или колоде и сразу сыграйте её.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-roach",
+    "name": "Плотва",
+    "power": 3,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-endrega",
+    "name": "Эндриага (настольное издание)",
+    "power": 2,
+    "row": "siege",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-hjalmar",
+    "name": "Хьялмар (настольное издание)",
+    "power": 10,
+    "row": "ranged",
+    "ability": "hero",
+    "abilities": [],
+    "hero": true,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-yaevinn",
+    "name": "Яевинн (настольное издание)",
+    "power": 6,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": true,
+    "faction": "Скоя’таэли",
+    "type": "unit",
+    "description": "",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-toad",
+    "name": "Принц-жаба (настольное издание)",
+    "power": 7,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": ["scorch"],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "unit",
+    "description": "Казнь: если дальнобойный ряд противника набрал не менее 10 силы, уберите все сильнейшие отряды в этом ряду, кроме героев.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-arnjolf",
+    "name": "Арньольф: Отцеубийца",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "leader",
+    "description": "Выберите свой отряд на поле со способностью «Прочная связь». Найдите его копию в своей колоде и сразу сыграйте её.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-eist",
+    "name": "Эйст Турсеах: Король Цинтры",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "leader",
+    "description": "Найдите «Шторм со Скеллиге» в своей колоде и сразу сыграйте его.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-harald",
+    "name": "Харальд ан Крайт: Калека",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "leader",
+    "description": "Найдите «Мардрём» в своей колоде и сразу сыграйте его.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-emhyr-relentless",
+    "name": "Эмгыр вар Эмрейс: Властелин Юга (настольное издание)",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Возьмите карту из отбоя соперника, кроме героев.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-emhyr-invader",
+    "name": "Эмгыр вар Эмрейс: Завоеватель Севера (настольное издание)",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Пассивно: оба игрока выбирают случайный подходящий отряд при воскрешении.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-emhyr-white-flame",
+    "name": "Эмгыр вар Эмрейс: Белое Пламя (настольное издание)",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нильфгаард",
+    "type": "leader",
+    "description": "Пассивно: отменяет способность лидера соперника.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-eredin-treacherous",
+    "name": "Эредин Бреакк Глас: Вероломный (настольное издание)",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Чудовища",
+    "type": "leader",
+    "description": "Пассивно: удваивает силу шпионов у обоих игроков. Герои сохраняют свою силу.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-cow",
+    "name": "Корова (настольное издание)",
+    "power": 0,
+    "row": "ranged",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Нейтралитет",
+    "type": "unit",
+    "description": "Когда Корова отправляется с поля в отбой, призовите Приманенного беса из резервной колоды в рукопашный ряд.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-king-bran",
+    "name": "Король Бран: Объединитель (настольное издание)",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "leader",
+    "description": "Пассивно: в плохую погоду ваши отряды сохраняют половину силы с округлением вниз.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-francesca-daisy",
+    "name": "Францеска Финдабаир: Маргаритка из Долин (настольное издание)",
+    "power": 0,
+    "row": null,
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скоя’таэли",
+    "type": "leader",
+    "description": "Пассивно: возьмите одну дополнительную карту из своей колоды в начале партии.",
+    "artwork": [],
+    "images": []
+  },
+  {
+    "id": "retail-2025-kambi",
+    "name": "Камби (настольное издание)",
+    "power": 0,
+    "row": "melee",
+    "ability": "none",
+    "abilities": [],
+    "hero": false,
+    "agile": false,
+    "faction": "Скеллиге",
+    "type": "unit",
+    "description": "Когда Камби отправляется с поля в отбой, призовите Хеймдалля из резервной колоды в рукопашный ряд.",
+    "artwork": [],
+    "images": []
+  }
+]

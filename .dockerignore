@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!requirements.txt
+!requirements-gpu.txt
+!vision_server.py
+!backend/
+!backend/*.py
+!web/
+!web/**
+!game/
+!game/*.js
+!data/
+!data/recognition-registry.json
+!data/card-id-aliases.json
+!LICENSE
+**/__pycache__/
+**/*.pyc

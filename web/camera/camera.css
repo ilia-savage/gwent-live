@@ -1,0 +1,635 @@
+.camera-shell{max-width:1050px}
+.camera-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px;margin:12px 0}
+.camera-summary>div{display:flex;flex-direction:column;gap:4px;max-width:35%;overflow-wrap:anywhere}
+.camera-summary strong{font-size:36px;color:#67251c}
+.camera-summary p{margin:0;line-height:1.45}
+#camera-connection,#camera-game-note{flex-basis:100%;font-size:13px}
+#camera-connection{color:#386138}
+#camera-connection.offline{color:#9a241d}
+#camera-game-note{color:#69432e}
+.camera-shell .calibration{margin-top:12px}
+@media(max-width:650px){.camera-shell .topbar{align-items:flex-start;gap:12px}.camera-shell .match-status{flex-wrap:wrap;gap:8px}.camera-shell .match-status a{font-size:12px;padding:10px}.camera-summary{gap:8px}.camera-summary>div{max-width:32%}#camera-round{font-size:12px;max-width:30%;text-align:center}}
+.reference-review{margin-top:.75rem;padding:.75rem;border:1px solid #b28c50}
+.reference-review label{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.35rem 0}
+.reference-review fieldset{display:flex;flex-wrap:wrap;gap:.25rem .8rem}
+.reference-review input,.reference-review textarea{max-width:100%}
+.reference-review img{display:block;max-width:min(100%,10rem);max-height:15rem;margin:.5rem 0}
+.reference-review img[hidden]{display:none}
+
+/* Phone setup: one working surface, with secondary controls disclosed nearby. */
+body[data-page=camera]{--camera-paper:#f7e7c5;--camera-ink:#412619;--camera-line:#ae8a54;--camera-gold:#efd28e}
+.camera-shell .calibration{padding:18px;scroll-margin-top:12px}
+.camera-shell .calibration h2{font-size:22px;margin-bottom:12px}
+.camera-shell .camera-layout{margin:0 0 12px;border-bottom:1px solid var(--camera-line)}
+.camera-layout>summary,.camera-source-options>summary,.zone-precision>summary{font:600 14px/1.4 system-ui,sans-serif;color:var(--camera-ink)}
+.camera-layout .layout-choice{display:flex;align-items:stretch;flex-direction:column;gap:6px;margin:0 0 10px}
+.camera-layout .layout-preview{margin:8px 0 14px;display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr);gap:12px;padding:10px}
+.camera-layout .layout-preview-map{max-height:180px;margin:0}
+.camera-layout .layout-preview figcaption{font-size:12px}
+.camera-shell .setup-steps{margin:10px 0;gap:0;padding:4px;border:1px solid #b28c5077;border-radius:12px;background:#d7b87e55}
+.camera-shell .setup-steps button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:54px;font:600 13px/1.3 system-ui,sans-serif;border:1px solid transparent;border-radius:8px;padding:8px;color:#6a492e;background:transparent;touch-action:manipulation}
+.camera-shell .setup-steps button>span{padding:0;border:0;border-radius:0;font:inherit}
+.camera-shell .setup-steps .setup-step-index{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid #a5804b88;border-radius:50%;font:600 13px/1 system-ui,sans-serif}
+.camera-shell .setup-steps .setup-step-name{text-align:left;overflow-wrap:normal}
+.camera-shell .setup-steps button[aria-current=step]{background:#653821;border-color:#653821;color:#fff2d2;box-shadow:0 2px 4px #44261820}
+.camera-shell .setup-steps [aria-current=step] .setup-step-index{background:#f1d492;color:#4b2a1a;border-color:#f1d492}
+.camera-shell .setup-steps button:active{background:#b28c5033}
+.camera-shell .setup-steps button[aria-current=step]:active{background:#512b1a}
+@media(hover:hover) and (pointer:fine){.camera-shell .setup-steps button:not([aria-current=step]):hover{background:#fff4d466;color:#412619}}
+@media(max-width:550px){
+ .camera-shell .setup-steps button{flex-direction:column;gap:4px;min-height:56px;padding:4px 2px;font-size:11px}
+ .camera-shell .setup-steps .setup-step-index{width:22px;height:22px;font-size:12px}
+ .camera-shell .setup-steps .setup-step-name{text-align:center}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .setup-steps{padding:2px;border-radius:8px}
+ .camera-shell .setup-steps button{flex-direction:row;min-height:44px;height:44px;gap:6px;padding:4px;font-size:12px}
+ .camera-shell .setup-steps .setup-step-index{width:22px;height:22px;font-size:12px}
+}
+.camera-shell .setup-help{min-height:0;padding:10px 12px;margin:10px 0;font:14px/1.45 system-ui,sans-serif;border-radius:4px;border-left:3px solid #996d3c}
+.camera-shell .camera-controls{display:flex;flex-wrap:wrap;align-items:start;gap:10px;margin:12px 0}
+.camera-shell .camera-connect{min-height:48px;flex:1 1 180px;font-size:15px}
+.camera-source-options{flex:1 1 200px;min-width:0}
+.camera-source-options>summary{padding:14px 8px!important}
+.camera-source-options .calibration-tools{padding:8px 0}
+.camera-source-options select{width:100%}
+.camera-shell .calibration-views{max-width:860px;gap:12px}
+.camera-shell .calibration-views h3{margin:0 0 8px;font:600 13px/1.4 system-ui,sans-serif}
+.camera-shell .camera-view,.camera-shell .mat-view{min-width:0}
+.camera-shell .calibration canvas{border-radius:5px}
+.camera-shell .camera-view #camera-canvas{width:auto;height:auto;max-width:100%;max-height:52svh}
+.camera-shell .mat-view #mat-canvas{max-height:52svh;max-width:100%;object-fit:contain}
+.camera-shell .corner-controls{width:100%;max-width:420px;margin:10px auto 0}
+.camera-shell .corner-buttons{gap:6px}
+.camera-shell .corner-buttons button{min-height:48px;border-radius:5px;font-size:17px}
+.camera-shell .corner-fine{gap:14px;margin-top:10px}
+.camera-shell .corner-nudge{grid-template-columns:repeat(2,48px);gap:6px}
+.camera-shell .corner-nudge button{min-height:48px}
+.camera-shell .orientation-tools .calibration-tools{display:grid;grid-template-columns:1fr 64px 64px;gap:6px}
+.camera-shell #orientation-confirm{grid-column:1/-1;background:#fff1cd}
+.camera-shell .orientation-tools .button{font-size:13px;min-height:44px;padding:8px}
+.camera-shell .orientation-tools p{font:12px/1.45 system-ui,sans-serif}
+.camera-shell .zone-editor>h3{display:none}
+.camera-shell .zone-editor>select{min-height:48px;font-size:16px}
+.camera-shell .zone-editor>p{font:13px/1.45 system-ui,sans-serif;margin:8px 0}
+.camera-shell .zone-precision{margin-top:8px;border-bottom:1px solid var(--camera-line)}
+.camera-shell #zone-fields{margin:0 0 12px}
+.camera-shell .setup-actions{bottom:calc(var(--nav-space,86px) + 8px);padding:10px;background:#ead2a0;border:1px solid #ae8a54;border-radius:6px;box-shadow:0 -4px 16px #28120b1a;gap:10px;margin-top:14px}
+.camera-shell #setup-back{flex:0 0 auto;min-width:68px}
+.camera-shell #setup-next{font-size:14px;line-height:1.35;background:var(--camera-gold);color:#29150d;border:2px solid #fff0c7}
+.camera-shell .setup-actions button{white-space:normal}
+.camera-shell .setup-recovery{margin:10px 0}
+.camera-shell .calibration:not([data-setup-step=ready]) .setup-recovery{display:none}
+.camera-shell .calibration:not([data-setup-step=ready]) .recognition-panel,
+.camera-shell .calibration:not([data-setup-step=ready]) #vision-status{display:none}
+.camera-shell .calibration[data-setup-step=ready] .setup-steps,
+.camera-shell .calibration[data-setup-step=ready] #setup-help{display:none}
+.camera-shell .empty-confirm{border-radius:5px;margin-top:12px}
+.camera-shell .empty-confirm label{display:flex;align-items:center;gap:10px;min-height:48px;font:600 15px/1.4 system-ui,sans-serif}
+.camera-shell .empty-confirm input{flex:none}
+.camera-shell #calibration-status:empty{display:none}
+.camera-shell .camera-summary{margin-top:16px}
+.camera-shell .camera-summary>small{font-size:12px;line-height:1.5}
+.camera-shell button:focus-visible,.camera-shell summary:focus-visible,.camera-shell select:focus-visible{outline:3px solid #8b4c23;outline-offset:3px}
+.camera-shell button:active{filter:brightness(.92)}
+@media(max-width:650px){
+ .camera-shell{padding-inline:8px}
+ .camera-shell .topbar{padding:4px 2px;margin-bottom:8px;align-items:center}
+ .camera-shell .brand-logo{width:32px;height:32px}
+ .camera-shell .brand h1{font-size:20px}
+ .camera-shell .brand .eyebrow{display:none}
+ .camera-shell .match-status{gap:6px}
+ .camera-shell .calibration{padding:12px;margin-top:6px}
+ .camera-shell .calibration h2{font-size:20px}
+ .camera-shell .camera-controls{gap:2px;margin:8px 0}
+ .camera-shell .camera-connect{flex-basis:100%}
+ .camera-shell .camera-source-options{flex-basis:100%}
+ .camera-shell .camera-source-options>summary{padding:10px 2px!important}
+ .camera-shell .calibration-views{gap:10px}
+ .camera-shell .setup-help{font-size:13px}
+ .camera-shell .setup-actions{margin-inline:-4px;padding:8px;bottom:calc(var(--nav-space,86px) + 8px)}
+ .camera-shell .recognition-panel .calibration-tools{gap:8px}
+ .camera-shell .recognition-panel .calibration-tools>.button{flex:1 1 130px}
+ .camera-shell .recognition-panel label{display:flex;align-items:center;gap:8px;min-height:44px}
+ .camera-shell .camera-summary strong{font-size:28px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration-views{max-width:none;grid-template-columns:minmax(0,1fr) minmax(230px,.65fr);align-items:start}
+ .camera-shell .camera-view{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:8px 16px}
+ .camera-shell .camera-view h3{grid-column:1/-1}
+ .camera-shell .camera-view #camera-canvas{max-height:65svh}
+ .camera-shell .corner-controls{margin:0}
+ .camera-shell .corner-buttons{grid-template-columns:repeat(2,1fr)}
+ .camera-shell .mat-view{grid-column:1;grid-row:1/3}
+ .camera-shell .mat-view #mat-canvas{max-height:70svh;width:auto}
+ .camera-shell .zone-editor,.camera-shell .orientation-tools{grid-column:2}
+ .camera-shell .orientation-tools{grid-row:1}
+ .camera-shell .zone-editor{grid-row:2}
+ .camera-shell .mat-view{position:sticky;top:8px}
+ .camera-shell .camera-view #camera-canvas{position:sticky;top:8px}
+}
+
+@media(max-width:650px) and (orientation:portrait){.camera-shell .calibration[data-setup-step=corners] #camera-canvas{max-height:36svh;position:sticky;top:8px;z-index:2}}
+
+@media(max-width:900px),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration:not([data-setup-step=ready]){padding-bottom:100px}
+ .camera-shell .setup-actions{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - max(16px,env(safe-area-inset-left,0px)) - max(16px,env(safe-area-inset-right,0px)));max-width:850px;margin:0;z-index:20;bottom:calc(var(--nav-space,86px) + 8px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .mat-view{align-self:start}
+ .camera-shell .mat-view #mat-canvas{max-height:50svh}
+}
+
+/* The shared shell clips overflow; camera tools need the document as their sticky scroll container. */
+body[data-page=camera] .camera-shell{overflow:visible}
+
+/* Confirm only against the aligned Zones preview, with persistent visual feedback. */
+.camera-shell #orientation-confirm[hidden]{display:none}
+.camera-shell #orientation-confirm{min-height:48px;border:2px solid #9a6c36;background:#fff1cd;font-size:14px}
+.camera-shell #orientation-confirm[data-confirmed=true]{background:#315437;color:#fff6dd;border-color:#315437;box-shadow:inset 0 0 0 1px #c1dbb5}
+.orientation-notice{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-space,86px) + 100px);width:min(460px,calc(100% - 32px));display:flex;align-items:center;gap:10px;padding:12px 8px 12px 16px;border:2px solid #ae8a54;border-radius:8px;background:#fff4d4;color:#412619;box-shadow:0 6px 24px #160a0840}
+.orientation-notice[hidden]{display:none}
+.orientation-notice[data-tone=success]{background:#edf5e8;border-color:#517c45;color:#284a2b}
+.orientation-notice[data-tone=error]{background:#fff0e6;border-color:#a32522;color:#751c18}
+.orientation-notice #orientation-status{flex:1;min-width:0;margin:0;font:14px/1.45 system-ui,sans-serif}
+.orientation-notice button{flex:none;align-self:flex-start;width:44px;height:44px;padding:0;background:transparent;border:0;color:inherit;font:26px/1 system-ui,sans-serif;cursor:pointer}
+.orientation-notice button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@media(orientation:landscape) and (max-height:600px){.orientation-notice{left:auto;right:16px;transform:none;width:min(380px,calc(100% - 32px))}}
+
+.camera-shell .camera-restore{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0}
+.camera-shell .camera-restore button{min-height:44px}
+.camera-shell .camera-restore small{flex:1 1 200px;color:#69432e;font:12px/1.45 system-ui,sans-serif}
+.camera-shell .calibration[data-setup-step=corners] .camera-restore,
+.camera-shell .calibration[data-setup-step=zones] .camera-restore,
+.camera-shell .calibration[data-setup-step=baseline] .camera-restore{display:none}
+@media(max-width:650px){.camera-shell .camera-restore button{width:100%}}
+
+/* A single connection toolbar; destructive setup changes stay in the options disclosure. */
+.camera-shell .camera-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:12px 0 16px;margin:0 0 14px;border-bottom:1px solid var(--camera-line)}
+.camera-shell .camera-primary-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.camera-shell .camera-primary-actions .button{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 1 auto;min-height:48px;padding:11px 16px;border-radius:8px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:0;white-space:normal;text-align:center;touch-action:manipulation}
+.camera-primary-actions .button>svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.camera-shell .camera-primary-actions .camera-connect{background:#653821;border-color:#653821;color:#fff2d2}
+.camera-shell .camera-primary-actions #calibration-load{background:#fff4d499;border-color:#a9834c;color:#56351f}
+.camera-shell .camera-primary-actions .button:focus-visible{outline:3px solid #653821;outline-offset:3px}
+.camera-shell .camera-primary-actions .button:active{box-shadow:inset 0 2px 4px #24120c33}
+.camera-shell .camera-primary-actions .button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.camera-shell .camera-primary-actions .camera-connect{min-width:180px}
+.camera-shell .camera-source-options{min-width:0;align-self:start}
+.camera-shell .camera-source-options>summary{padding:14px 8px!important;font-size:13px;min-height:48px}
+.camera-shell .camera-source-options[open]{grid-column:1/-1;grid-row:2}
+.camera-shell .camera-source-options[open]>summary{padding:10px 0!important}
+.camera-shell .camera-options-content{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;background:#fff1cd66;border:1px solid #ae8a5466;border-radius:5px}
+.camera-shell .camera-device-label{display:grid;gap:6px;min-width:0;font:13px/1.4 system-ui,sans-serif}
+.camera-shell .camera-source-actions{align-self:end;margin:0;padding:0}
+.camera-shell .camera-options-content .setup-recovery{grid-column:1/-1;border-top:1px solid #ae8a5466;padding-top:12px;margin:0}
+.camera-shell .corner-controls{padding:12px;background:#fff1cd66;border:1px solid #ae8a5466;border-radius:6px;max-width:360px}
+.camera-shell .corner-controls .corner-control-title{margin:0 0 8px;font:600 13px/1.4 system-ui,sans-serif}
+.camera-shell .corner-buttons{gap:0;border:1px solid #9d7549;border-radius:5px;overflow:hidden}
+.camera-shell .corner-buttons button{border:0;border-right:1px solid #9d7549;border-radius:0;min-height:44px;font:600 16px/1 system-ui,sans-serif}
+.camera-shell .corner-buttons button:last-child{border-right:0}
+.camera-shell .corner-buttons [aria-pressed=true]{background:#673122;color:#fff6dd;box-shadow:inset 0 -3px #d7b171}
+.camera-shell .corner-fine{display:grid;grid-template-columns:90px 144px;justify-content:center;align-items:center;gap:16px;margin:12px 0 0}
+.camera-shell .corner-magnifier{min-width:0;text-align:center}
+.camera-shell .corner-magnifier small{display:block;margin-top:6px;font:11px/1.3 system-ui,sans-serif;color:#69432e}
+.camera-shell .corner-nudge{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:4px}
+.camera-shell .corner-nudge button{min-height:44px;padding:0;font:22px/1 system-ui,sans-serif}
+.camera-shell [data-nudge="0,-1"]{grid-area:1/2}
+.camera-shell [data-nudge="-1,0"]{grid-area:2/1}
+.camera-shell [data-nudge="1,0"]{grid-area:2/3}
+.camera-shell [data-nudge="0,1"]{grid-area:3/2}
+.camera-shell .nudge-step{grid-area:2/2;align-self:center;text-align:center;font:11px/1 system-ui,sans-serif;color:#69432e}
+.camera-shell .orientation-tools{width:100%;max-width:360px;margin-inline:auto}
+@media(max-width:650px){
+ .camera-shell .camera-controls{grid-template-columns:1fr;gap:6px}
+ .camera-shell .camera-primary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .camera-shell .camera-primary-actions .button{min-width:0;width:100%;padding:10px 8px;font-size:13px}
+ .camera-shell .camera-source-options{grid-column:1}
+ .camera-shell .camera-source-options[open]{grid-row:auto}
+ .camera-shell .camera-options-content{grid-template-columns:1fr}
+ .camera-shell .camera-source-options>summary{padding:10px 0!important}
+ .camera-shell .corner-controls{padding:10px;width:100%}
+ .camera-shell .corner-fine{gap:10px}
+}
+
+/* Notifications reserve space with the actions instead of covering the preview. */
+.camera-shell .setup-actions{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.camera-notice-host{min-width:0;grid-column:1/-1}
+.camera-notice-host:not(:has(>.orientation-notice:not([hidden]))){display:none}
+.camera-shell .camera-notice-host>.orientation-notice{position:relative;inset:auto;transform:none;z-index:auto;width:100%;max-width:none;max-height:min(120px,22dvh);padding:8px;gap:8px;margin:0;align-items:flex-start;box-shadow:none;border-width:1px}
+.camera-notice-host #orientation-status{max-height:calc(min(120px,22dvh) - 18px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;font:13px/1.45 system-ui,sans-serif}
+.camera-notice-host #orientation-dismiss{min-width:44px;min-height:44px;width:44px;height:44px;align-self:flex-start}
+.camera-notice-host #orientation-status:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#recognition-notice-host{margin-bottom:12px}
+#calibration-notice-host{margin:8px 0}
+@media(min-width:901px) and (min-height:601px) and (pointer:fine){
+ html:not(.paired-phone) .camera-shell .setup-actions{position:static;inset:auto;transform:none;width:100%;max-width:none}
+}
+
+.camera-shell .setup-adjustments{display:grid;gap:10px;min-width:0}
+.camera-shell .calibration[data-setup-step=camera] .setup-adjustments,
+.camera-shell .calibration[data-setup-step=baseline] .setup-adjustments,
+.camera-shell .calibration[data-setup-step=ready] .setup-adjustments{display:none}
+@media(min-width:901px),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=corners] .calibration-views{grid-template-columns:minmax(0,1fr) 280px;gap:12px 20px}
+ .camera-shell .calibration[data-setup-step=corners] .camera-view{display:block;grid-column:1;grid-row:1}
+ .camera-shell .calibration[data-setup-step=corners] .setup-adjustments{grid-column:2;grid-row:1;align-self:start}
+ .camera-shell .calibration[data-setup-step=corners] .corner-controls{margin:0}
+ .camera-shell .calibration[data-setup-step=corners] .corner-buttons{grid-template-columns:repeat(4,1fr)}
+ .camera-shell .calibration[data-setup-step=corners] .orientation-tools{grid-column:auto;grid-row:auto}
+ .camera-shell .calibration[data-setup-step=zones] .setup-adjustments{grid-column:2;grid-row:1}
+}
+
+.camera-shell .setup-adjustments .orientation-tools{grid-column:auto;grid-row:auto}
+@media(min-width:901px){
+ .camera-shell .calibration[data-setup-step=zones] .calibration-views{grid-template-columns:minmax(0,1fr) 300px;gap:12px 20px}
+ .camera-shell .calibration[data-setup-step=zones] .mat-view{grid-column:1;grid-row:1/3}
+ .camera-shell .calibration[data-setup-step=zones] .zone-editor{grid-column:2;grid-row:2}
+}
+
+.camera-shell .empty-confirm{padding:16px;border:1px solid #ae8a54;background:#fff1cd}
+.empty-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.camera-shell .empty-heading h3{margin:0;font-size:18px}
+.empty-heading>span{font:12px/1.4 system-ui,sans-serif;color:#69432e;border:1px solid #ae8a54;border-radius:4px;padding:5px 8px}
+.camera-shell .empty-checklist{margin:14px 0;padding-left:24px;font:14px/1.5 system-ui,sans-serif}
+.empty-checklist li+li{margin-top:8px}
+.camera-shell .empty-confirm label{padding:12px;background:#fff9e9;border:1px solid #ae8a54;border-radius:5px;cursor:pointer}
+.camera-shell .empty-confirm label:has(input:checked){background:#edf5e8;border-color:#517c45;color:#284a2b}
+.camera-shell .empty-confirm p{margin:10px 0 0;font:12px/1.45 system-ui,sans-serif;color:#69432e}
+/* Keep the confirmation beside the board even on wide phones in landscape. */
+@media(min-width:901px),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=baseline] .calibration-views{max-width:860px;grid-template-columns:minmax(0,1fr) minmax(260px,1fr);gap:16px;align-items:start}
+ .camera-shell .calibration[data-setup-step=baseline] .mat-view{grid-column:1;grid-row:1}
+ .camera-shell .calibration[data-setup-step=baseline] .empty-confirm{grid-column:2;grid-row:1;margin:0;min-width:0}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=baseline] .empty-confirm{padding:12px}
+ .camera-shell .calibration[data-setup-step=baseline] .empty-checklist{margin:10px 0;font-size:13px}
+ .camera-shell .calibration[data-setup-step=baseline] .empty-confirm label{padding:10px;font-size:14px}
+}
+
+/* Place the first-step instruction directly beside the camera preview. */
+.camera-shell .calibration[data-setup-step=camera] #setup-help,
+.camera-shell .calibration:not([data-setup-step=camera]) .camera-placement-help{display:none}
+.camera-shell .camera-placement-help{margin:0 0 10px}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=camera] .camera-view{display:block}
+}
+
+/* Recognition is the working companion to the aligned board, not a footer. */
+.camera-shell .recognition-panel{min-width:0;margin:0;padding:16px;border:1px solid var(--camera-line);border-radius:6px;background:#fff1cd;color:var(--camera-ink)}
+.camera-shell .recognition-panel h3{font-size:19px;margin:0 0 14px}
+.recognition-tip{border-left:4px solid #8b4c23;padding:10px 12px;background:#f0d99f;margin-bottom:14px}
+.recognition-tip[hidden]{display:none}
+.recognition-tip strong{font:700 15px/1.4 system-ui,sans-serif}
+.camera-shell .recognition-tip p{font:13px/1.5 system-ui,sans-serif;margin:5px 0 0}
+.recognition-stats{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid #ae8a5466}
+.recognition-stats dt{font:12px/1.4 system-ui,sans-serif;color:#69432e}
+.recognition-stats dd{margin:4px 0 0;font:600 26px/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.recognition-stats small{font-size:12px;font-weight:400}
+.camera-shell .recognition-panel .calibration-tools{display:flex;gap:8px;align-items:center}
+.camera-shell .recognition-panel .calibration-tools>.button{flex:1 1 auto;min-height:44px;padding:8px;font-size:12px}
+.camera-shell .recognition-panel .calibration-tools label{order:-1;flex-basis:100%;display:flex;gap:8px;align-items:center;min-height:44px;font:14px/1.4 system-ui,sans-serif}
+.camera-shell .recognition-feedback{font:14px/1.5 system-ui,sans-serif;margin:12px 0 0;overflow-wrap:anywhere}
+.recognition-details{margin-top:12px;border-top:1px solid #ae8a5466}
+.camera-shell .recognition-details>summary{font:13px/1.4 system-ui,sans-serif;padding-bottom:0}
+.camera-shell .recognition-details p{font:12px/1.5 system-ui,sans-serif}
+@media(min-width:901px),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=ready] .calibration-views{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);max-width:none;gap:20px;align-items:start}
+ .camera-shell .calibration[data-setup-step=ready] .mat-view{grid-column:1;grid-row:1;position:sticky;top:12px}
+ .camera-shell .calibration[data-setup-step=ready] .recognition-panel{grid-column:2;grid-row:1}
+}
+
+/* Paired camera sessions have no tab bar: dock actions to the visible bottom,
+   with the background extending behind the home indicator. */
+html.paired-phone .camera-shell .setup-actions{position:fixed;left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;margin:0;border-radius:0;padding:8px max(12px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));z-index:20}
+html.paired-phone .camera-shell .calibration:not([data-setup-step=ready]){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html.paired-phone .orientation-notice{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media(orientation:portrait){
+ .camera-shell .camera-view #camera-canvas,
+ .camera-shell .calibration[data-setup-step=corners] #camera-canvas{width:100%;height:auto;max-height:none;position:static}
+ .camera-shell .mat-view #mat-canvas{width:100%;height:auto;max-height:none}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .camera-view #camera-canvas,
+ .camera-shell .mat-view #mat-canvas{width:auto;height:auto;max-width:100%;max-height:calc(100svh - var(--nav-space,86px) - 100px)}
+}
+
+.camera-shell #orientation-confirm{display:flex;align-items:center;justify-content:center;gap:10px}
+.camera-shell #orientation-confirm::before{content:"";display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border:2px solid currentColor;border-radius:3px;background:#fff9e9;color:#673122;font:700 18px/1 system-ui,sans-serif}
+.camera-shell #orientation-confirm[data-confirmed=true]::before{content:"✓";background:#edf5e8;color:#315437}
+.recognition-issue{background:#fff0e6;border-left-color:#a32522}
+.recognition-issue strong{color:#751c18}
+
+.setup-focus-bar{display:none}
+/* The mobile wizard owns the visible viewport; only optional tools scroll. */
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration:not([data-setup-step=ready]) .setup-focus-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .setup-focus-bar .button{min-height:40px;font:600 12px/1.3 system-ui,sans-serif;padding:8px}
+ .setup-focus-instructions{min-width:0}
+ .setup-focus-instructions>summary{font:600 14px/1.4 system-ui,sans-serif;min-height:40px;padding:10px 0!important;cursor:pointer}
+ .setup-focus-instructions>.camera-help-content{position:absolute;z-index:70;left:12px;right:12px;top:52px;margin:0;padding:16px;border:1px solid #ae8a54;border-radius:5px;background:#fff4d4;box-shadow:0 8px 24px #210f0c44;font:14px/1.5 system-ui,sans-serif}
+ html:has(.calibration:not([data-setup-step=ready]):not([data-inline=true])){overflow:hidden}
+ body[data-page=camera]:has(.calibration:not([data-setup-step=ready]):not([data-inline=true])) .app-nav{display:none}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]){
+  position:fixed;inset:0;z-index:55;width:100%;max-width:none;height:100dvh;margin:0;border:0;border-radius:0;
+  padding:max(6px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:44px auto minmax(0,1fr) auto;gap:6px;overflow:hidden;background:#ead2a0;
+ }
+ .calibration:not([data-setup-step=ready]):not([data-inline=true])>.setup-focus-bar{grid-row:1}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>#setup-steps{grid-row:2;margin:0}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>#setup-help,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>h2,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.camera-layout,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>#calibration-status,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.camera-diagnostics,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.tracking-alert{display:none}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.calibration-views{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;width:100%;height:100%;max-width:none;min-height:0;margin:0;gap:6px;overflow:hidden;align-items:stretch}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.setup-actions{grid-row:4;position:static;transform:none;inset:auto;width:100%;max-width:none;margin:0;padding:6px;border-radius:5px;box-shadow:none;min-height:56px}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .camera-view,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .mat-view{grid-column:1;grid-row:1;position:static;min-height:0;display:grid;place-items:center;overflow:hidden}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .camera-view h3,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .mat-view h3,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .camera-placement-help{display:none}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) #camera-canvas,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) #mat-canvas{width:auto;height:auto;max-width:100%;max-height:100%;position:static;object-fit:contain;margin:0}
+ /* Explicit step visibility overrides the viewport grid's working surface. */
+ .camera-shell .calibration:is([data-setup-step=camera],[data-setup-step=corners]):not([data-inline=true]) .mat-view,
+ .camera-shell .calibration:is([data-setup-step=zones],[data-setup-step=baseline]):not([data-inline=true]) .camera-view{display:none}
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-controls{grid-row:2/4;grid-column:1;margin:0;padding:0;border:0;display:block}
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-primary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .setup-adjustments{grid-row:2;grid-column:1;max-width:none;gap:0}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-controls{display:flex;align-items:center;gap:10px;max-width:none;width:100%;padding:6px;margin:0}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-control-title,
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-magnifier small{display:none}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-buttons{flex:1;grid-template-columns:repeat(2,1fr)}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-buttons button{font-size:14px}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-fine{display:flex;gap:6px;margin:0}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) #corner-zoom{width:64px;height:64px}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .orientation-tools{display:none}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .orientation-tools{display:block;max-width:none;margin:0}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .orientation-tools .calibration-tools{grid-template-columns:1fr 48px 48px;gap:4px}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-editor{grid-column:1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;min-width:0}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-editor>p{display:none}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision{margin:0}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision-content{position:absolute;z-index:65;left:10px;right:10px;bottom:120px;max-height:50dvh;overflow:auto;background:#fff1cd;border:1px solid #ae8a54;padding:12px;box-shadow:0 5px 20px #210f0c44}
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-confirm{grid-column:1;grid-row:2/4;padding:10px;margin:0}
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-checklist,
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-confirm>p{display:none}
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-heading{margin-bottom:6px}
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-heading h3{font-size:15px}
+ .orientation-notice{z-index:80}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.calibration-views{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:auto minmax(0,1fr)}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .camera-view,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .mat-view{grid-column:1;grid-row:1/3}
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-controls{grid-column:2;grid-row:1/3;overflow:auto}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .setup-adjustments{grid-column:2;grid-row:1}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-controls{display:block}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-buttons{grid-template-columns:repeat(4,1fr)}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-fine{justify-content:center;margin-top:6px}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-editor{grid-column:2;grid-row:2;overflow:auto}
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-confirm{grid-column:2;grid-row:1/3;align-self:start}
+}
+
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ html.paired-phone .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]){padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+}
+.camera-shell .calibration[data-setup-step=ready] .camera-controls{grid-column:1/-1;grid-row:1}
+@media(min-width:901px),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=ready] .mat-view,.camera-shell .calibration[data-setup-step=ready] .recognition-panel{grid-row:2}
+}
+
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .camera-view,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .mat-view{align-self:stretch;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+}
+@media(max-width:360px){
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) #corner-zoom{width:46px;height:46px}
+ .camera-shell .calibration[data-setup-step=corners]:not([data-inline=true]) .corner-controls{gap:6px}
+}
+
+.camera-shell .mat-view,.camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .mat-view{position:relative}
+#setup-focus-progress{position:absolute;z-index:75;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;width:min(330px,calc(100% - 24px));padding:18px;margin:0;background:#2d1c14f5;color:#fff1cb;border:1px solid #d7b171;border-radius:12px;box-shadow:0 8px 30px #160a0866;pointer-events:none;text-align:left}
+#setup-focus-progress[hidden]{display:none}
+#setup-countdown-value{display:grid;place-items:center;flex:none;width:68px;height:68px;border:1px solid #d7b17188;border-radius:50%;font:400 48px/1 Georgia,serif;color:#f4d994;font-variant-numeric:tabular-nums}
+#setup-focus-progress b{display:block;margin-bottom:6px;font:600 15px/1.3 system-ui,sans-serif}
+#setup-focus-progress span{display:block;font:13px/1.45 system-ui,sans-serif;color:#e3d0aa}
+@media(orientation:landscape) and (max-height:400px){#setup-focus-progress{width:min(300px,calc(100% - 12px));padding:10px;gap:10px}#setup-countdown-value{width:46px;height:46px;font-size:34px}#setup-focus-progress b{font-size:13px}#setup-focus-progress span{font-size:12px}}
+
+/* Optional panels always offer an explicit exit, including on touch screens. */
+.setup-tool-panel{display:contents}
+.camera-popover{position:relative}
+.camera-panel-heading{position:sticky;top:-10px;z-index:1;background:#fff1cd;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;font:600 14px/1.4 system-ui,sans-serif}
+.camera-shell .camera-panel-close{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #ae8a54;border-radius:5px;background:#fff9e9;color:#673122;font:26px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.camera-help-content p{margin:0;font:14px/1.5 system-ui,sans-serif}
+.camera-help-content,.camera-options-content,.zone-precision-content{overscroll-behavior:contain;scrollbar-gutter:stable}
+.camera-shell .calibration:is([data-setup-step=camera],[data-setup-step=ready]):not([data-inline=true]) .setup-tool-panel{display:none}
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ .setup-focus-instructions>.camera-help-content{top:52px;max-height:calc(100dvh - 140px);overflow-y:auto}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision-content{bottom:76px;max-height:calc(100dvh - 140px)}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .camera-popover{padding:10px}
+}
+/* Safari's expanded browser chrome can leave less than 300px in landscape.
+   Keep the preview independent of a scrollable tools column. */
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:50px minmax(0,1fr) auto;gap:4px}
+ .calibration:not([data-setup-step=ready]):not([data-inline=true])>.setup-focus-bar{grid-column:2;grid-row:1}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>#setup-steps{grid-column:1;grid-row:1}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.calibration-views{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:minmax(0,1fr)}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.setup-actions{grid-column:1/-1;grid-row:3}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .camera-view,
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .mat-view{grid-row:1}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .setup-tool-panel{display:block;grid-column:2;grid-row:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-gutter:stable}
+ .camera-shell .calibration:is([data-setup-step=camera],[data-setup-step=ready]):not([data-inline=true]) .setup-tool-panel{display:none}
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-controls{grid-row:1;min-height:0;overscroll-behavior:contain}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-editor{display:block;overflow:visible;margin-top:8px}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-editor>select{width:100%}
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-confirm{margin:0}
+ .camera-shell .calibration[data-setup-step=ready] .calibration-views{grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+ .camera-shell .calibration[data-setup-step=ready] .mat-view #mat-canvas{max-height:calc(100dvh - 32px - env(safe-area-inset-bottom,0px));width:auto;max-width:100%}
+ html:not(.paired-phone) .camera-shell .calibration[data-setup-step=ready] .mat-view #mat-canvas{max-height:calc(100dvh - var(--nav-space,86px) - 32px)}
+}
+
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-primary-actions{grid-template-columns:minmax(0,1fr)}
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-primary-actions .button{width:100%;min-width:0;padding-inline:8px}
+}
+
+/* Use the same edges for steps, connection controls and the working surface. */
+.camera-shell .calibration .calibration-views,
+.camera-shell .calibration[data-setup-step=baseline] .calibration-views{width:100%;max-width:none;margin-inline:0}
+.camera-shell .camera-controls{grid-template-columns:minmax(0,1fr) auto auto;align-items:start}
+.camera-shell .camera-primary-actions{grid-column:1;grid-row:1}
+.camera-shell .camera-source-options{grid-column:2;grid-row:1}
+.camera-shell .camera-layout-options{grid-column:3;grid-row:1;min-width:0}
+.camera-shell .camera-source-options[open],
+.camera-shell .camera-layout-options[open]{grid-column:1/-1;grid-row:2}
+.camera-shell .camera-layout-options>summary,
+.camera-shell .camera-source-options>summary{font:600 13px/1.4 system-ui,sans-serif;color:var(--camera-ink);padding:14px 10px!important;min-height:48px}
+.camera-shell .camera-layout-content{padding:12px;background:#fff1cd66;border:1px solid #ae8a5466;border-radius:5px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.camera-shell .camera-layout{margin:0;border:0}
+.camera-shell .camera-layout select{width:100%;height:48px;min-height:48px;align-self:start}
+.camera-shell .camera-device-label{align-content:start;align-items:start}
+.camera-shell #camera-device{width:100%;height:48px;min-height:48px;align-self:start}
+.camera-shell .camera-source-actions{justify-content:flex-start;align-self:start;flex-wrap:wrap}
+.camera-shell .camera-options-content>.camera-panel-heading{grid-column:1/-1;margin-bottom:0}
+.camera-shell .camera-layout-content .setup-recovery{margin:12px 0 0;padding:12px 0 0;border-top:1px solid #ae8a5466}
+@media(max-width:650px){
+ .camera-shell .camera-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .camera-shell .camera-primary-actions{grid-column:1/-1}
+ .camera-shell .camera-source-options{grid-column:1;grid-row:2}
+ .camera-shell .camera-layout-options{grid-column:2;grid-row:2}
+ .camera-shell .camera-source-options[open],.camera-shell .camera-layout-options[open]{grid-column:1/-1;grid-row:3}
+}
+
+.camera-shell .camera-panel-collapse{width:100%;min-height:44px;border:0;padding:4px 0;text-align:left;color:var(--camera-ink);cursor:pointer}
+.camera-panel-collapse>span{font:22px/1 system-ui,sans-serif}
+
+.camera-shell .empty-confirm>.empty-reminder{display:none}
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=baseline]:not([data-inline=true]) .empty-confirm>.empty-reminder{display:block;margin:8px 0;font:13px/1.45 system-ui,sans-serif;color:#69432e}
+}
+
+/* Camera and layout disclosures share a compact trigger and a bounded panel. */
+.camera-shell .camera-controls{position:relative}
+.camera-shell .camera-controls .camera-settings{position:static;min-width:0}
+.camera-shell .camera-controls .camera-source-options[open]{grid-column:2;grid-row:1}
+.camera-shell .camera-controls .camera-layout-options[open]{grid-column:3;grid-row:1}
+.camera-shell .camera-controls .camera-settings>summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;min-height:48px;padding:10px 14px!important;border:1px solid #a9834c;border-radius:8px;background:#f7e6bd;color:#56351f;font:600 13px/1.35 system-ui,sans-serif;outline-offset:3px}
+.camera-settings>summary::-webkit-details-marker{display:none}
+.camera-settings>summary>svg,.camera-source-actions>.button>svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.camera-settings-chevron{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;margin-left:auto;align-self:center}
+.camera-settings-chevron>svg,.camera-collapse-chevron>svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.camera-shell .camera-panel-collapse .camera-collapse-chevron{display:inline-grid;place-items:center;flex:none;align-self:center;margin-block:0;padding:0}
+.camera-settings[open]>summary .camera-settings-chevron{transform:rotate(180deg)}
+.camera-shell .camera-controls .camera-settings[open]>summary{background:#653821;color:#fff0c7;border-color:#653821}
+.camera-shell .camera-controls .camera-settings-content{position:absolute;z-index:65;top:calc(100% - 8px);right:0;left:auto;bottom:auto;width:min(520px,100%);max-height:min(65dvh,560px);display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;padding:18px;background:#faedce;border:1px solid #ad854d;border-radius:12px;box-shadow:0 12px 30px #24120c38;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.camera-shell .camera-settings-content>.camera-panel-heading{position:sticky;top:-18px;z-index:2;display:flex;min-height:48px;margin:-18px -18px 0;width:calc(100% + 36px);padding:12px 18px;background:#f2deb2;border-bottom:1px solid #b7966659;border-radius:11px 11px 0 0;color:#44291d;font:600 15px/1.4 system-ui,sans-serif}
+.camera-settings-content .camera-panel-heading>span{display:grid;place-items:center;width:28px;height:28px;border:1px solid #b7976759;border-radius:50%;font:20px/1 system-ui,sans-serif}
+.camera-shell .camera-settings-content .camera-device-label,.camera-shell .camera-settings-content .layout-choice{display:grid;gap:8px;margin:0;font:600 13px/1.4 system-ui,sans-serif;color:#634229}
+.camera-shell .camera-settings-content select{width:100%;min-height:48px;height:auto;padding:12px;background:#fff9e9;color:#44291d;border:1px solid #b49360;border-radius:7px;font:16px/1.4 system-ui,sans-serif}
+.camera-shell .camera-settings-content .camera-layout{margin:0;padding:0;border:0}
+.camera-shell .camera-settings-content .layout-preview{grid-template-columns:130px minmax(0,1fr);gap:16px;padding:12px;margin:14px 0 0;background:#f2e0bb;border-color:#b7966659;border-radius:8px}
+.camera-shell .camera-settings-content .layout-preview-map{max-height:200px;margin:0}
+.camera-shell .camera-settings-content .layout-preview figcaption{font:13px/1.5 system-ui,sans-serif}
+.camera-shell .camera-settings-content .camera-source-actions,.camera-shell .camera-settings-content .setup-recovery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;border:0}
+.camera-shell .camera-settings-content .setup-recovery{padding-top:16px;border-top:1px solid #b7966659}
+.camera-shell .camera-settings-content .camera-source-actions>.button,.camera-shell .camera-settings-content .setup-recovery>.button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:10px 12px;margin:0;background:#fff5de;border:1px solid #b49360;border-radius:7px;color:#643d25;font:600 13px/1.4 system-ui,sans-serif;text-align:center;white-space:normal;cursor:pointer}
+@media(hover:hover) and (pointer:fine){
+ .camera-shell .camera-controls .camera-settings>summary:hover{border-color:#643d25}
+ .camera-shell .camera-settings-content .button:hover{background:#f2deb2}
+}
+@media(max-width:650px){
+ .camera-shell .camera-controls .camera-source-options[open]{grid-column:1;grid-row:2}
+ .camera-shell .camera-controls .camera-layout-options[open]{grid-column:2;grid-row:2}
+ .camera-shell .camera-controls .camera-settings>summary{padding:10px!important;font-size:12px;gap:6px}
+ .camera-shell .camera-controls .camera-settings-content{padding:14px;border-radius:10px}
+ .camera-shell .camera-settings-content>.camera-panel-heading{top:-14px;margin:-14px -14px 0;width:calc(100% + 28px);padding:10px 14px}
+ .camera-shell .camera-settings-content .layout-preview{grid-template-columns:90px minmax(0,1fr);gap:10px;padding:10px}
+}
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-controls{position:static}
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-settings>summary{margin-top:6px}
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-settings .camera-settings-content{position:absolute;z-index:65;top:auto;left:10px;right:10px;bottom:76px;width:auto;max-height:calc(100dvh - 190px);padding:14px;background:#faedce;box-shadow:0 12px 30px #24120c38}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-settings .camera-settings-content{left:auto;top:58px;bottom:76px;width:min(420px,calc(100% - 20px));max-height:none}
+}
+
+/* Keep the fullscreen exit consistent with the camera action buttons. */
+.camera-shell .setup-focus-bar .camera-focus-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;border:1px solid #a9834c;border-radius:8px;background:#f7e6bd;color:#56351f;font:600 13px/1.3 system-ui,sans-serif;letter-spacing:0;touch-action:manipulation}
+.camera-focus-toggle svg,.setup-focus-instructions>summary svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.camera-focus-toggle .focus-expand,.calibration[data-inline=true] .camera-focus-toggle .focus-minimize{display:none}
+.calibration[data-inline=true] .camera-focus-toggle .focus-expand{display:block}
+.camera-shell .setup-focus-instructions>summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px!important;list-style:none;border:1px solid #a9834c;border-radius:8px;background:#f7e6bd;color:#56351f;font:600 13px/1.3 system-ui,sans-serif;touch-action:manipulation}
+.setup-focus-instructions>summary::-webkit-details-marker{display:none}
+.camera-shell .setup-focus-instructions[open]>summary{background:#653821;border-color:#653821;color:#fff2d2}
+.camera-focus-toggle:focus-visible,.setup-focus-instructions>summary:focus-visible{outline:3px solid #653821;outline-offset:2px}
+.camera-shell .camera-focus-toggle:active{background:#e6cb95}
+@media(hover:hover) and (pointer:fine){.camera-shell .camera-focus-toggle:hover{border-color:#653821}}
+
+/* A short document scroll lets Safari respond to a page swipe. The wizard
+   itself stays pinned, and its canvas/tool columns retain their own gestures. */
+@media(orientation:landscape) and (max-height:600px){
+ html:not(.standalone):has(.calibration:not([data-setup-step=ready]):not([data-inline=true])){overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:auto;scroll-padding:0}
+ html:not(.standalone) body[data-page=camera]:has(.calibration:not([data-setup-step=ready]):not([data-inline=true])){padding:0;min-height:calc(100dvh + 72px)}
+ html:not(.standalone) .camera-shell:has(.calibration:not([data-setup-step=ready]):not([data-inline=true])){min-height:calc(100dvh + 72px);max-width:none;margin:0;padding:0;overflow:visible}
+ html:not(.standalone) .camera-shell:has(.calibration:not([data-setup-step=ready]):not([data-inline=true]))>:not(.calibration){display:none}
+ html:not(.standalone) .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]){position:sticky;inset:auto;top:0}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .setup-focus-instructions{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:62px;width:44px;z-index:60}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .setup-focus-instructions>summary{width:44px;height:44px;padding:0!important;border-radius:50%}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .setup-focus-instructions>summary span{display:none}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true])>.calibration-views{padding-left:52px}
+ .camera-shell .calibration:not([data-setup-step=ready]):not([data-inline=true]) .setup-focus-instructions>.camera-help-content{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:auto;top:62px;width:min(420px,calc(100% - 20px));max-height:calc(100dvh - 140px);overflow-y:auto}
+}
+
+/* Action feedback keeps its reserved row, with a compact status hierarchy. */
+.camera-shell .camera-notice-host>.orientation-notice{display:grid;grid-template-columns:32px minmax(0,1fr) 44px;align-items:start;gap:10px;padding:10px;border:1px solid #b7966666;border-left:4px solid #9a733c;border-radius:10px;background:#fff3d5;color:#54351f}
+.camera-notice-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#b28b4130;color:#805a2f}
+.camera-notice-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notice-error-mark,.notice-success-mark{display:none}
+.orientation-notice[data-tone=error] .notice-info-mark,.orientation-notice[data-tone=success] .notice-info-mark{display:none}
+.orientation-notice[data-tone=error] .notice-error-mark,.orientation-notice[data-tone=success] .notice-success-mark{display:block}
+.camera-shell .camera-notice-host>.orientation-notice[data-tone=error]{background:#fff1e8;border-left-color:#a14432;color:#6b3025}
+.orientation-notice[data-tone=error] .camera-notice-icon{background:#a1443217;color:#963c2d}
+.camera-shell .camera-notice-host>.orientation-notice[data-tone=success]{background:#eef2df;border-left-color:#57734b;color:#354d2f}
+.orientation-notice[data-tone=success] .camera-notice-icon{background:#57734b1f;color:#49653e}
+.camera-notice-copy{min-width:0}
+.camera-notice-copy>strong{display:block;font:600 13px/1.3 system-ui,sans-serif}
+.camera-notice-host #orientation-status{margin:4px 0 0;max-height:calc(min(120px,22dvh) - 44px);font:13px/1.45 system-ui,sans-serif;color:inherit}
+.camera-notice-host #orientation-dismiss{display:grid;place-items:center;padding:0;border:1px solid #b7966659;border-radius:7px;background:#fff9ed99;color:inherit;cursor:pointer}
+#orientation-dismiss svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(orientation:landscape) and (max-height:400px){
+ .camera-shell .camera-notice-host>.orientation-notice{grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;padding:8px}
+ .camera-notice-icon{width:28px;height:28px}
+ .camera-notice-copy>strong{display:none}
+ .camera-notice-host #orientation-status{margin:0;max-height:calc(min(120px,22dvh) - 18px)}
+}
+
+/* Precise geometry is one disclosure on desktop and a bounded sheet on phones. */
+.camera-shell .zone-precision{border:0;margin-top:10px;min-width:0}
+.camera-shell .zone-precision>summary{display:flex;align-items:center;gap:9px;list-style:none;min-height:48px;padding:10px 12px!important;border:1px solid #b49360;border-radius:8px;background:#f7e6bd;color:#56351f;font:600 13px/1.4 system-ui,sans-serif;cursor:pointer}
+.zone-precision>summary::-webkit-details-marker{display:none}
+.precision-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.zone-precision[open]>summary .camera-settings-chevron{transform:rotate(180deg)}
+.camera-shell .zone-precision[open]>summary{background:#653821;color:#fff0c7;border-color:#653821;border-radius:8px 8px 0 0}
+.camera-shell .zone-precision-content{padding:14px;background:#faedce;border:1px solid #b49360;border-top:0;border-radius:0 0 8px 8px}
+.camera-shell .zone-precision-content>.camera-panel-heading{display:none}
+.camera-shell #zone-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.camera-shell #zone-fields label{display:grid;gap:7px;min-width:0;font:600 12px/1.4 system-ui,sans-serif;color:#6a482e}
+.camera-shell #zone-fields input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #b49360;border-radius:7px;background:#fff9e9;color:#44291d;font:400 16px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.zone-precision>summary:focus-visible,.camera-shell #zone-fields input:focus-visible{outline:3px solid #8b4c23;outline-offset:2px}
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision-content{padding:14px;border:1px solid #b49360;border-radius:12px;background:#faedce;bottom:calc(var(--setup-footer-offset,76px) + 12px);max-height:calc(100dvh - var(--setup-footer-offset,76px) - 88px)}
+ .camera-shell .calibration:not([data-inline=true]) .zone-precision-content>.camera-panel-heading{display:flex;position:sticky;top:-14px;min-height:44px;gap:10px;padding:8px 12px;margin:-14px -14px 14px;width:calc(100% + 28px);border-radius:11px 11px 0 0;border-bottom:1px solid #b7966659;background:#f2deb2}
+ .camera-shell .calibration:not([data-inline=true]) .zone-precision[open]>summary{border-radius:8px}
+}
+@media(max-width:550px) and (orientation:portrait){
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-editor{grid-template-columns:minmax(0,1fr) 48px}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision{margin:0}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision>summary{width:48px;height:48px;justify-content:center;padding:0!important}
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision>summary>span{display:none}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=zones]:not([data-inline=true]) .zone-precision-content{left:auto;right:max(10px,env(safe-area-inset-right,0px));width:min(340px,calc(100% - 20px))}
+}
+
+/* Give the selected board diagram enough space to read its row arrangement. */
+.camera-shell .camera-layout-options .camera-settings-content{width:min(600px,100%)}
+.camera-shell .camera-settings-content .layout-preview{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:20px;padding:16px;background:#f7e7c5}
+.camera-shell .camera-settings-content .layout-preview-map{width:180px;height:auto;max-height:280px;margin:0}
+.camera-shell .camera-settings-content .layout-preview figcaption{font:13px/1.55 system-ui,sans-serif}
+.camera-shell .camera-settings-content .layout-preview strong{display:block;font-size:14px;line-height:1.4;margin-bottom:7px}
+.camera-shell .zone-save-status{margin:12px 0 0;font:12px/1.4 system-ui,sans-serif;color:#49653e}
+@media(max-width:650px){
+ .camera-shell .camera-settings-content .layout-preview{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+ .camera-shell .camera-settings-content .layout-preview-map{width:100%;height:240px;max-height:none}
+}
+@media(max-width:900px),(pointer:coarse),(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-layout-options .camera-settings-content{bottom:calc(var(--setup-footer-offset,76px) + 12px);max-height:calc(100dvh - var(--setup-footer-offset,76px) - 76px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .camera-shell .calibration[data-setup-step=camera]:not([data-inline=true]) .camera-layout-options .camera-settings-content{width:min(520px,calc(100% - 20px))}
+}

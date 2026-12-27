@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Gwent Live",
+  "short_name": "Gwent Live",
+  "description": "Счёт, камера и карты настольного Гвинта",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#190a09",
+  "theme_color": "#190a09",
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Камера мата",
+      "url": "./camera.html"
+    },
+    {
+      "name": "Экран игроков",
+      "url": "./players.html"
+    },
+    {
+      "name": "Редактор карт",
+      "url": "./cards.html"
+    }
+  ]
+}
