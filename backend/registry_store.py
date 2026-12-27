@@ -13,7 +13,7 @@ import uuid
 import zipfile
 import zlib
 from pathlib import Path
-from backend.card_ids import ALIASES, canonical_id, migrate_ids
+from backend.card_ids import ALIASES, LEGACY, canonical_id, migrate_ids, normalize_card
 
 # OpenCV checks this while reading image headers, before allocating pixels.
 os.environ.setdefault('OPENCV_IO_MAX_IMAGE_PIXELS', '30000000')
@@ -38,11 +38,11 @@ RETAIL_KAMBI = 'retail-2025-kambi'
 # The published retail sample originally used the classic card ID.
 RETAIL_KAMBI_FILE = 'reference-f84adc7177bea90ad98363ea3fa1ac42d20e34b14eb593876208a23f9cdf0410.jpg'
 LEADER_BACK_FACTIONS = {
-    '__back_nilfgaard': 'Нильфгаард',
-    '__back_northern_realms': 'Королевства Севера',
-    '__back_monsters': 'Чудовища',
-    '__back_scoiatael': 'Скоя’таэли',
-    '__back_skellige': 'Скеллиге',
+    '__back_nilfgaard': 'Nilfgaard',
+    '__back_northern_realms': 'Northern Realms',
+    '__back_monsters': 'Monsters',
+    '__back_scoiatael': 'Scoia’tael',
+    '__back_skellige': 'Skellige',
 }
 REFERENCE_PROFILES = {'all', 'ru', 'en', 'personal'}
 
@@ -174,6 +174,9 @@ class RegistryStore:
         self.base_voices = self.optional_manifest('card-sounds.json', {'language':'ru', 'cards':{}})
         self.english_voices = self.optional_manifest('card-sounds-en.json', {'cards':{}})
         for card in self.base:
+            normalize_card(card)
+            if not card.get('images'):
+                card['images'] = LEGACY['cards'].get(card['id'], {}).get('images', [])
             card['images'] = [path for path in card.get('images', []) if self.has_asset(path)]
         self.base_refs = [entry for entry in self.base_refs if self.has_asset(entry['image'])]
         self.lock = threading.RLock()
@@ -263,6 +266,7 @@ class RegistryStore:
                 if key in cards and card.keys() <= {'references', 'recognitionEnabled', *VOICE_FIELDS.values()}:
                     cards[key] = {**base, **copy.deepcopy(card)}
                     continue
+                card = normalize_card(dict(card, id=key))
                 cards[key] = {**base, **copy.deepcopy(card), '_edited': True,
                               '_editedName': card.get('name', base.get('name')) != base.get('name'),
                               '_editedDescription': card.get('description', base.get('description')) != base.get('description')}

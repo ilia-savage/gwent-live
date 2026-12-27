@@ -7,7 +7,7 @@
    */
   function isHero(card) { return card.hero || card.ability === "hero"; }
   function has(card, ability) { return card.ability===ability || (card.abilities||[]).includes(ability); }
-  function transformed(card,cards,options){if(!has(card,'berserker')||!(card.transformed||options.mardroeme||cards.some(c=>has(c,'mardroeme'))))return card;const young=/молод/i.test(card.name);return {...card,power:young?8:14,name:young?'Обратившийся молодой вильдкаарл':'Обратившийся вильдкаарл',ability:young?'bond':'morale',abilities:[young?'bond':'morale']};}
+  function transformed(card,cards,options){if(!has(card,'berserker')||!(card.transformed||options.mardroeme||cards.some(c=>has(c,'mardroeme'))))return card;const young=isYoung(card);return {...card,power:young?8:14,name:young?'Transformed Young Vildkaarl':'Transformed Vildkaarl',ability:young?'bond':'morale',abilities:[young?'bond':'morale']};}
 
   function scoreCard(card, rowCards, options={}) {
     if (isHero(card)) return card.power;
@@ -56,6 +56,9 @@
     'eredin-the-treacherous-monsters':{kind:'physical',passive:true,doubleSpies:true},
     'king-bran-skellige':{kind:'physical',halfWeather:true},
     'crach-an-craite-skellige':{kind:'physical',discard:'shuffle'},
+    'retail-2025-arnjolf':physicalLeader,
+    'retail-2025-eist':physicalLeader,
+    'retail-2025-harald':physicalLeader,
     'retail-2025-emhyr-relentless':{kind:'physical',discard:'unknown'},
     'retail-2025-emhyr-invader':{kind:'physical',passive:true,randomMedic:true},
     'retail-2025-emhyr-white-flame':{kind:'physical',passive:true,cancel:true},
@@ -66,25 +69,42 @@
   function leaderEffect(card){
     if(!card)return physicalLeader;
     if(!(card._editedDescription??card._edited)&&Object.hasOwn(leaderEffects,card.id))return leaderEffects[card.id];
-    // Older custom leaders described their effects in Russian. Retain their
-    // saved behavior until they can be migrated to explicit editor fields.
-    const text=card.description||'';
-    const row=/осад/i.test(text)?'siege':/дальнобойн/i.test(text)?'ranged':'melee';
-    const discard=/отбо|сброс/i.test(text)?(/колод/i.test(text)&&/обоих|каждого/i.test(text)?'shuffle':'unknown'):undefined;
-    const passive={discard,cancel:/Отменяет эффекты умения вражеского лидера/i.test(text),
-      halfWeather:/половину боевой силы/i.test(text),doubleSpies:/удваивает силу всех карт шпионов/i.test(text)};
-    if(/Отменяет все эффекты погодных/i.test(text))return {...passive,kind:'clear-weather'};
-    if(/Удваивает силу всех ваших/i.test(text))return {...passive,kind:'horn',row};
-    if(/Уничтожает сам/i.test(text))return {...passive,kind:'scorch',row};
-    if(/Возьмите из вашей колоды (Ливень|Мглу|Мороз)/i.test(text)){
-      return {...passive,kind:'weather',weather:/Ливень/i.test(text)?'rain':/Мглу/i.test(text)?'fog':'frost'};
-    }
-    return {...passive,kind:'physical'};
+    return legacy.leaderEffect(card);
   }
 
-  function weatherFor(card){if(card.type!=='weather')return [];if(Array.isArray(card.weather))return card.weather.filter(w=>['frost','fog','rain','clear'].includes(w));if(/ясн/i.test(card.name))return ['clear'];if(/шторм/i.test(card.name))return ['fog','rain'];if(/мороз|холод/i.test(card.name))return ['frost'];if(/мгла|туман/i.test(card.name))return ['fog'];if(/ливень/i.test(card.name))return ['rain'];return [];}
+  const legacy=typeof module!=='undefined'?require('./legacy-ru'):root.GwentLegacyRu;
+  const identity=card=>card.registryId||card.cardId||card.id;
+  // Older manual cards may have no catalog identity.
+  function matches(card, id, fallback){
+    const key=identity(card);
+    if(key===id)return true;
+    if(key && Object.hasOwn(cardIds.en,key))return false;
+    return fallback(card.name||'');
+  }
+  const cardIds=typeof module!=='undefined'?require('./card-ids'):root.GwentCardIds;
+  const isYoung=card=>matches(card,'young-berserker-skellige',name=>/young berserker/i.test(name)||legacy.young(name));
+  const isDecoy=card=>has(card,'decoy')||matches(card,'decoy-neutral',name=>/^decoy$/i.test(name)||legacy.decoy(name));
+  const isCow=card=>identity(card)==='retail-2025-cow'||matches(card,'cow-neutral',name=>/^cow$/i.test(name)||legacy.cow(name));
+  const isScorch=card=>matches(card,'scorch-neutral',name=>/^scorch$/i.test(name)||legacy.scorch(name));
+  function scorchRow(card){
+    if(card.type!=='unit')return null;
+    if(card.scorchRow && !card._editedDescription)return card.scorchRow;
+    // Older pinned catalogs and custom cards may only have a description.
+    const text=card.description||'';
+    if(/siege/i.test(text))return 'siege';
+    if(/ranged/i.test(text))return 'ranged';
+    if(/close combat|melee/i.test(text))return 'melee';
+    return legacy.scorchRow(text);
+  }
+  function weatherFor(card){
+    if(card.type!=='weather')return [];
+    if(Array.isArray(card.weather))return card.weather.filter(w=>['frost','fog','rain','clear'].includes(w));
+    const byName={'clear weather':['clear'],'skellige storm':['fog','rain'],'biting frost':['frost'],'impenetrable fog':['fog'],'torrential rain':['rain']};
+    const key=String(card.name).toLowerCase();
+    return Object.hasOwn(byName,key)?byName[key]:legacy.weatherFor(card);
+  }
   function scorchTargets(cards,optionsFor,player=null,row=null){const eligible=cards.filter(c=>!isHero(c)&&(!player||c.player===player)&&(!row||c.row===row)&&(!c.type||c.type==='unit'));if(row&&cards.filter(c=>c.player===player&&c.row===row).reduce((s,c)=>s+scoreCard(c,cards.filter(o=>o.player===c.player&&o.row===c.row),optionsFor(c)),0)<10)return [];const values=eligible.map(c=>({id:c.id,power:scoreCard(c,cards.filter(o=>o.player===c.player&&o.row===c.row),optionsFor(c))})),max=Math.max(0,...values.map(c=>c.power));return max>0?values.filter(c=>c.power===max).map(c=>c.id):[];}
-  const api = { scoreCard, scoreRow, has, isHero, weatherFor, scorchTargets, leaderEffect };
+  const api = { scoreCard, scoreRow, has, isHero, isYoung, isDecoy, isCow, isScorch, scorchRow, weatherFor, scorchTargets, leaderEffect };
   root.GwentRules = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);

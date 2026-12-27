@@ -35,5 +35,5 @@ build/
 /media/
 /data/*
 !/data/recognition-registry.json
-!/data/card-id-aliases.json
+!/data/legacy-ru.json
 **/reference-feature-cache/

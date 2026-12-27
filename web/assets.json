@@ -8,6 +8,7 @@
   "camera.html": "web/camera/camera.html",
   "card-audio.js": "web/shared/card-audio.js",
   "card-ids.js": "game/card-ids.js",
+  "legacy-ru.js": "game/legacy-ru.js",
   "cards.css": "web/cards/cards.css",
   "cards.html": "web/cards/cards.html",
   "cards.js": "web/cards/cards.js",

@@ -13,46 +13,82 @@
   const text=(ru,en)=>language==='en'?en:ru;
   const row=(id)=>({melee:text('рукопашный','close combat'),ranged:text('дальнобойный','ranged'),siege:text('осадный','siege')})[id]||'';
   function zoneLabel(zone){
-    if(language==='ru')return zone.label;
-    if(zone.label==='Общая зона погоды')return 'Shared weather zone';
+    if(zone.label==='Общая зона погоды'||zone.label==='Shared weather zone')return text('Общая зона погоды','Shared weather zone');
     const [side,kind,extra]=zone.id.split('-');
-    const label=row(kind)||({leader:'leader',weather:'weather'})[kind];
-    return label?(side==='top'?'Top':'Bottom')+' · '+label+(extra==='horn'?' · horn':''):zone.label;
+    const label=row(kind)||({leader:text('лидер','leader'),weather:text('погода','weather')})[kind];
+    const player=side==='top'?text('Верх','Top'):text('Низ','Bottom');
+    return label?player+' · '+label+(extra==='horn'?text(' · рог',' · horn'):''):zone.label;
   }
   function playerName(name){
-    if(name==='Верхний игрок')return text(name,'Top player');
-    if(name==='Нижний игрок')return text(name,'Bottom player');
+    if(name==='Верхний игрок'||name==='Top player')return text('Верхний игрок','Top player');
+    if(name==='Нижний игрок'||name==='Bottom player')return text('Нижний игрок','Bottom player');
     return name;
   }
 
-  const englishFactions={
-    'Королевства Севера':'Northern Realms','Нильфгаард':'Nilfgaard','Скоя’таэли':'Scoia’tael',
-    'Чудовища':'Monsters','Скеллиге':'Skellige','Нейтралитет':'Neutral','Специальные':'Special'
-  };
-  const faction=name=>language==='en'&&Object.hasOwn(englishFactions,name)?englishFactions[name]:name;
+  const ids=root.GwentCardIds;
+  const englishFactions=ids?.factions||{};
+  function faction(name){
+    const canonical=ids?.faction(name)??name;
+    return language==='ru' ? Object.keys(englishFactions).find(k=>englishFactions[k]===canonical)||canonical : canonical;
+  }
   const searchKey=value=>value.trim().toLowerCase().replace(/[’‘]/g,"'");
   function canonicalFaction(name){
     const key=searchKey(name);
-    return Object.keys(englishFactions).find(value=>searchKey(value)===key||searchKey(englishFactions[value])===key)||name;
+    return Object.entries(englishFactions).find(([ru,en])=>searchKey(ru)===key||searchKey(en)===key)?.[1]||name;
   }
   function translation(card){
     const rawId=card.formRegistryId||card.registryId||card.cardId||card.id;
     const id=root.GwentCardIds?.canonical(rawId)||rawId;
-    const catalog=root.GwentEnglishCatalog;
-    return language==='en'&&catalog&&Object.hasOwn(catalog,id)?catalog[id]:null;
+    const catalog=ids?.[language];
+    return catalog&&Object.hasOwn(catalog,id)?catalog[id]:null;
   }
-  const cardName=card=>language==='en'&&card.nameEn?card.nameEn:(card._editedName??card._edited)?card.name:translation(card)?.name||card.name;
+  function cardName(card){
+    if(language==='en' && card.nameEn)return card.nameEn;
+    if(card._editedName??card._edited)return card.name;
+    const labels=translation(card);
+    return (card.registryId||card.cardId ? labels?.matchName : null)||labels?.name||card.name;
+  }
   const cardDescription=card=>language==='en'&&card.descriptionEn!==undefined?card.descriptionEn:(card._editedDescription??card._edited)?card.description:translation(card)?.description||card.description;
 
   function hintTitle(hint){
-    if(language==='ru')return hint.sourceName;
+    if(language==='ru'&&hint.message==='monsters')return 'Чудовища · следующий раунд';
+    if(language==='ru'&&hint.message==='skellige')return 'Скеллиге · подготовка третьего раунда';
     if(hint.message==='monsters')return 'Monsters · next round';
     if(hint.message==='skellige')return 'Skellige · prepare round three';
     return cardName({cardId:hint.sourceCardId,name:hint.sourceName,_editedName:hint.sourceEditedName});
   }
 
+  function russianHint(hint){
+    const selection=()=>hint.selection.map(c=>cardName(c)+' ('+c.power+', '+row(c.row)+')').join(', ');
+    switch(hint.message||hint.ability){
+      case 'leader-opening-draw':return 'Возьмите одну дополнительную карту из своей колоды в начале партии.';
+      case 'kambi-transform':return 'Камби призывает Хеймдалля (11). Физическую карту Камби можно оставить на мате.';
+      case 'cow-transform':return 'Корова превращается в Приманенного беса (8). Физическую карту коровы можно оставить на мате.';
+      case 'retail-kambi-summon':return 'Отправьте Камби в отбой и выложите Хеймдалля (11) из резервной колоды в рукопашный ряд.';
+      case 'retail-cow-summon':return 'Отправьте Корову в отбой и выложите Приманенного беса (8) из резервной колоды в рукопашный ряд.';
+      case 'spy':return 'Возьмите 2 карты из своей колоды. Сила шпиона засчитывается противнику.';
+      case 'medic-random':return 'Выберите случайный обычный отряд из своего отбоя, верните его на поле и выполните его способность.';
+      case 'medic':return 'Верните один обычный отряд (не героя) из своего отбоя на поле. Выполните его способность.';
+      case 'clear-weather':return 'Уберите погодные карты с мата; ясное небо отправьте в отбой.';
+      case 'leader-select':return 'Сначала выберите полное название лидера в поле «Лидер».';
+      case 'leader-cancelled':return 'Способность отменена вражеским лидером.';
+      case 'leader-used':return 'Способность этого лидера уже использована.';
+      case 'leader-weather-clear':return 'Уберите все карты погоды с поля.';
+      case 'leader-weather':return 'Выложите соответствующую карту погоды.';
+      case 'northern-realms':return 'За победу возьмите одну карту из колоды.';
+      case 'scorch':return hint.targets?.length?'Уберите перечисленные карты с поля.':'Подходящих целей для казни нет.';
+      case 'leader-horn':return 'Эффект рога включён в '+row(hint.row)+' ряд.';
+      case 'berserker-transform':return 'Берсерки превратились: '+selection()+'. Физические карты можно оставить на мате.';
+      case 'monsters':return hint.selection?.length?'Оставьте на поле для следующего раунда: '+selection()+'. Выбран случайно; остальные отряды отправьте в отбой.':'На поле не было подходящих обычных отрядов для способности Чудовищ.';
+      case 'skellige':
+        if(hint.incompleteGraveyard)return 'Подготовьте к третьему раунду до двух случайных обычных отрядов из своего отбоя, включая отряды завершённого раунда. Герои и специальные карты не участвуют. История отбоя этой сохранённой партии неполная: выберите карты физически.';
+        return hint.selection?.length?'Для третьего раунда оставьте или верните на поле: '+selection()+'. Если карта уже в отбое, достаньте её. Карты выбраны случайно; герои и специальные карты исключены.':'В вашем отбое нет подходящих обычных отрядов для возвращения в третьем раунде.';
+      default:return cardDescription({cardId:hint.sourceCardId,description:hint.text,_editedDescription:hint.sourceEditedDescription});
+    }
+  }
+
   function hintText(hint){
-    if(language==='ru')return hint.text;
+    if(language==='ru')return russianHint(hint);
     const selection=()=>hint.selection.map(card=>`${cardName(card)} (${card.power} strength, ${row(card.row)})`).join(', ');
     switch(hint.message||hint.ability){
       case 'scorch':return hint.targets?.length?'Remove the listed cards from the board.':'There are no eligible targets for Scorch.';
@@ -108,6 +144,10 @@
   }
 
   const serverMessages = {
+    "Could not decode audio": "Не удалось декодировать аудио",
+    "Truncated WAV file": "WAV обрезан",
+    "Unsupported WAV format. Use PCM WAV or MP3.": "Неподдерживаемый WAV; используйте PCM WAV или MP3",
+    "Empty WAV file": "Пустой WAV",
     "Game engine unavailable": "Модуль игры недоступен",
     "Invalid command ID": "Некорректный ID команды",
     "Missing action": "Не задано действие",

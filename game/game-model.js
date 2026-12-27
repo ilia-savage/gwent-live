@@ -4,20 +4,21 @@ function gameError(message){
   return new Error(globalThis.GwentLocale?.serverError?.(message) ?? message);
 }
 const ids=typeof module!=='undefined'?require('./card-ids'):globalThis.GwentCardIds;
-const aliases={'mysterious-elf-neutral':{name:'Аваллак’х (Таинственный эльф)'},'black-infantry-archer-nilfgaard':{name:'Лучник Чёрной Пехоты (Лучник Бурой Хоругви)'},'cow-neutral':{name:'Приманка (Корова)',row:'melee'},'bovine-defense-force-neutral':{name:'Приманенный бес (Скотские Вооруженные Силы)'}};
 const BOVINE_ID='bovine-defense-force-neutral';
 const HEMDALL_ID='hemdall-skellige';
 const retailSummon=card=>card.registryId==='retail-2025-cow'?BOVINE_ID:card.registryId==='retail-2025-kambi'?HEMDALL_ID:null;
-const prepare=cards=>ids.migrate(cards).map(c=>({...c,...(c._edited?{}:aliases[c.id])}));let catalog=prepare(sourceCatalog);const sides=['top','bottom'];
-const ROWS={melee:{name:'Рукопашный ряд',weather:'frost'},ranged:{name:'Дальнобойный ряд',weather:'fog'},siege:{name:'Осадный ряд',weather:'rain'}};
+const prepare=ids.migrate;
+let catalog=prepare(sourceCatalog);
+const sides=['top','bottom'];
+const ROWS={melee:{name:'Close combat row',weather:'frost'},ranged:{name:'Ranged row',weather:'fog'},siege:{name:'Siege row',weather:'rain'}};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
-const blank=()=>({gameId:uid(),round:1,phase:'playing',startingPlayer:null,players:{top:{name:'Верхний игрок',rounds:0,leader:'',deck:10,discard:0,lives:2,passed:false},bottom:{name:'Нижний игрок',rounds:0,leader:'',deck:10,discard:0,lives:2,passed:false}},cards:[],graveyard:{top:[],bottom:[]},graveyardComplete:true,weather:[],horns:{top:{melee:false,ranged:false,siege:false},bottom:{melee:false,ranged:false,siege:false}},cameraSlots:{},registry:[],decks:{top:{},bottom:{}},abilityLog:[],leaderHorns:{},roundHistory:[]});
-function normalize(value){const state={...blank(),...ids.migrate(clone(value||{}))};for(const p of sides){state.players[p]={...blank().players[p],...state.players?.[p]};state.players[p].name=String(state.players[p].name||p).slice(0,60);state.players[p].lives=Math.max(0,Math.min(2,Number(state.players[p].lives)??2));state.horns[p]||=blank().horns[p];state.decks[p]||={};}for(const key of ['cards','weather','registry','abilityLog','roundHistory'])if(!Array.isArray(state[key]))throw gameError('Invalid state: '+key);if(state.cards.length>200||state.abilityLog.length>200||state.registry.length>500)throw gameError('State too large');state.cameraSlots||={};for(const card of [...state.cards,...Object.values(state.cameraSlots).flat()])delete card.decoyCovered;state.leaderHorns||={};if(!value?.graveyard)state.graveyardComplete=false;return state;}
+const blank=()=>({gameId:uid(),round:1,phase:'playing',startingPlayer:null,players:{top:{name:'Top player',rounds:0,leader:'',deck:10,discard:0,lives:2,passed:false},bottom:{name:'Bottom player',rounds:0,leader:'',deck:10,discard:0,lives:2,passed:false}},cards:[],graveyard:{top:[],bottom:[]},graveyardComplete:true,weather:[],horns:{top:{melee:false,ranged:false,siege:false},bottom:{melee:false,ranged:false,siege:false}},cameraSlots:{},registry:[],decks:{top:{},bottom:{}},abilityLog:[],leaderHorns:{},roundHistory:[]});
+function normalize(value){const state={...blank(),...ids.migrate(clone(value||{}))};for(const p of sides){state.players[p]={...blank().players[p],...state.players?.[p]};state.players[p].leader=ids.leaderName(state.players[p].leader,state.matchCatalog||catalog);state.players[p].name=String(state.players[p].name||p).slice(0,60);state.players[p].lives=Math.max(0,Math.min(2,Number(state.players[p].lives)??2));state.horns[p]||=blank().horns[p];state.decks[p]||={};}for(const key of ['cards','weather','registry','abilityLog','roundHistory'])if(!Array.isArray(state[key]))throw gameError('Invalid state: '+key);if(state.cards.length>200||state.abilityLog.length>200||state.registry.length>500)throw gameError('State too large');state.cameraSlots||={};for(const card of [...state.cards,...Object.values(state.cameraSlots).flat()])delete card.decoyCovered;state.leaderHorns||={};if(!value?.graveyard)state.graveyardComplete=false;return state;}
 function create(initial){let state=normalize(initial),pending=[];const render=()=>{};const allCards=()=>state.matchCatalog||catalog;
   if(!initial?.graveyard){state.graveyard={top:[],bottom:[]};state.graveyardComplete=false;}
   for(const p of sides)if(!Array.isArray(state.graveyard[p])||state.graveyard[p].length>200)throw gameError('Invalid discard pile');
-  const unit=c=>c.type==='unit'||(!c.type&&!!ROWS[c.row]&&!/чучело|казнь/i.test(c.name));
+  const unit=c=>c.type==='unit'||(!c.type&&!!ROWS[c.row]&&!GwentRules.isDecoy(c)&&!GwentRules.isScorch(c));
   const ordinary=c=>unit(c)&&!GwentRules.isHero(c);
   function discard(card){if(!unit(card)||!sides.includes(card.player)||isAvenger(card))return;const pile=state.graveyard[card.player];if(!pile.some(c=>c.id===card.id))pile.push({...clone(card),discardedRound:state.round});if(pile.length>200){pile.shift();state.graveyardComplete=false;}}
   function samePrint(a,b){const ids=[a.registryId,a.formRegistryId].filter(Boolean),other=[b.registryId,b.formRegistryId].filter(Boolean);return ids.length&&other.length?ids.some(id=>other.includes(id)):!ids.length&&!other.length&&a.name===b.name&&a.power===b.power;}
@@ -30,7 +31,7 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
     const savedEarly=state.earlySummons||state.earlyBovines;
     const earlySummons=new Set(Array.isArray(savedEarly)?savedEarly:[]);
     for(const p of sides){
-      const countDecoys=cards=>cards.filter(c=>c.player===p&&/чучело/i.test(c.name)).length;
+      const countDecoys=cards=>cards.filter(c=>c.player===p&&GwentRules.isDecoy(c)).length;
       let decoys=Math.max(0,countDecoys(state.cards)-countDecoys(before));
       const placedSummons=state.cards.filter(card=>card.player===p&&[BOVINE_ID,HEMDALL_ID].includes(card.registryId)&&
         (earlySummons.has(card.id)||remaining.includes(card)));
@@ -54,14 +55,14 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
     for(const c of remaining.filter(unit)){const pile=state.graveyard[c.player];const i=pile.findIndex(old=>samePrint(old,c));if(i>=0)pile.splice(i,1);}
   }
   function randomUnits(cards,count){const pool=[...cards],chosen=[];while(pool.length&&chosen.length<count)chosen.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);return chosen;}
-  function selectionText(cards){return cards.map(c=>c.name+' — '+c.power+' силы, '+ROWS[c.row]?.name.toLowerCase()).join('; ');}
+  function selectionText(cards){return cards.map(c=>c.name+' — '+c.power+' strength, '+ROWS[c.row]?.name.toLowerCase()).join('; ');}
   // Placement belongs to the match, not the camera slot's lifetime or round.
   // Seed older saves before their first update so existing leaders stay silent.
   if(!state.leaderPlacements){state.leaderPlacements={};for(const card of [...Object.values(state.cameraSlots).flat(),...(state.soundEvents||[]).filter(e=>e.kind==='leader-place')])if(card.type==='leader'||card.kind==='leader-place')state.leaderPlacements[card.player]=true;}
   function cameraSpecials(){return Object.values(state.cameraSlots).flat();}
   function activeWeather(){const physical=cameraSpecials().filter(c=>!(state.ignoredWeather||[]).includes(c.id)).flatMap(c=>GwentRules.weatherFor(c));return physical.includes('clear')?[]:[...new Set([...state.weather,...physical])];}
   function clearWeatherEffect(){state.weather=[];state.ignoredWeather=cameraSpecials().filter(c=>c.type==='weather').map(c=>c.id);}
-  function leaderFor(player){const name=state.players[player].leader;if(!name)return undefined;const card=allCards().find(c=>c.type==='leader'&&c.name===name);return card?.faction==='Специальные'&&card.id?.startsWith('francesca-findabair-')?{...card,faction:'Скоя’таэли'}:card;}
+  function leaderFor(player){const name=state.players[player].leader;if(!name)return undefined;const card=allCards().find(c=>c.type==='leader'&&c.name===name);return card?.faction==='Special'&&card.id?.startsWith('francesca-findabair-')?{...card,faction:'Scoia’tael'}:card;}
   function leaderEnabled(player){
     const other=player==='top'?'bottom':'top';
     const effect=GwentRules.leaderEffect(leaderFor(other));
@@ -84,7 +85,7 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
       const leader=leaders[index];
       const enabled=leaders.every(Boolean)&&activeLeaderEffect(player).openingDraw;
       if(enabled&&!existing){
-        note(leader.name+': возьмите одну дополнительную карту из своей колоды в начале партии.',null,
+        note(leader.name+': draw an extra card at the start of the match.',null,
           {player,...hintSource(leader),message:'leader-opening-draw'});
       }else if(!enabled&&existing){
         state.abilityLog=state.abilityLog.filter(hint=>hint!==existing);
@@ -106,7 +107,7 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
   function effectFor(card, row, cards) {return GwentRules.scoreCard(card,cards,optionsFor(card));}
   function rowCards(player,row) { return state.cards.filter(c => c.player===player && c.row===row); }
   const isRetailCow=card=>card.registryId==='retail-2025-cow';
-  const isCow=card=>!isRetailCow(card)&&!card.cowFiend&&(card.registryId==='cow-neutral'||/корова/i.test(card.name));
+  const isCow=card=>!isRetailCow(card)&&!card.cowFiend&&(card.registryId==='cow-neutral'||GwentRules.isCow(card));
   const isAvenger=card=>isCow(card)||(!card.avengerForm&&card.registryId==='kambi-skellige');
   function turnCow(card){
     const kambi=card.registryId==='kambi-skellige',targetId=kambi?'hemdall-skellige':'bovine-defense-force-neutral';
@@ -117,7 +118,7 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
     else state.cards.push({...turned,source:'virtual',zoneId:undefined});
     for(const zone of Object.keys(state.cameraSlots))state.cameraSlots[zone]=state.cameraSlots[zone].map(c=>c.id===card.id?turned:c);
     sound('card',{...turned,registryId:fiend.id,source:'effect'});
-    note(kambi?'Камби призывает Хеймдалля (11). Физическую карту Камби можно оставить на мате.':'Корова превращается в Приманенного беса (8). Физическую карту коровы можно оставить на мате.',null,{player:card.player,message:kambi?'kambi-transform':'cow-transform'});
+    note(kambi?'Kambi summons Hemdall (11).':'Cow becomes Bovine Defense Force (8).',null,{player:card.player,message:kambi?'kambi-transform':'cow-transform'});
     return turned;
   }
   function summonFromDiscard(player,targetId){
@@ -128,8 +129,8 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
     const summoned={...definition,id:uid(),registryId:targetId,player,row:'melee',source:'virtual'};
     state.cards.push(summoned);
     sound('card',{...summoned,source:'effect'});
-    note(hemdall?'Отправьте Камби в отбой и выложите Хеймдалля (11) из резервной колоды в рукопашный ряд.':
-      'Отправьте Корову в отбой и выложите Приманенного беса (8) из резервной колоды в рукопашный ряд.',
+    note(hemdall?'Discard Kambi and play Hemdall (11) from the side deck.':
+      'Discard Cow and play Bovine Defense Force (8) from the side deck.',
       null,{player,message:hemdall?'retail-kambi-summon':'retail-cow-summon'});
   }
   function transformBerserkers(){
@@ -137,14 +138,14 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
     for(const card of [...state.cards]){
       if(!GwentRules.has(card,'berserker')||card.formRegistryId)continue;
       if(!card.transformed&&!optionsFor(card).mardroeme&&!rowCards(card.player,card.row).some(c=>GwentRules.has(c,'mardroeme')))continue;
-      const young=/молод/i.test(card.name),targetId=young?'transformed-young-vildkaarl-skellige':'transformed-vildkaarl-skellige',definition=allCards().find(c=>c.id===targetId);
+      const young=GwentRules.isYoung(card),targetId=young?'transformed-young-vildkaarl-skellige':'transformed-vildkaarl-skellige',definition=allCards().find(c=>c.id===targetId);
       if(!definition)continue;
       const turned={...card,...definition,id:card.id,registryId:card.registryId||card.id,formRegistryId:targetId,player:card.player,row:card.row,zoneId:card.zoneId,source:card.source,transformed:true};
       state.cards=state.cards.map(c=>c.id===card.id?turned:c);
       for(const zone of Object.keys(state.cameraSlots))state.cameraSlots[zone]=state.cameraSlots[zone].map(c=>c.id===card.id?turned:c);
       if(!card.transformed)changed.push(turned);
     }
-    if(changed.length){sound('berserker-transform',{name:'Превращение берсерков',source:'effect'});note('Берсерки превратились: '+changed.map(c=>c.name+' ('+c.power+')').join(', ')+'. Физические карты можно оставить на мате.',null,{message:'berserker-transform',selection:changed.map(hintCard)});}
+    if(changed.length){sound('berserker-transform',{name:'Berserker transformation',source:'effect'});note('Transformed Berserkers: '+changed.map(c=>c.name+' ('+c.power+')').join(', ')+'. Leave the physical cards in place.',null,{message:'berserker-transform',selection:changed.map(hintCard)});}
   }
   function archiveBear(card){
     if(!card.transformed||!['transformed-vildkaarl-skellige','transformed-young-vildkaarl-skellige'].includes(card.formRegistryId)||(state.archivedBears||[]).includes(card.id))return;
@@ -193,15 +194,15 @@ function arrival(card){
  const reservation=card.source==='camera'&&state.cameraSounds?.board===state.round+'|'+(state.boardEpoch||0)?state.cameraSounds.entries[audioKey(card)]:null;
  if(reservation?.credits>0)reservation.credits--;else sound('card',card);
  const flags=[...new Set([...(card.abilities||[]),card.ability].filter(Boolean))],name=card.name,player=flags.includes('spy')?(card.player==='top'?'bottom':'top'):card.player,extra={player,sourceId:card.id,...hintSource(card),ability:flags.find(a=>['scorch','spy','medic','muster'].includes(a))||'info'};
- if(flags.includes('scorch')){const rowAttack=card.type==='unit'&&/рукопаш|дальнобойн|осадн/i.test(card.description||''),opponent=card.player==='top'?'bottom':'top',row=rowAttack?(/осадн/i.test(card.description)?'siege':/дальнобойн/i.test(card.description)?'ranged':'melee'):null,targets=GwentRules.scorchTargets(state.cards,optionsFor,rowAttack?opponent:null,row);note(name+': '+(targets.length?'уберите перечисленные карты с поля.':'подходящих целей для казни нет.'),targets,{...extra,shared:true});}
- else if(flags.includes('spy'))note(name+': возьмите 2 карты из своей колоды. Сила шпиона засчитывается противнику.',null,extra);
+ if(flags.includes('scorch')){const row=GwentRules.scorchRow(card),opponent=card.player==='top'?'bottom':'top',targets=GwentRules.scorchTargets(state.cards,optionsFor,row?opponent:null,row);note(name+': '+(targets.length?'remove the listed cards.':'no eligible Scorch targets.'),targets,{...extra,shared:true});}
+ else if(flags.includes('spy'))note(name+': draw two cards. The Spy scores for your opponent.',null,extra);
  else if(flags.includes('medic')){
   const random=sides.some(p=>activeLeaderEffect(p).randomMedic);
-  note(name+(random?': выберите случайный обычный отряд из своего отбоя, верните его на поле и выполните его способность.':': верните один обычный отряд (не героя) из своего отбоя на поле. Выполните его способность.'),null,random?{...extra,message:'medic-random'}:extra);
+  note(name+(random?': revive a random non-Hero unit and resolve its ability.':': revive a non-Hero unit and resolve its ability.'),null,random?{...extra,message:'medic-random'}:extra);
  }
- else if(flags.includes('muster')||/чучело/i.test(name))note(name+': '+(card.description||'Выполните действие физическими картами.'),null,{...extra,message:flags.includes('muster')?'muster':'decoy'});
+ else if(flags.includes('muster')||GwentRules.isDecoy(card))note(name+': '+(card.description||'Resolve using the physical cards.'),null,{...extra,message:flags.includes('muster')?'muster':'decoy'});
  else if(['retail-2025-geralt','retail-2025-ciri','kambi-skellige'].includes(card.registryId)&&card.description)note(card.description,null,extra);
- if(GwentRules.weatherFor(card).includes('clear')){clearWeatherEffect();note(name+': уберите погодные карты с мата; ясное небо отправьте в отбой.',null,{player:card.player,...hintSource(card),shared:true,message:'clear-weather'});}
+ if(GwentRules.weatherFor(card).includes('clear')){clearWeatherEffect();note(name+': remove weather cards and discard Clear Weather.',null,{player:card.player,...hintSource(card),shared:true,message:'clear-weather'});}
 }
   function applyCamera(zoneId,entries,deferRender=false){
     if(!/^(top|bottom)-(melee|ranged|siege)(-horn)?$|^(top|bottom)-(weather|leader)$/.test(zoneId))return;
@@ -212,7 +213,7 @@ function arrival(card){
     // A detected physical horn owns this slot; a stale manual flag must not
     // keep doubling its row after the camera confirms removal.
     if(zoneId.endsWith('-horn'))state.horns[player][row]=false;
-    if(/-(melee|ranged|siege)$/.test(zoneId)){state.cards=state.cards.filter(c=>!(c.source==='camera'&&c.zoneId===zoneId));state.cards.push(...next.filter(c=>c.type==='unit'||/чучело/i.test(c.name)).filter(c=>!(state.suppressedCamera||[]).includes(c.id)));}
+    if(/-(melee|ranged|siege)$/.test(zoneId)){state.cards=state.cards.filter(c=>!(c.source==='camera'&&c.zoneId===zoneId));state.cards.push(...next.filter(c=>c.type==='unit'||GwentRules.isDecoy(c)).filter(c=>!(state.suppressedCamera||[]).includes(c.id)));}
     if(row==='leader'&&next[0])state.players[player].leader=next[0].name;
     for(const card of next)if(!old.some(c=>c.id===card.id)&&!virtualUsed.has(card.id))pending.push(card);
     for(const card of removed)if(isAvenger(card)){
@@ -225,12 +226,12 @@ function arrival(card){
   function applyCameraBatch(updates){for(const update of updates)if(!update.leaderBack)applyCamera(update.zoneId,update.entries,true);while(pending.length)arrival(pending.shift());transformBerserkers();for(const update of updates)if(update.leaderBack&&/^(top|bottom)-leader$/.test(update.zoneId))observeLeaderBack(update.zoneId.split('-')[0],update.leaderBack,true);}
   function activateLeader(player,deferRender=false){
     const card=leaderFor(player);
-    if(!card){note('Сначала выберите полное название лидера в поле «Лидер».',null,{message:'leader-select'});return false;}
+    if(!card){note('Choose a leader first.',null,{message:'leader-select'});return false;}
     const {kind,row,weather,discard,passive}=GwentRules.leaderEffect(card);
     if(passive)return false;
     const hint=hintSource(card);
-    if(!leaderEnabled(player)){note(card.name+': способность отменена вражеским лидером.',null,{...hint,message:'leader-cancelled'});return false;}
-    if(state.players[player].leaderUsed){note('Способность этого лидера уже использована.',null,{message:'leader-used'});return false;}
+    if(!leaderEnabled(player)){note(card.name+': cancelled by the opposing leader.',null,{...hint,message:'leader-cancelled'});return false;}
+    if(state.players[player].leaderUsed){note('Leader ability already used.',null,{message:'leader-used'});return false;}
     state.players[player].leaderUsed=true;
     sound('card',card);
     if(discard==='shuffle'){state.graveyard={top:[],bottom:[]};state.graveyardComplete=true;}
@@ -238,21 +239,21 @@ function arrival(card){
     switch(kind){
       case 'clear-weather':
         clearWeatherEffect();
-        note(card.name+': уберите все карты погоды с поля.',null,{...hint,message:'leader-weather-clear'});
+        note(card.name+': remove all weather cards.',null,{...hint,message:'leader-weather-clear'});
         break;
       case 'horn':
         state.leaderHorns[player]||={};
         state.leaderHorns[player][row]=true;
-        note(card.name+': эффект рога включён в '+ROWS[row].name+'.',null,{...hint,message:'leader-horn',row});
+        note(card.name+': Horn active in the '+ROWS[row].name+'.',null,{...hint,message:'leader-horn',row});
         break;
       case 'scorch': {
         const targets=GwentRules.scorchTargets(state.cards,optionsFor,player==='top'?'bottom':'top',row);
-        note(card.name+': '+(targets.length?'уберите самые сильные карты отмеченного ряда.':'подходящих целей нет.'),targets,{...hint,ability:'scorch'});
+        note(card.name+': '+(targets.length?'remove the strongest cards in the marked row.':'no eligible targets.'),targets,{...hint,ability:'scorch'});
         break;
       }
       case 'weather':
         state.weather=[...new Set([...state.weather,weather])];
-        note(card.name+': выложите соответствующую карту погоды.',null,{...hint,message:'leader-weather'});
+        note(card.name+': play the corresponding weather card.',null,{...hint,message:'leader-weather'});
         break;
       default:
         note(card.name+': '+(card.description||''),null,hint);
@@ -260,7 +261,7 @@ function arrival(card){
     if(!deferRender)render();
     return true;
   }
-  function observeLeaderBack(player,faction,deferRender=false){if(!['top','bottom'].includes(player))return false;const card=leaderFor(player);if(!card||card.faction!==faction||state.players[player].leaderUsed||!leaderEnabled(player))return false;return activateLeader(player,deferRender);}
+  function observeLeaderBack(player,faction,deferRender=false){if(!['top','bottom'].includes(player))return false;const card=leaderFor(player);if(!card||card.faction!==ids.faction(faction)||state.players[player].leaderUsed||!leaderEnabled(player))return false;return activateLeader(player,deferRender);}
 
 function playerScore(player){return Object.keys(ROWS).reduce((sum,row)=>sum+rowCards(player,row).reduce((s,c)=>s+effectFor(c,row,rowCards(player,row)),0),0);}
 function faction(p){return state.players[p].faction||leaderFor(p)?.faction||'';}
@@ -268,19 +269,19 @@ function prepareRoundCarry(){
  if(state.roundCarry?.from===state.round)return state.roundCarry;
  const plan={from:state.round,to:state.round+1,monsters:{},skellige:{}};state.roundCarry=plan;
  for(const p of sides){
-  if(faction(p)==='Чудовища'){
+  if(faction(p)==='Monsters'){
    const selected=randomUnits(state.cards.filter(c=>c.player===p&&ordinary(c)&&!isAvenger(c)),1);plan.monsters[p]=clone(selected);
-   note(selected.length?'Оставьте на поле для следующего раунда: '+selectionText(selected)+'. Выбран случайно; остальные отряды отправьте в отбой.':'На поле не было подходящих обычных отрядов для способности Чудовищ.',null,{player:p,ability:'faction',message:'monsters',sourceName:'Чудовища · следующий раунд',selection:clone(selected),carryTo:plan.to});
+   note(selected.length?'Keep for next round: '+selectionText(selected)+'. Discard the remaining units.':'No eligible units for the Monsters ability.',null,{player:p,ability:'faction',message:'monsters',sourceName:'Monsters · next round',selection:clone(selected),carryTo:plan.to});
   }
-  if(plan.to===3&&faction(p)==='Скеллиге'){
+  if(plan.to===3&&faction(p)==='Skellige'){
    const pool=[...state.graveyard[p],...state.cards.filter(c=>c.player===p&&!isAvenger(c))].filter(ordinary),unique=[...new Map(pool.map(c=>[c.id,c])).values()];
    const selected=state.graveyardComplete?randomUnits(unique,2):[];plan.skellige[p]=clone(selected);
-   note(!state.graveyardComplete?'Подготовьте к третьему раунду до двух случайных обычных отрядов из своего отбоя, включая отряды завершённого раунда. Герои и специальные карты не участвуют. История отбоя этой сохранённой партии неполная: выберите карты физически.':selected.length?'Для третьего раунда оставьте или верните на поле: '+selectionText(selected)+'. Если карта уже в отбое, достаньте её. Карты выбраны случайно; герои и специальные карты исключены.':'В вашем отбое нет подходящих обычных отрядов для возвращения в третьем раунде.',null,{player:p,ability:'faction',message:'skellige',incompleteGraveyard:!state.graveyardComplete,sourceName:'Скеллиге · подготовка третьего раунда',selection:clone(selected),carryTo:3});
+   note(!state.graveyardComplete?'Incomplete discard history. Choose up to two random non-Hero units for round three.':selected.length?'Return for round three: '+selectionText(selected)+'. Retrieve them from the discard pile if needed.':'No eligible units for round three.',null,{player:p,ability:'faction',message:'skellige',incompleteGraveyard:!state.graveyardComplete,sourceName:'Skellige · prepare round three',selection:clone(selected),carryTo:3});
   }
  }
  return plan;
 }
-function settle(){if(state.phase!=='playing')return;if(state.abilityLog.some(e=>!e.done&&e.targets?.some(id=>state.cards.some(c=>c.id===id))))throw gameError('Remove the indicated Scorch targets and confirm first');const scores={top:playerScore('top'),bottom:playerScore('bottom')};let winner=scores.top>scores.bottom?'top':scores.bottom>scores.top?'bottom':null;if(!winner&&(faction('top')==='Нильфгаард')!==(faction('bottom')==='Нильфгаард'))winner=faction('top')==='Нильфгаард'?'top':'bottom';for(const p of sides){state.players[p].passed=true;if(p!==winner)state.players[p].lives=Math.max(0,state.players[p].lives-1);else state.players[p].rounds++;}const dead=sides.filter(p=>state.players[p].lives<=0);state.phase=dead.length?'match-ended':'round-ended';state.result={round:state.round,scores,winner,matchWinner:dead.length===1?(dead[0]==='top'?'bottom':'top'):null};state.roundHistory.push(clone(state.result));sound('round');if(state.phase==='round-ended')prepareRoundCarry();}
+function settle(){if(state.phase!=='playing')return;if(state.abilityLog.some(e=>!e.done&&e.targets?.some(id=>state.cards.some(c=>c.id===id))))throw gameError('Remove the indicated Scorch targets and confirm first');const scores={top:playerScore('top'),bottom:playerScore('bottom')};let winner=scores.top>scores.bottom?'top':scores.bottom>scores.top?'bottom':null;if(!winner&&(faction('top')==='Nilfgaard')!==(faction('bottom')==='Nilfgaard'))winner=faction('top')==='Nilfgaard'?'top':'bottom';for(const p of sides){state.players[p].passed=true;if(p!==winner)state.players[p].lives=Math.max(0,state.players[p].lives-1);else state.players[p].rounds++;}const dead=sides.filter(p=>state.players[p].lives<=0);state.phase=dead.length?'match-ended':'round-ended';state.result={round:state.round,scores,winner,matchWinner:dead.length===1?(dead[0]==='top'?'bottom':'top'):null};state.roundHistory.push(clone(state.result));sound('round');if(state.phase==='round-ended')prepareRoundCarry();}
 function requireSide(p){if(!sides.includes(p))throw gameError('Unknown player');return p;}
 function action(a){
  a=ids.migrate(a);
@@ -314,11 +315,11 @@ function actionBody(a){if(!a||typeof a.type!=='string')throw gameError('Missing 
   for(const card of discarded){const targetId=retailSummon(card);if(targetId)summonFromDiscard(card.player,targetId);}
   for(const card of state.cards)if(monsterChoices[card.player]?.some(c=>c.id===card.id)&&card.source!=='camera'){card.source='virtual';delete card.zoneId;}
   for(const p of sides){state.players[p].passed=false;
-   if(p===previousWinner&&faction(p)==='Королевства Севера')note('За победу возьмите одну карту из колоды.',null,{player:p,message:'northern-realms'});
+   if(p===previousWinner&&faction(p)==='Northern Realms')note('Draw one card for winning the round.',null,{player:p,message:'northern-realms'});
   }state.result=null;return;
  }
  if(a.type==='ack'){const event=state.abilityLog.find(e=>e.id===a.id);if(event&&!event.done){if(event.targets?.length){const cows=state.cards.filter(c=>event.targets.includes(c.id)&&isAvenger(c)),ids=new Set(event.targets.filter(id=>!cows.some(c=>c.id===id)));for(const card of state.cards)if(ids.has(card.id))archiveBear(card);state.cards=state.cards.filter(c=>!ids.has(c.id));state.suppressedCamera=[...new Set([...(state.suppressedCamera||[]),...ids])];for(const card of cows)turnCow(card);}event.done=true;}return;}
- if(a.type==='player'){requireSide(a.player);if(!['name','leader','faction'].includes(a.key))throw gameError('Unknown field');state.players[a.player][a.key]=String(a.value||'').slice(0,160);return;}
+ if(a.type==='player'){requireSide(a.player);if(!['name','leader','faction'].includes(a.key))throw gameError('Unknown field');const value=String(a.value||'').slice(0,160);state.players[a.player][a.key]=a.key==='faction'?ids.faction(value):a.key==='leader'?ids.leaderName(value,allCards()):value;return;}
  if(a.type==='counter'){requireSide(a.player);if(!['deck','discard'].includes(a.key))throw gameError('Unknown counter');state.players[a.player][a.key]=Math.max(0,Math.min(999,state.players[a.player][a.key]+Number(a.delta||0)));return;}
  if(a.type==='deck'){requireSide(a.player);if(!catalog.some(c=>c.id===a.cardId))throw gameError('Card not found');const deck=state.decks[a.player];deck[a.cardId]=Math.max(0,Math.min(99,(deck[a.cardId]||0)+Number(a.delta||0)));if(!deck[a.cardId])delete deck[a.cardId];return;}
  if(a.type==='registry'){if(!Array.isArray(a.cards)||a.cards.length>500)throw gameError('Invalid catalog');state.registry=a.cards;return;}
@@ -338,7 +339,7 @@ function actionBody(a){if(!a||typeof a.type!=='string')throw gameError('Missing 
  if(a.type==='horn'){requireSide(a.player);if(!ROWS[a.row])throw gameError('Unknown row');state.horns[a.player][a.row]=!state.horns[a.player][a.row];return;}
  if(a.type==='weather'){if(['frost','fog','rain'].includes(a.weather)&&!state.weather.includes(a.weather))sound('weather',{row:null,abilities:[],name:a.weather,weather:[a.weather]});if(a.weather==='clear')clearWeatherEffect();else if(['frost','fog','rain'].includes(a.weather))state.weather=state.weather.includes(a.weather)?state.weather.filter(w=>w!==a.weather):[...state.weather,a.weather];return;}
  if(a.type==='remove-card'){const removed=state.cards.find(c=>c.id===a.id);if(removed&&isAvenger(removed)){turnCow(removed);return;}for(const card of state.cards)if(card.id===a.id)archiveBear(card);state.cards=state.cards.filter(c=>c.id!==a.id);state.suppressedCamera=[...new Set([...(state.suppressedCamera||[]),a.id])];return;}
- if(a.type==='add-card'){requireSide(a.card.player);if(!ROWS[a.card.row])throw gameError('Unknown row');const definition=catalog.find(c=>c.id===a.card.registryId)||{},card={...restoreBear(definition,a.card.player),...a.card,id:uid(),name:String(a.card.name||definition.name||'Отряд').slice(0,160),power:Math.max(0,Math.min(999,Number(a.card.power)||0)),source:'manual'};if(card.formRegistryId){const form=allCards().find(c=>c.id===card.formRegistryId);if(form)Object.assign(card,form,{id:card.id,registryId:a.card.registryId||definition.id,row:a.card.row,player:a.card.player,source:'manual'});}state.cards.push(card);arrival(card);transformBerserkers();return;}
+ if(a.type==='add-card'){requireSide(a.card.player);if(!ROWS[a.card.row])throw gameError('Unknown row');const definition=catalog.find(c=>c.id===a.card.registryId)||{},card={...restoreBear(definition,a.card.player),...a.card,id:uid(),name:String(a.card.name||definition.name||'Unit').slice(0,160),power:Math.max(0,Math.min(999,Number(a.card.power)||0)),source:'manual'};if(card.formRegistryId){const form=allCards().find(c=>c.id===card.formRegistryId);if(form)Object.assign(card,form,{id:card.id,registryId:a.card.registryId||definition.id,row:a.card.row,player:a.card.player,source:'manual'});}state.cards.push(card);arrival(card);transformBerserkers();return;}
  if(a.type==='clear-board'){state.cards=[];state.cameraSlots={};state.weather=[];state.horns=blank().horns;state.suppressedCamera=[];state.ignoredWeather=[];state.boardEpoch=(state.boardEpoch||0)+1;return;}
  throw gameError('Unknown action');
 }

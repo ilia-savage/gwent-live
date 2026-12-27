@@ -14,7 +14,7 @@ DESKTOP = Path("desktop")
 PACKAGE = json.loads((DESKTOP / "package.json").read_bytes())
 VERSION = PACKAGE["version"]
 INSTALLER = f"Gwent-Live-{VERSION}-Windows-x64.exe"
-DATA = {"data/card-id-aliases.json", "data/recognition-registry.json"}
+DATA = {"data/legacy-ru.json", "data/recognition-registry.json"}
 ASSETS = set(json.loads(Path("web/assets.json").read_bytes()).values())
 PRIVATE = re.compile(
     r"(^|/)(sounds|media|bundled-packs|reference-photos|reference-images|certificates|"

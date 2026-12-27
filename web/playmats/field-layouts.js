@@ -2,10 +2,10 @@
   'use strict';
   function defaultZones(){
     const zones=[];const add=(id,label,x,y,w,h)=>zones.push({id,label,x,y,w,h});
-    const rows=[['top-siege','Верх · осадный',.04],['top-ranged','Верх · дальнобойный',.177],['top-melee','Верх · рукопашный',.329],['bottom-melee','Низ · рукопашный',.505],['bottom-ranged','Низ · дальнобойный',.657],['bottom-siege','Низ · осадный',.809]];
-    rows.forEach(([id,label,y])=>{add(id,label,.292,y,.532,.137);add(id+'-horn',label+' · рог',.177,y,.104,.137);});
-    add('top-leader','Верх · лидер',.035,.04,.112,.137);add('bottom-leader','Низ · лидер',.035,.809,.112,.137);
-    ['top','bottom'].forEach((side)=>{const top=side==='top';add(side+'-weather',(top?'Верх':'Низ')+' · погода',.84,top?.329:.505,.12,.137);});
+    const rows=[['top-siege','Top · siege',.04],['top-ranged','Top · ranged',.177],['top-melee','Top · close combat',.329],['bottom-melee','Bottom · close combat',.505],['bottom-ranged','Bottom · ranged',.657],['bottom-siege','Bottom · siege',.809]];
+    rows.forEach(([id,label,y])=>{add(id,label,.292,y,.532,.137);add(id+'-horn',label+' · horn',.177,y,.104,.137);});
+    add('top-leader','Top · leader',.035,.04,.112,.137);add('bottom-leader','Bottom · leader',.035,.809,.112,.137);
+    ['top','bottom'].forEach((side)=>{const top=side==='top';add(side+'-weather',(top?'Top':'Bottom')+' · weather',.84,top?.329:.505,.12,.137);});
     return zones;
   }
   // Normalized slot coordinates measured on the retail rulebook's board diagram.
@@ -17,9 +17,9 @@
       Object.assign(zone,{x:horn ? .216 : .301,y:rowPositions[Math.floor(index/2)],w:horn ? .081 : .486,h:.15});
     }
     zones.push(
-      {id:'top-leader',label:'Верх · лидер',x:.842,y:.041,w:.077,h:.151},
-      {id:'bottom-leader',label:'Низ · лидер',x:.077,y:.805,w:.077,h:.153},
-      {id:'top-weather',label:'Общая зона погоды',x:.094,y:.392,w:.107,h:.215}
+      {id:'top-leader',label:'Top · leader',x:.842,y:.041,w:.077,h:.151},
+      {id:'bottom-leader',label:'Bottom · leader',x:.077,y:.805,w:.077,h:.153},
+      {id:'top-weather',label:'Shared weather zone',x:.094,y:.392,w:.107,h:.215}
     );
     return zones;
   }
@@ -27,14 +27,14 @@
   // Nominal slots measured against the publisher's flat product images.
   function pairedZones(){
     const result=[];
-    const add=(side,kind,label,x,y,w,h)=>result.push({id:side+'-'+kind,label:(side==='top'?'Верх':'Низ')+' · '+label,x:side==='top'?1-x-w:x,y:side==='top'?(1-y-h)/2:.5+y/2,w,h:h/2});
+    const add=(side,kind,label,x,y,w,h)=>result.push({id:side+'-'+kind,label:(side==='top'?'Top':'Bottom')+' · '+label,x:side==='top'?1-x-w:x,y:side==='top'?(1-y-h)/2:.5+y/2,w,h:h/2});
     for(const side of ['top','bottom']){
-      for(const [row,label,y] of [['melee','рукопашный',.023],['ranged','дальнобойный',.345],['siege','осадный',.666]]){
+      for(const [row,label,y] of [['melee','close combat',.023],['ranged','ranged',.345],['siege','siege',.666]]){
         add(side,row,label,.214,y,.573,.305);
-        add(side,row+'-horn',label+' · рог',.123,y,.088,.305);
+        add(side,row+'-horn',label+' · horn',.123,y,.088,.305);
       }
-      add(side,'leader','лидер',.013,.666,.086,.305);
-      add(side,'weather','погода',.013,.023,.086,.308);
+      add(side,'leader','leader',.013,.666,.086,.305);
+      add(side,'weather','weather',.013,.023,.086,.308);
     }
     return result;
   }

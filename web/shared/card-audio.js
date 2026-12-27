@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+const rules=typeof module!=='undefined'?require('../../game/rules'):root.GwentRules;
 const EFFECTS={
   melee:'melee.wav',ranged:'ranged.wav',siege:'siege.wav',hero:'hero.wav',
   spy:'spy.wav',frost:'frost.wav',fog:'fog.wav',rain:'rain-effect.mp3',
@@ -44,7 +45,7 @@ function filesFor(event,manifest,random=Math.random,language='ru'){
   if(event.kind==='berserker-transform')return [TRANSFORM_EFFECT];
   if(event.kind==='round')return ['Sounds/'+EFFECTS.round];
   const flags=[...(event.abilities||[]),event.ability];
-  const effect=event.kind==='leader-place'?'leaderPlace':event.cardType==='leader'||event.type==='leader'?'leader':event.weather?.find(w=>EFFECTS[w])||(/чучело/i.test(event.name||'')?'decoy':/корова/i.test(event.name||'')?'cow':flags.includes('scorch')?'scorch':flags.includes('horn')?'horn':flags.includes('spy')?'spy':event.hero?'hero':event.row);
+  const effect=event.kind==='leader-place'?'leaderPlace':event.cardType==='leader'||event.type==='leader'?'leader':event.weather?.find(w=>EFFECTS[w])||(rules.isDecoy(event)?'decoy':rules.isCow(event)?'cow':flags.includes('scorch')?'scorch':flags.includes('horn')?'horn':flags.includes('spy')?'spy':event.hero?'hero':event.row);
   const files=EFFECTS[effect]?['Sounds/'+EFFECTS[effect]]:[];
   const entry=voiceCards(manifest,language)[event.cardId];
   const voices=entry?.files||[];
@@ -74,11 +75,11 @@ async function playSequence(files,{load,play,valid=()=>true,onError=()=>{}}){
 }
 function decodePcmWav(bytes,context){
   const view=new DataView(bytes),tag=offset=>String.fromCharCode(...new Uint8Array(bytes,offset,4));
-  if(view.byteLength<44||tag(0)!=='RIFF'||tag(8)!=='WAVE')throw new Error('Не удалось декодировать аудио');
+  if(view.byteLength<44||tag(0)!=='RIFF'||tag(8)!=='WAVE')throw new Error(globalThis.GwentLocale?.serverError('Could not decode audio') ?? 'Could not decode audio');
   let format=null,data=null;
-  for(let pos=12;pos+8<=view.byteLength;){const size=view.getUint32(pos+4,true),start=pos+8;if(start+size>view.byteLength)throw new Error('WAV обрезан');const id=tag(pos);if(id==='fmt '&&size>=16){let code=view.getUint16(start,true);if(code===65534&&size>=40)code=view.getUint16(start+24,true);format={code,channels:view.getUint16(start+2,true),rate:view.getUint32(start+4,true),align:view.getUint16(start+12,true),bits:view.getUint16(start+14,true)};}if(id==='data')data={start,size};pos=start+size+(size%2);}
-  if(!format||!data||![1,3].includes(format.code)||format.channels<1||format.channels>8||format.rate<8000||format.rate>192000||!(format.code===1?[8,16,24,32]:[32]).includes(format.bits)||format.align!==format.channels*format.bits/8)throw new Error('Неподдерживаемый WAV; используйте PCM WAV или MP3');
-  const frames=Math.floor(data.size/format.align);if(!frames)throw new Error('Пустой WAV');const buffer=context.createBuffer(format.channels,frames,format.rate),size=format.bits/8;
+  for(let pos=12;pos+8<=view.byteLength;){const size=view.getUint32(pos+4,true),start=pos+8;if(start+size>view.byteLength)throw new Error(globalThis.GwentLocale?.serverError('Truncated WAV file') ?? 'Truncated WAV file');const id=tag(pos);if(id==='fmt '&&size>=16){let code=view.getUint16(start,true);if(code===65534&&size>=40)code=view.getUint16(start+24,true);format={code,channels:view.getUint16(start+2,true),rate:view.getUint32(start+4,true),align:view.getUint16(start+12,true),bits:view.getUint16(start+14,true)};}if(id==='data')data={start,size};pos=start+size+(size%2);}
+  if(!format||!data||![1,3].includes(format.code)||format.channels<1||format.channels>8||format.rate<8000||format.rate>192000||!(format.code===1?[8,16,24,32]:[32]).includes(format.bits)||format.align!==format.channels*format.bits/8)throw new Error(globalThis.GwentLocale?.serverError('Unsupported WAV format. Use PCM WAV or MP3.') ?? 'Unsupported WAV format. Use PCM WAV or MP3.');
+  const frames=Math.floor(data.size/format.align);if(!frames)throw new Error(globalThis.GwentLocale?.serverError('Empty WAV file') ?? 'Empty WAV file');const buffer=context.createBuffer(format.channels,frames,format.rate),size=format.bits/8;
   for(let channel=0;channel<format.channels;channel++){const output=buffer.getChannelData(channel);for(let i=0;i<frames;i++){const pos=data.start+i*format.align+channel*size;let value;if(format.code===3)value=view.getFloat32(pos,true);else if(size===1)value=(view.getUint8(pos)-128)/128;else if(size===2)value=view.getInt16(pos,true)/32768;else if(size===3){const n=view.getUint8(pos)|(view.getUint8(pos+1)<<8)|(view.getUint8(pos+2)<<16);value=((n<<8)>>8)/8388608;}else value=view.getInt32(pos,true)/2147483648;output[i]=Number.isFinite(value)?Math.max(-1,Math.min(1,value)):0;}}
   return buffer;
 }
@@ -267,7 +268,7 @@ async function toggleAudio(){
 for(const button of buttons)button.onclick=toggleAudio;
 if(volume)volume.oninput=setVolume;
 const testButton=document.querySelector('#sound-test');
-if(testButton)testButton.onclick=()=>preview({id:'geralt-of-rivia-neutral',name:'Геральт из Ривии',hero:true});
+if(testButton)testButton.onclick=()=>preview({id:'geralt-of-rivia-neutral',name:'Geralt of Rivia',hero:true});
 root.addEventListener('gwent-game-state',e=>observeState(e.detail));
 function restoreAudio(){
   const wanted=audioPreference();setVolume();

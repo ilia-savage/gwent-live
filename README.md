@@ -131,10 +131,14 @@ The default image uses CPU matching. For a compatible NVIDIA Linux host, build w
 
 ## Source layout
 
+Run `node .github/check_catalog.cjs` after editing the catalog to check legacy saves, aliases, and card effects.
+
+
 - `backend/` contains the HTTP server, storage and recognition code.
 - `game/` contains the shared match model, rules, card ID migrations and Node worker.
 - `web/` contains browser pages, styles and scripts. `assets.json` maps public filenames to source paths. The server generates `/catalog-full.js` from the active card catalog.
-- `data/` contains the base catalog and legacy ID aliases.
+- `data/recognition-registry.json` is the English source of truth for cards. Keep IDs stable when editing labels. Set `weather` for weather cards and `scorchRow` for row-specific Scorch effects.
+- `data/legacy-ru.json` holds Russian display text, old image paths, and ID and faction mappings for existing saves and media packs. The server supplies these mappings to the browser through `/card-ids.js`. The Node worker reads the same file directly. `game/legacy-ru.js` handles older custom cards with rules encoded in free text.
 - `desktop/` contains the Electron launcher, phone pairing and Windows build files.
 
 The source is licensed under the [MIT License](LICENSE). No private reference photos, artwork or voice recordings are distributed here.

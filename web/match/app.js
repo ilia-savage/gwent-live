@@ -68,14 +68,9 @@
   }
   function playerScore(player){return model().score(player);}
   function renderGems(player) { const el=$(`#${player}-gems`);el.setAttribute('aria-label',t('Осталось жизней: ','Lives left: ')+(state.players[player].lives??2)); el.innerHTML=""; for(let n=0;n<2;n++){const gem=document.createElement("i");gem.className=`gem ${n<(state.players[player].lives??2)?"won":""}`;el.append(gem);} }
-  const printedEdition={
-    'mysterious-elf-neutral':{name:'Аваллак’х (Таинственный эльф)'},
-    'black-infantry-archer-nilfgaard':{name:'Лучник Чёрной Пехоты (Лучник Бурой Хоругви)'},
-    'cow-neutral':{name:'Приманка (Корова)',row:'melee'},
-    'bovine-defense-force-neutral':{name:'Приманенный бес (Скотские Вооруженные Силы)'}
-  };
-  let editionCatalog,optionsCatalog;
-  function allCards() { const cards=globalThis.GwentFullCatalog || (state.registry.length ? state.registry : (globalThis.GwentCatalog || []));if(cards!==editionCatalog){for(const card of cards)if(printedEdition[card.id]&&!card._edited)Object.assign(card,printedEdition[card.id]);editionCatalog=cards;}return cards; }
+  let optionsCatalog;
+  function allCards() { return globalThis.GwentFullCatalog || (state.registry.length ? state.registry : (globalThis.GwentCatalog || [])); }
+
   globalThis.addEventListener?.('gwent-registry-updated',()=>{for(const url of coverUrls.values())if(url.startsWith('blob:'))URL.revokeObjectURL(url);coverUrls.clear();derivedModel=null;renderCardOptions();renderLibrary();hydrateCovers();});
   function reconcileDecks(nextRegistry) {
     const before = allCards();
@@ -283,7 +278,7 @@
     onComplete:applyPlayMode
   });
   if(globalThis.GwentDesktop&&!localMatch)setup.offer();
-  const connect=()=>GwentSession.connect({onState:doc=>{$('#sync-setup').hidden=!!doc.state||!localMatch;if(!doc.state){if(!localMatch)setup.offer();return;}setup.refresh();window.dispatchEvent(new CustomEvent('gwent-game-state',{detail:doc.state}));const reset=state.gameId!==doc.state.gameId||state.round!==doc.state.round||(state.boardEpoch||0)!==(doc.state.boardEpoch||0)||state.phase==='playing'&&doc.state.phase!=='playing';state=doc.state;derivedModel=null;if(reset)window.dispatchEvent(new Event('gwent-round-reset'));render();},onConnection:(online)=>{
+  const connect=()=>GwentSession.connect({onState:doc=>{$('#sync-setup').hidden=!!doc.state||!localMatch;if(!doc.state){if(!localMatch)setup.offer();return;}setup.refresh();window.dispatchEvent(new CustomEvent('gwent-game-state',{detail:doc.state}));const reset=state.gameId!==doc.state.gameId||state.round!==doc.state.round||(state.boardEpoch||0)!==(doc.state.boardEpoch||0)||state.phase==='playing'&&doc.state.phase!=='playing';state=M.normalize(doc.state);derivedModel=null;if(reset)window.dispatchEvent(new Event('gwent-round-reset'));render();},onConnection:(online)=>{
     const hasMatch=!!sessionClient?.document?.state;
     const status=$('#saved-status');
     status.dataset.connection=online?'online':'offline';

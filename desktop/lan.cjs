@@ -10,7 +10,7 @@ const pages = { camera: '/camera.html', players: '/players.html' };
 const fieldLayouts = new Set(require('../web/playmats/field-layouts').ids());
 const common = new Set([
   '/webapp.css', '/webapp.js', '/locale.js', '/catalog-en.js', '/field-layouts.js', '/field-layout-picker.js',
-  '/hint-feed.js', '/card-ids.js', '/game-client.js', '/favicon.png', '/companion-icon.svg', '/offline.html', '/sw.js',
+  '/hint-feed.js', '/card-ids.js', '/legacy-ru.js', '/game-client.js', '/favicon.png', '/companion-icon.svg', '/offline.html', '/sw.js',
   '/settings.html', '/settings.js', '/preferences.js', '/styles.css', '/card-audio.js'
 ]);
 const playerAssets = new Set(['/players.css', '/players.js', '/data/card-sounds.json']);

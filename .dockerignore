@@ -11,7 +11,7 @@
 !game/*.js
 !data/
 !data/recognition-registry.json
-!data/card-id-aliases.json
+!data/legacy-ru.json
 !LICENSE
 **/__pycache__/
 **/*.pyc

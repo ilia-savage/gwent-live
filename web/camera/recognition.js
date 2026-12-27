@@ -3,7 +3,7 @@
   const cardName=locale?.cardName||((card)=>card.name),factionName=locale?.faction||((name)=>name);
   function polygonArea(points){return Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;}
   function overlap(polygon,zone){let points=polygon.map(p=>[...p]);for(const [axis,bound,sign] of [[0,zone.x,1],[0,zone.x+zone.w,-1],[1,zone.y,1],[1,zone.y+zone.h,-1]]){const out=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],insideA=(a[axis]-bound)*sign>=0,insideB=(b[axis]-bound)*sign>=0;if(insideA)out.push(a);if(insideA!==insideB){const t=(bound-a[axis])/(b[axis]-a[axis]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}points=out;if(!points.length)return 0;}return polygonArea(points);}
-  function usable(card,zone){if(zone.id.endsWith('-deck')||zone.id.endsWith('-discard'))return false;if(zone.id.endsWith('-leader'))return card.type==='leader'||card.type==='leader-back';if(zone.id.endsWith('-weather'))return card.type==='weather'||card.type==='special';if(zone.id.endsWith('-horn'))return card.type==='special'&&(card.abilities||[]).some(a=>a==='horn'||a==='mardroeme');const row=zone.id.split('-')[1];return card.type==='unit'&&(card.row===row||card.agile&&['melee','ranged'].includes(row))||card.type==='special'&&/чучело|казнь/i.test(card.name);}
+  function usable(card,zone){if(zone.id.endsWith('-deck')||zone.id.endsWith('-discard'))return false;if(zone.id.endsWith('-leader'))return card.type==='leader'||card.type==='leader-back';if(zone.id.endsWith('-weather'))return card.type==='weather'||card.type==='special';if(zone.id.endsWith('-horn'))return card.type==='special'&&(card.abilities||[]).some(a=>a==='horn'||a==='mardroeme');const row=zone.id.split('-')[1];return card.type==='unit'&&(card.row===row||card.agile&&['melee','ranged'].includes(row))||card.type==='special'&&(GwentRules.isDecoy(card)||GwentRules.isScorch(card));}
   function assignZone(polygon,zones,card=null){
     const area=polygonArea(polygon);if(!area)return null;
     const ranked=zones.filter(z=>!/(?:gems|deck|discard)$/.test(z.id)&&(!card||usable(card,z))).map(z=>({zone:z,area:overlap(polygon,z)})).sort((a,b)=>b.area-a.area);
@@ -35,7 +35,7 @@
     for(let k=0;k<4;k++)error=Math.min(error,b.reduce((s,p,i)=>s+(p[0]-a[(i+k)%4][0])**2+(p[1]-a[(i+k)%4][1])**2,0));
     return Math.sqrt(error/4)<Math.sqrt(area)*.04;
   }
-  const isDecoy=card=>card?.type==='special'&&(/чучело/i.test(card.name||'')||(card.abilities||[]).includes('decoy'));
+  const isDecoy=card=>card?.type==='special'&&GwentRules.isDecoy(card);
   class ScanSchedule{
     constructor(){this.reset();}
     reset(){this.last=-Infinity;this.baseline=null;this.burstUntil=-Infinity;this.mode=t('быстрый поиск','fast scan');}
@@ -173,7 +173,7 @@
     variant.onchange=()=>{editor.hidden=!variant.checked;};
     const name=document.createElement('input');name.value=existing?cardName(card):'';name.maxLength=160;
     field(editor,t('Название','Name'),name);
-    const faction=document.createElement('input');faction.value=base.faction||'Нейтралитет';faction.maxLength=80;
+    const faction=document.createElement('input');faction.value=factionName(base.faction||'Neutral');faction.maxLength=80;
     field(editor,t('Фракция','Faction'),faction);
     const type=selectField(editor,t('Тип','Type'),types,base.type||'unit');
     const row=selectField(editor,t('Ряд','Row'),rows,base.row||'melee');

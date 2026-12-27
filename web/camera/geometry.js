@@ -6,7 +6,7 @@
     return area>.01&&cross.every(v=>v>0);
   }
   function transform(p,allowOutside=false){
-    if(!validCorners(p,allowOutside))throw new Error('Углы должны образовывать выпуклый четырёхугольник по часовой стрелке.');
+    if(!validCorners(p,allowOutside))throw new Error(globalThis.GwentLocale?.serverError('Corners must run clockwise without crossing') ?? 'Corners must run clockwise without crossing');
     const [a,b,c,d]=p,dx1=b.x-c.x,dx2=d.x-c.x,dx3=a.x-b.x+c.x-d.x,dy1=b.y-c.y,dy2=d.y-c.y,dy3=a.y-b.y+c.y-d.y;
     const det=dx1*dy2-dx2*dy1;
     const g=Math.abs(det)<1e-12?0:(dx3*dy2-dx2*dy3)/det,h=Math.abs(det)<1e-12?0:(dx1*dy3-dx3*dy1)/det;

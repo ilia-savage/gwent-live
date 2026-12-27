@@ -7,7 +7,7 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
   const locale=globalThis.GwentLocale;
   const t=locale?.text||((ru)=>ru);
   const playerName=locale?.playerName||((name)=>name);
-  const rowName=locale?.row||((row)=>({melee:'рукопашный',ranged:'дальнобойный',siege:'осадный'}[row]||''));
+  const rowName=locale?.row||((row)=>({melee:'close combat',ranged:'ranged',siege:'siege'}[row]||''));
   const feed=new HintFeed();
   let current=null,online=false,signature='',shown=new Set();
 

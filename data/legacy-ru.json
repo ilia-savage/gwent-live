@@ -1,0 +1,1674 @@
+{
+  "aliases": {
+    "таинственный-эльф-нейтралитет": "mysterious-elf-neutral",
+    "йеннифер-из-венгерберга-нейтралитет": "yennefer-of-vengerberg-neutral",
+    "трисс-меригольд-нейтралитет": "triss-merigold-neutral",
+    "геральт-из-ривии-нейтралитет": "geralt-of-rivia-neutral",
+    "цирилла-нейтралитет": "cirilla-fiona-elen-riannon-neutral",
+    "лето-из-гулеты-нильфгаард": "letho-of-gulet-nilfgaard",
+    "менно-коегоорн-нильфгаард": "menno-coehoorn-nilfgaard",
+    "морвран-воорхис-нильфгаард": "morvran-voorhis-nilfgaard",
+    "тибор-эггебрахт-нильфгаард": "tibor-eggebracht-nilfgaard",
+    "вернон-роше-королевства-севера": "vernon-roche-northern-realms",
+    "филиппа-эйльхарт-королевства-севера": "philippa-eilhart-northern-realms",
+    "эстерад-тиссен-королевства-севера": "esterad-thyssen-northern-realms",
+    "ян-наталис-королевства-севера": "john-natalis-northern-realms",
+    "изенгрим-фаоильтиарна-специальные": "isengrim-faoiltiarna-scoiatael",
+    "иорвет-специальные": "iorveth-scoiatael",
+    "саэсентессис-специальные": "saesenthessis-scoiatael",
+    "эитнэ-специальные": "eithne-scoiatael",
+    "кейран-чудовища": "kayran-monsters",
+    "драуг-чудовища": "draug-monsters",
+    "имлерих-чудовища": "imlerith-monsters",
+    "леший-чудовища": "leshen-monsters",
+    "мышовур-скеллиге": "ermion-skellige",
+    "керис-скеллиге": "cerys-skellige",
+    "хьялмар-скеллиге": "hjalmar-skellige",
+    "хеймдалль-скеллиге": "hemdall-skellige",
+    "лютик-нейтралитет": "dandelion-neutral",
+    "золтан-хивай-нейтралитет": "zoltan-chivay-neutral",
+    "эмиель-регис-нейтралитет": "emiel-regis-rohellec-terzieff-neutral",
+    "весемир-нейтралитет": "vesemir-neutral",
+    "виллентретемерт-нейтралитет": "villentretenmerth-neutral",
+    "скотские-вооруженные-силы-нейтралитет": "bovine-defense-force-neutral",
+    "вреемде-нильфгаард": "vreemde-nilfgaard",
+    "кавалерия-наузикаа-нильфгаард": "nausicaa-cavalry-rider-nilfgaard",
+    "бригада-импера-нильфгаард": "impera-brigade-guard-nilfgaard",
+    "мортейзен-нильфгаард": "morteisen-nilfgaard",
+    "ваттье-де-ридо-нильфгаард": "vattier-de-rideaux-nilfgaard",
+    "раинфарн-нильфгаард": "rainfarn-nilfgaard",
+    "молодой-посланник-нильфгаард": "young-emissary-nilfgaard",
+    "кагыр-маур-аэп-кеаллах-нильфгаард": "cahir-mawr-dyffryn-aep-ceallach-nilfgaard",
+    "шилярд-фиц-остерлен-нильфгаард": "shilard-fitz-oesterlen-nilfgaard",
+    "стефан-скеллен-нильфгаард": "stefan-skellen-nilfgaard",
+    "гребаная-пехтура-королевства-севера": "poor-fucking-infantry-northern-realms",
+    "реданский-пехотинец-королевства-севера": "redanian-foot-soldier-northern-realms",
+    "ярпен-зигрин-королевства-севера": "yarpen-zigrin-northern-realms",
+    "боец-синих-полосок-королевства-севера": "blue-stripes-commando-northern-realms",
+    "сигизмунд-дийкстра-королевства-севера": "sigismund-dijkstra-northern-realms",
+    "бьянка-королевства-севера": "ves-northern-realms",
+    "зигфрид-из-денесле-королевства-севера": "siegfried-of-denesle-northern-realms",
+    "принц-стеннис-королевства-севера": "prince-stennis-northern-realms",
+    "краснолюд-застрельщик-специальные": "dwarven-skirmisher-scoiatael",
+    "махакамские-добровольцы-специальные": "mahakaman-defender-scoiatael",
+    "поддержка-гавенкаров-специальные": "havekar-smuggler-scoiatael",
+    "деннис-кранмер-специальные": "dennis-cranmer-scoiatael",
+    "гуль-чудовища": "ghoul-monsters",
+    "накер-чудовища": "nekker-monsters",
+    "туманник-чудовища": "foglet-monsters",
+    "вампиры-брукса-чудовища": "vampire-bruxa-monsters",
+    "вампиры-гаркаин-чудовища": "vampire-garkain-monsters",
+    "вампиры-фледер-чудовища": "vampire-fleder-monsters",
+    "вампиры-экимма-чудовища": "vampire-ekimmara-monsters",
+    "главоглаз-чудовища": "arachas-monsters",
+    "игоша-чудовища": "botchling-monsters",
+    "вампиры-катакан-чудовища": "vampire-katakan-monsters",
+    "вилохвост-чудовища": "forktail-monsters",
+    "волколак-чудовища": "werewolf-monsters",
+    "грифон-чудовища": "griffin-monsters",
+    "моровая-дева-чудовища": "plague-maiden-monsters",
+    "пугач-чудовища": "frightener-monsters",
+    "бес-чудовища": "fiend-monsters",
+    "ведьма-кухарка-чудовища": "crone-brewess-monsters",
+    "ведьма-пряха-чудовища": "crone-weavess-monsters",
+    "ведьма-шептуха-чудовища": "crone-whispess-monsters",
+    "камби-скеллиге": "kambi-skellige",
+    "бирна-бран-скеллиге": "birna-bran-skellige",
+    "берсерк-скеллиге": "berserker-skellige",
+    "воительница-клана-друммонд-скеллиге": "clan-drummond-shieldmaiden-skellige",
+    "донар-ан-хиндар-скеллиге": "donar-an-hindar-skellige",
+    "кузнец-клана-тордаррох-скеллиге": "clan-tordarroch-armorsmith-skellige",
+    "сванриге-скеллиге": "svanrige-skellige",
+    "скальд-клана-хеймэй-скеллиге": "clan-heymaey-skald-skellige",
+    "удальрик-скеллиге": "udalryk-skellige",
+    "воин-клана-ан-крайт-скеллиге": "clan-an-craite-warrior-skellige",
+    "лугос-безумный-скеллиге": "madman-lugos-skellige",
+    "лугос-синий-скеллиге": "blueboy-lugos-skellige",
+    "обратившийся-вильдкаарл-скеллиге": "transformed-vildkaarl-skellige",
+    "корова-нейтралитет": "cow-neutral",
+    "гюнтер-о-дим-тьма-нейтралитет": "gaunter-odimm-darkness-neutral",
+    "лучная-поддержка-нильфгаард": "etolian-auxiliary-archers-nilfgaard",
+    "альбрых-нильфгаард": "albrich-nilfgaard",
+    "свирс-нильфгаард": "sweers-nilfgaard",
+    "путткаммер-нильфгаард": "puttkammer-nilfgaard",
+    "вангемар-нильфгаард": "vanhemar-nilfgaard",
+    "цинтия-нильфгаард": "cynthia-nilfgaard",
+    "ренуальд-аэп-матсен-нильфгаард": "renuald-aep-matsen-nilfgaard",
+    "ассире-вар-анагыд-нильфгаард": "assire-var-anahid-nilfgaard",
+    "фрингилья-виго-нильфгаард": "fringilla-vigo-nilfgaard",
+    "лучник-бурой-хоругви-нильфгаард": "black-infantry-archer-nilfgaard",
+    "сабрина-глевиссиг-королевства-севера": "sabrina-glevissig-northern-realms",
+    "шелдон-скаггс-королевства-севера": "sheldon-skaggs-northern-realms",
+    "кейра-мец-королевства-севера": "keira-metz-northern-realms",
+    "рубайлы-из-кринфрида-королевства-севера": "crinfrid-reavers-dragon-hunter-northern-realms",
+    "шеала-де-тансервилль-королевства-севера": "sile-de-tansarville-northern-realms",
+    "детмольд-королевства-севера": "dethmold-northern-realms",
+    "лекарь-гавенкар-специальные": "havekar-healer-scoiatael",
+    "риордаин-специальные": "riordain-scoiatael",
+    "торувьель-специальные": "toruviel-scoiatael",
+    "эльфийский-застрельщик-специальные": "elven-skirmisher-scoiatael",
+    "эльфийский-застрельщик-скеллиге": "elven-skirmisher-skellige",
+    "кадет-врихедда-специальные": "vrihedd-brigade-recruit-scoiatael",
+    "лучник-из-дол-балатанны-специальные": "dol-blathanna-archer-scoiatael",
+    "ида-эмеан-специальные": "ida-emean-aep-sivney-scoiatael",
+    "мильва-специальные": "milva-scoiatael",
+    "василиск-чудовища": "cockatrice-monsters",
+    "виверна-чудовища": "wyvern-monsters",
+    "гаргулья-чудовища": "gargoyle-monsters",
+    "эндриага-чудовища": "endrega-monsters",
+    "кладбищенская-баба-чудовища": "grave-hag-monsters",
+    "принц-жаба-чудовища": "toad-monsters",
+    "молодой-берсерк-скеллиге": "young-berserker-skellige",
+    "легкий-драккар-скеллиге": "light-longship-skellige",
+    "лучник-клана-броквар-скеллиге": "clan-brokvar-archer-skellige",
+    "пират-из-клана-димун-скеллиге": "clan-dimun-pirate-skellige",
+    "обратившийся-молодой-вильдкаарл-скеллиге": "transformed-young-vildkaarl-skellige",
+    "гюнтер-о-дим-нейтралитет": "gaunter-odimm-neutral",
+    "осадная-поддержка-нильфгаард": "siege-technician-nilfgaard",
+    "сгнившая-петрария-нильфгаард": "rotten-mangonel-nilfgaard",
+    "огненный-скорпион-нильфгаард": "zerrikanian-fire-scorpion-nilfgaard",
+    "сапер-нильфгаард": "siege-engineer-nilfgaard",
+    "бол-огненный-скорпион-нильфгаард": "heavy-zerrikanian-fire-scorpion-nilfgaard",
+    "каэдвенский-осадный-мастер-королевства-севера": "kaedweni-siege-expert-northern-realms",
+    "талер-королевства-севера": "thaler-northern-realms",
+    "лекарь-бурой-хоругви-королевства-севера": "dun-banner-medic-northern-realms",
+    "баллиста-королевства-севера": "ballista-northern-realms",
+    "осадная-башня-королевства-севера": "siege-tower-northern-realms",
+    "требушет-королевства-севера": "trebuchet-northern-realms",
+    "катапульта-королевства-севера": "catapult-northern-realms",
+    "ширру-специальные": "schirru-scoiatael",
+    "ледяной-великан-чудовища": "ice-giant-monsters",
+    "огромный-главоглаз-чудовища": "arachas-behemoth-monsters",
+    "элементаль-земли-чудовища": "earth-elemental-monsters",
+    "элементаль-огня-чудовища": "fire-elemental-monsters",
+    "драйк-бон-дху-скеллиге": "draig-bon-dhu-skellige",
+    "хольгер-чернорукий-скеллиге": "holger-blackhand-skellige",
+    "военный-драккар-скеллиге": "war-longship-skellige",
+    "ольгред-фон-эверек-нейтралитет": "olgierd-von-everec-neutral",
+    "киаран-аэп-эасниллен-специальные": "ciaran-aep-easnillien-scoiatael",
+    "бригада-врихедд-специальные": "vrihedd-brigade-veteran-scoiatael",
+    "барклай-эльс-специальные": "barclay-els-scoiatael",
+    "следопыт-из-дол-блатанны-специальные": "dol-blathanna-scout-scoiatael",
+    "филавандрель-специальные": "filavandrel-aen-fidhail-scoiatael",
+    "яевинн-скеллиге": "yaevinn-scoiatael",
+    "гарпия-чудовища": "harpy-monsters",
+    "гарпия-келено-чудовища": "celaeno-harpy-monsters",
+    "олаф-скеллиге": "olaf-skellige",
+    "ливень-специальные": "torrential-rain-special",
+    "мгла-специальные": "impenetrable-fog-special",
+    "мороз-специальные": "biting-frost-special",
+    "шторм-со-скеллиге-скеллиге": "skellige-storm-skellige",
+    "ясное-небо-специальные": "clear-weather-special",
+    "казнь-нейтралитет": "scorch-neutral",
+    "командирский-рог-нейтралитет": "commanders-horn-neutral",
+    "чучело-нейтралитет": "decoy-neutral",
+    "мардрём-скеллиге": "mardroeme-skellige",
+    "эмгыр-вар-эмрейс-завоеватель-севера-нильфгаард": "emhyr-var-emreis-invader-of-the-north-nilfgaard",
+    "эмгыр-вар-эмрейс-йож-из-эрленвальда-нильфгаард": "emhyr-var-emreis-his-imperial-majesty-nilfgaard",
+    "эмгыр-вар-эмрейс-император-нильфгаарда-нильфгаард": "emhyr-var-emreis-the-emperor-of-nilfgaard-nilfgaard",
+    "эмгыр-вар-эмрейс-белое-пламя-нильфгаард": "emhyr-var-emreis-the-white-flame-nilfgaard",
+    "эмгыр-вар-эмрейс-властелин-юга-нильфгаард": "emhyr-var-emreis-the-relentless-nilfgaard",
+    "фольтест-предводитель-севера-королевства-севера": "foltest-lord-commander-of-the-north-northern-realms",
+    "фольтест-сын-меделла-королевства-севера": "foltest-son-of-medell-northern-realms",
+    "фольтест-железный-владыка-королевства-севера": "foltest-the-steel-forged-northern-realms",
+    "фольтест-завоеватель-королевства-севера": "foltest-the-siegemaster-northern-realms",
+    "фольтест-король-темерии-королевства-севера": "foltest-king-of-temeria-northern-realms",
+    "францеска-финдабаир-маргаритка-из-долин-специальные": "francesca-findabair-daisy-of-the-valley-scoiatael",
+    "францеска-финдабаир-прекраснейшая-специальные": "francesca-findabair-the-beautiful-scoiatael",
+    "францеска-финдабаир-королева-дол-блатанны-специальные": "francesca-findabair-queen-of-dol-blathanna-scoiatael",
+    "францеска-финдабаир-надежда-aen-seidhe-специальные": "francesca-findabair-hope-of-the-aen-seidhe-scoiatael",
+    "францеска-финдабаир-истинная-эльфийка-специальные": "francesca-findabair-pureblood-elf-scoiatael",
+    "эредин-бреакк-глас-владыка-тир-на-лиа-чудовища": "eredin-bringer-of-death-monsters",
+    "эредин-бреакк-глас-король-aen-elle-чудовища": "eredin-commander-of-the-red-riders-monsters",
+    "эредин-бреакк-глас-командир-дикой-охоты-чудовища": "eredin-king-of-the-wild-hunt-monsters",
+    "эредин-бреакк-глас-убийца-оберона-чудовища": "eredin-destroyer-of-worlds-monsters",
+    "эредин-бреакк-глас-вероломный-чудовища": "eredin-the-treacherous-monsters",
+    "король-бран-король-бран-скеллиге": "king-bran-skellige",
+    "крах-ан-крайт-крах-ан-крайт-скеллиге": "crach-an-craite-skellige"
+  },
+  "factions": {
+    "Королевства Севера": "Northern Realms",
+    "Нильфгаард": "Nilfgaard",
+    "Скоя’таэли": "Scoia’tael",
+    "Чудовища": "Monsters",
+    "Скеллиге": "Skellige",
+    "Нейтралитет": "Neutral",
+    "Специальные": "Special"
+  },
+  "cards": {
+    "mysterious-elf-neutral": {
+      "name": "Таинственный эльф",
+      "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+      "images": [
+        "data/reference-images/таинственный-эльф-нейтралитет-0.png",
+        "data/reference-images/таинственный-эльф-нейтралитет-1.png"
+      ],
+      "matchName": "Аваллак’х (Таинственный эльф)"
+    },
+    "yennefer-of-vengerberg-neutral": {
+      "name": "Йеннифер из Венгерберга",
+      "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+      "images": [
+        "data/reference-images/йеннифер-из-венгерберга-нейтралитет-0.png",
+        "data/reference-images/йеннифер-из-венгерберга-нейтралитет-1.png"
+      ]
+    },
+    "triss-merigold-neutral": {
+      "name": "Трисс Меригольд",
+      "description": "",
+      "images": [
+        "data/reference-images/трисс-меригольд-нейтралитет-0.png",
+        "data/reference-images/трисс-меригольд-нейтралитет-1.png"
+      ]
+    },
+    "geralt-of-rivia-neutral": {
+      "name": "Геральт из Ривии",
+      "description": "",
+      "images": [
+        "data/reference-images/геральт-из-ривии-нейтралитет-0.png",
+        "data/reference-images/геральт-из-ривии-нейтралитет-1.png"
+      ]
+    },
+    "cirilla-fiona-elen-riannon-neutral": {
+      "name": "Цирилла",
+      "description": "",
+      "images": [
+        "data/reference-images/цирилла-нейтралитет-0.png",
+        "data/reference-images/цирилла-нейтралитет-1.png"
+      ]
+    },
+    "letho-of-gulet-nilfgaard": {
+      "name": "Лето из Гулеты",
+      "description": "",
+      "images": [
+        "data/reference-images/лето-из-гулеты-нильфгаард-0.png"
+      ]
+    },
+    "menno-coehoorn-nilfgaard": {
+      "name": "Менно Коегоорн",
+      "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+      "images": [
+        "data/reference-images/менно-коегоорн-нильфгаард-0.png"
+      ]
+    },
+    "morvran-voorhis-nilfgaard": {
+      "name": "Морвран Воорхис",
+      "description": "",
+      "images": [
+        "data/reference-images/морвран-воорхис-нильфгаард-0.png"
+      ]
+    },
+    "tibor-eggebracht-nilfgaard": {
+      "name": "Тибор Эггебрахт",
+      "description": "",
+      "images": [
+        "data/reference-images/тибор-эггебрахт-нильфгаард-0.png"
+      ]
+    },
+    "vernon-roche-northern-realms": {
+      "name": "Вернон Роше",
+      "description": "",
+      "images": [
+        "data/reference-images/вернон-роше-королевства-севера-0.png"
+      ]
+    },
+    "philippa-eilhart-northern-realms": {
+      "name": "Филиппа Эйльхарт",
+      "description": "",
+      "images": [
+        "data/reference-images/филиппа-эйльхарт-королевства-севера-0.png"
+      ]
+    },
+    "esterad-thyssen-northern-realms": {
+      "name": "Эстерад Тиссен",
+      "description": "",
+      "images": [
+        "data/reference-images/эстерад-тиссен-королевства-севера-0.png"
+      ]
+    },
+    "john-natalis-northern-realms": {
+      "name": "Ян Наталис",
+      "description": "",
+      "images": [
+        "data/reference-images/ян-наталис-королевства-севера-0.png"
+      ]
+    },
+    "isengrim-faoiltiarna-scoiatael": {
+      "name": "Изенгрим Фаоильтиарна",
+      "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+      "images": [
+        "data/reference-images/изенгрим-фаоильтиарна-специальные-0.png"
+      ]
+    },
+    "iorveth-scoiatael": {
+      "name": "Иорвет",
+      "description": "",
+      "images": [
+        "data/reference-images/иорвет-специальные-0.png"
+      ]
+    },
+    "saesenthessis-scoiatael": {
+      "name": "Саэсентессис",
+      "description": "",
+      "images": [
+        "data/reference-images/саэсентессис-специальные-0.png"
+      ]
+    },
+    "eithne-scoiatael": {
+      "name": "Эитнэ",
+      "description": "",
+      "images": [
+        "data/reference-images/эитнэ-специальные-0.png"
+      ]
+    },
+    "kayran-monsters": {
+      "name": "Кейран",
+      "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+      "images": [
+        "data/reference-images/кейран-чудовища-0.png"
+      ]
+    },
+    "draug-monsters": {
+      "name": "Драуг",
+      "description": "",
+      "images": [
+        "data/reference-images/драуг-чудовища-0.png"
+      ]
+    },
+    "imlerith-monsters": {
+      "name": "Имлерих",
+      "description": "",
+      "images": [
+        "data/reference-images/имлерих-чудовища-0.png"
+      ]
+    },
+    "leshen-monsters": {
+      "name": "Леший",
+      "description": "",
+      "images": [
+        "data/reference-images/леший-чудовища-0.png"
+      ]
+    },
+    "ermion-skellige": {
+      "name": "Мышовур",
+      "description": "Мардрём: Обращает всех Берсерков в ряду в мудведей",
+      "images": [
+        "data/reference-images/мышовур-скеллиге-0.png"
+      ]
+    },
+    "cerys-skellige": {
+      "name": "Керис",
+      "description": "Вызов воительниц: Призывает всех воительниц из колоды и из руки",
+      "images": [
+        "data/reference-images/керис-скеллиге-0.png"
+      ]
+    },
+    "hjalmar-skellige": {
+      "name": "Хьялмар",
+      "description": "",
+      "images": [
+        "data/reference-images/хьялмар-скеллиге-0.png"
+      ]
+    },
+    "hemdall-skellige": {
+      "name": "Хеймдалль",
+      "description": "",
+      "images": [
+        "data/reference-images/хеймдалль-скеллиге-0.png"
+      ]
+    },
+    "dandelion-neutral": {
+      "name": "Лютик",
+      "description": "Командирский рог: Удваивает силу всех отрядов в своем ряду. В ряду может быть только 1 такая карта.",
+      "images": [
+        "data/reference-images/лютик-нейтралитет-0.png",
+        "data/reference-images/лютик-нейтралитет-1.png"
+      ]
+    },
+    "zoltan-chivay-neutral": {
+      "name": "Золтан Хивай",
+      "description": "",
+      "images": [
+        "data/reference-images/золтан-хивай-нейтралитет-0.png",
+        "data/reference-images/золтан-хивай-нейтралитет-1.png"
+      ]
+    },
+    "emiel-regis-rohellec-terzieff-neutral": {
+      "name": "Эмиель Регис",
+      "description": "",
+      "images": [
+        "data/reference-images/эмиель-регис-нейтралитет-0.png",
+        "data/reference-images/эмиель-регис-нейтралитет-1.png"
+      ]
+    },
+    "vesemir-neutral": {
+      "name": "Весемир",
+      "description": "",
+      "images": [
+        "data/reference-images/весемир-нейтралитет-0.png",
+        "data/reference-images/весемир-нейтралитет-1.png"
+      ]
+    },
+    "villentretenmerth-neutral": {
+      "name": "Виллентретемерт",
+      "description": "Казнь  рукопашная: Уничтожает самй сильный рукопашный отряд (или отряды) вашего врага, если общая сила его рукопашных отрядов равна или превышает 10",
+      "images": [
+        "data/reference-images/виллентретемерт-нейтралитет-0.png",
+        "data/reference-images/виллентретемерт-нейтралитет-1.png"
+      ]
+    },
+    "bovine-defense-force-neutral": {
+      "name": "Скотские Вооруженные Силы",
+      "description": "",
+      "images": [
+        "data/reference-images/скотские-вооруженные-силы-нейтралитет-0.png"
+      ],
+      "matchName": "Приманенный бес (Скотские Вооруженные Силы)"
+    },
+    "vreemde-nilfgaard": {
+      "name": "Вреемде",
+      "description": "",
+      "images": [
+        "data/reference-images/вреемде-нильфгаард-0.png"
+      ]
+    },
+    "nausicaa-cavalry-rider-nilfgaard": {
+      "name": "Кавалерия «Наузикаа»",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/кавалерия-наузикаа-нильфгаард-0.png"
+      ]
+    },
+    "impera-brigade-guard-nilfgaard": {
+      "name": "Бригада «Импера»",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/бригада-импера-нильфгаард-0.png"
+      ]
+    },
+    "morteisen-nilfgaard": {
+      "name": "Мортейзен",
+      "description": "",
+      "images": [
+        "data/reference-images/мортейзен-нильфгаард-0.png"
+      ]
+    },
+    "vattier-de-rideaux-nilfgaard": {
+      "name": "Ваттье де Ридо",
+      "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+      "images": [
+        "data/reference-images/ваттье-де-ридо-нильфгаард-0.png"
+      ]
+    },
+    "rainfarn-nilfgaard": {
+      "name": "Раинфарн",
+      "description": "",
+      "images": [
+        "data/reference-images/раинфарн-нильфгаард-0.png"
+      ]
+    },
+    "young-emissary-nilfgaard": {
+      "name": "Молодой посланник",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/молодой-посланник-нильфгаард-0.png"
+      ]
+    },
+    "cahir-mawr-dyffryn-aep-ceallach-nilfgaard": {
+      "name": "Кагыр Маур аэп Кеаллах",
+      "description": "",
+      "images": [
+        "data/reference-images/кагыр-маур-аэп-кеаллах-нильфгаард-0.png"
+      ]
+    },
+    "shilard-fitz-oesterlen-nilfgaard": {
+      "name": "Шилярд Фиц-Остерлен",
+      "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+      "images": [
+        "data/reference-images/шилярд-фиц-остерлен-нильфгаард-0.png"
+      ]
+    },
+    "stefan-skellen-nilfgaard": {
+      "name": "Стефан Скеллен",
+      "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+      "images": [
+        "data/reference-images/стефан-скеллен-нильфгаард-0.png"
+      ]
+    },
+    "poor-fucking-infantry-northern-realms": {
+      "name": "Гребаная пехтура",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/гребаная-пехтура-королевства-севера-0.png"
+      ]
+    },
+    "redanian-foot-soldier-northern-realms": {
+      "name": "Реданский пехотинец",
+      "description": "",
+      "images": [
+        "data/reference-images/реданский-пехотинец-королевства-севера-0.png"
+      ]
+    },
+    "yarpen-zigrin-northern-realms": {
+      "name": "Ярпен Зигрин",
+      "description": "",
+      "images": [
+        "data/reference-images/ярпен-зигрин-королевства-севера-0.png"
+      ]
+    },
+    "blue-stripes-commando-northern-realms": {
+      "name": "Боец Синих Полосок",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/боец-синих-полосок-королевства-севера-0.png"
+      ]
+    },
+    "sigismund-dijkstra-northern-realms": {
+      "name": "Сигизмунд Дийкстра",
+      "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+      "images": [
+        "data/reference-images/сигизмунд-дийкстра-королевства-севера-0.png"
+      ]
+    },
+    "ves-northern-realms": {
+      "name": "Бьянка",
+      "description": "",
+      "images": [
+        "data/reference-images/бьянка-королевства-севера-0.png"
+      ]
+    },
+    "siegfried-of-denesle-northern-realms": {
+      "name": "Зигфрид из Денесле",
+      "description": "",
+      "images": [
+        "data/reference-images/зигфрид-из-денесле-королевства-севера-0.png"
+      ]
+    },
+    "prince-stennis-northern-realms": {
+      "name": "Принц Стеннис",
+      "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+      "images": [
+        "data/reference-images/принц-стеннис-королевства-севера-0.png"
+      ]
+    },
+    "dwarven-skirmisher-scoiatael": {
+      "name": "Краснолюд-застрельщик",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/краснолюд-застрельщик-специальные-0.png"
+      ]
+    },
+    "mahakaman-defender-scoiatael": {
+      "name": "Махакамские добровольцы",
+      "description": "",
+      "images": [
+        "data/reference-images/махакамские-добровольцы-специальные-0.png"
+      ]
+    },
+    "havekar-smuggler-scoiatael": {
+      "name": "Поддержка гавенкаров",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/поддержка-гавенкаров-специальные-0.png"
+      ]
+    },
+    "dennis-cranmer-scoiatael": {
+      "name": "Деннис Кранмер",
+      "description": "",
+      "images": [
+        "data/reference-images/деннис-кранмер-специальные-0.png"
+      ]
+    },
+    "ghoul-monsters": {
+      "name": "Гуль",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/гуль-чудовища-0.png"
+      ]
+    },
+    "nekker-monsters": {
+      "name": "Накер",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/накер-чудовища-0.png"
+      ]
+    },
+    "foglet-monsters": {
+      "name": "Туманник",
+      "description": "",
+      "images": [
+        "data/reference-images/туманник-чудовища-0.png"
+      ]
+    },
+    "vampire-bruxa-monsters": {
+      "name": "Вампиры: брукса",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/вампиры-брукса-чудовища-0.png"
+      ]
+    },
+    "vampire-garkain-monsters": {
+      "name": "Вампиры: гаркаин",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/вампиры-гаркаин-чудовища-0.png"
+      ]
+    },
+    "vampire-fleder-monsters": {
+      "name": "Вампиры: фледер",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/вампиры-фледер-чудовища-0.png"
+      ]
+    },
+    "vampire-ekimmara-monsters": {
+      "name": "Вампиры: экимма",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/вампиры-экимма-чудовища-0.png"
+      ]
+    },
+    "arachas-monsters": {
+      "name": "Главоглаз",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/главоглаз-чудовища-0.png"
+      ]
+    },
+    "botchling-monsters": {
+      "name": "Игоша",
+      "description": "",
+      "images": [
+        "data/reference-images/игоша-чудовища-0.png"
+      ]
+    },
+    "vampire-katakan-monsters": {
+      "name": "Вампиры: катакан",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/вампиры-катакан-чудовища-0.png"
+      ]
+    },
+    "forktail-monsters": {
+      "name": "Вилохвост",
+      "description": "",
+      "images": [
+        "data/reference-images/вилохвост-чудовища-0.png"
+      ]
+    },
+    "werewolf-monsters": {
+      "name": "Волколак",
+      "description": "",
+      "images": [
+        "data/reference-images/волколак-чудовища-0.png"
+      ]
+    },
+    "griffin-monsters": {
+      "name": "Грифон",
+      "description": "",
+      "images": [
+        "data/reference-images/грифон-чудовища-0.png"
+      ]
+    },
+    "plague-maiden-monsters": {
+      "name": "Моровая дева",
+      "description": "",
+      "images": [
+        "data/reference-images/моровая-дева-чудовища-0.png"
+      ]
+    },
+    "frightener-monsters": {
+      "name": "Пугач",
+      "description": "",
+      "images": [
+        "data/reference-images/пугач-чудовища-0.png"
+      ]
+    },
+    "fiend-monsters": {
+      "name": "Бес",
+      "description": "",
+      "images": [
+        "data/reference-images/бес-чудовища-0.png"
+      ]
+    },
+    "crone-brewess-monsters": {
+      "name": "Ведьма: Кухарка",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/ведьма-кухарка-чудовища-0.png"
+      ]
+    },
+    "crone-weavess-monsters": {
+      "name": "Ведьма: Пряха",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/ведьма-пряха-чудовища-0.png"
+      ]
+    },
+    "crone-whispess-monsters": {
+      "name": "Ведьма: Шептуха",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/ведьма-шептуха-чудовища-0.png"
+      ]
+    },
+    "kambi-skellige": {
+      "name": "Камби",
+      "description": "Призвание мстителя: Когда эта карта уходит с поля боя, она призывает на свое место новую, сильную карту отряда (Хеймдалль)",
+      "images": [
+        "data/reference-images/камби-скеллиге-0.png"
+      ]
+    },
+    "birna-bran-skellige": {
+      "name": "Бирна Бран",
+      "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+      "images": [
+        "data/reference-images/бирна-бран-скеллиге-0.png"
+      ]
+    },
+    "berserker-skellige": {
+      "name": "Берсерк",
+      "description": "Берсерк: Под влиянием грибов Мардрём обращается в могучего медведя",
+      "images": [
+        "data/reference-images/берсерк-скеллиге-0.png"
+      ]
+    },
+    "clan-drummond-shieldmaiden-skellige": {
+      "name": "Воительница клана Друммонд",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/воительница-клана-друммонд-скеллиге-0.png"
+      ]
+    },
+    "donar-an-hindar-skellige": {
+      "name": "Донар ан Хиндар",
+      "description": "",
+      "images": [
+        "data/reference-images/донар-ан-хиндар-скеллиге-0.png"
+      ]
+    },
+    "clan-tordarroch-armorsmith-skellige": {
+      "name": "Кузнец клана Тордаррох",
+      "description": "",
+      "images": [
+        "data/reference-images/кузнец-клана-тордаррох-скеллиге-0.png"
+      ]
+    },
+    "svanrige-skellige": {
+      "name": "Сванриге",
+      "description": "",
+      "images": [
+        "data/reference-images/сванриге-скеллиге-0.png"
+      ]
+    },
+    "clan-heymaey-skald-skellige": {
+      "name": "Скальд клана Хеймэй",
+      "description": "",
+      "images": [
+        "data/reference-images/скальд-клана-хеймэй-скеллиге-0.png"
+      ]
+    },
+    "udalryk-skellige": {
+      "name": "Удальрик",
+      "description": "",
+      "images": [
+        "data/reference-images/удальрик-скеллиге-0.png"
+      ]
+    },
+    "clan-an-craite-warrior-skellige": {
+      "name": "Воин клана ан Крайт",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/воин-клана-ан-крайт-скеллиге-0.png"
+      ]
+    },
+    "madman-lugos-skellige": {
+      "name": "Лугос Безумный",
+      "description": "",
+      "images": [
+        "data/reference-images/лугос-безумный-скеллиге-0.png"
+      ]
+    },
+    "blueboy-lugos-skellige": {
+      "name": "Лугос Синий",
+      "description": "",
+      "images": [
+        "data/reference-images/лугос-синий-скеллиге-0.png"
+      ]
+    },
+    "transformed-vildkaarl-skellige": {
+      "name": "Обратившийся вильдкаарл",
+      "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+      "images": [
+        "data/reference-images/обратившийся-вильдкаарл-скеллиге-0.png"
+      ]
+    },
+    "cow-neutral": {
+      "name": "Корова",
+      "description": "Скрытое свойство: После того как карта уходит в отбой, на столе появляется карта «Скотские Вооруженные Силы», автоматом перемещающаяся в ряд рукопашников и имеющая силу 8",
+      "images": [
+        "data/reference-images/корова-нейтралитет-0.png"
+      ],
+      "matchName": "Приманка (Корова)"
+    },
+    "gaunter-odimm-darkness-neutral": {
+      "name": "Гюнтер о'Дим: Тьма",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/гюнтер-о-дим-тьма-нейтралитет-0.png"
+      ]
+    },
+    "etolian-auxiliary-archers-nilfgaard": {
+      "name": "Лучная поддержка",
+      "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+      "images": [
+        "data/reference-images/лучная-поддержка-нильфгаард-0.png"
+      ]
+    },
+    "albrich-nilfgaard": {
+      "name": "Альбрых",
+      "description": "",
+      "images": [
+        "data/reference-images/альбрых-нильфгаард-0.png"
+      ]
+    },
+    "sweers-nilfgaard": {
+      "name": "Свирс",
+      "description": "",
+      "images": [
+        "data/reference-images/свирс-нильфгаард-0.png"
+      ]
+    },
+    "puttkammer-nilfgaard": {
+      "name": "Путткаммер",
+      "description": "",
+      "images": [
+        "data/reference-images/путткаммер-нильфгаард-0.png"
+      ]
+    },
+    "vanhemar-nilfgaard": {
+      "name": "Вангемар",
+      "description": "",
+      "images": [
+        "data/reference-images/вангемар-нильфгаард-0.png"
+      ]
+    },
+    "cynthia-nilfgaard": {
+      "name": "Цинтия",
+      "description": "",
+      "images": [
+        "data/reference-images/цинтия-нильфгаард-0.png"
+      ]
+    },
+    "renuald-aep-matsen-nilfgaard": {
+      "name": "Ренуальд аэп Матсен",
+      "description": "",
+      "images": [
+        "data/reference-images/ренуальд-аэп-матсен-нильфгаард-0.png"
+      ]
+    },
+    "assire-var-anahid-nilfgaard": {
+      "name": "Ассире вар Анагыд",
+      "description": "",
+      "images": [
+        "data/reference-images/ассире-вар-анагыд-нильфгаард-0.png"
+      ]
+    },
+    "fringilla-vigo-nilfgaard": {
+      "name": "Фрингилья Виго",
+      "description": "",
+      "images": [
+        "data/reference-images/фрингилья-виго-нильфгаард-0.png"
+      ]
+    },
+    "black-infantry-archer-nilfgaard": {
+      "name": "Лучник Бурой Хоругви",
+      "description": "",
+      "images": [
+        "data/reference-images/лучник-бурой-хоругви-нильфгаард-0.png"
+      ],
+      "matchName": "Лучник Чёрной Пехоты (Лучник Бурой Хоругви)"
+    },
+    "sabrina-glevissig-northern-realms": {
+      "name": "Сабрина Глевиссиг",
+      "description": "",
+      "images": [
+        "data/reference-images/сабрина-глевиссиг-королевства-севера-0.png"
+      ]
+    },
+    "sheldon-skaggs-northern-realms": {
+      "name": "Шелдон Скаггс",
+      "description": "",
+      "images": [
+        "data/reference-images/шелдон-скаггс-королевства-севера-0.png"
+      ]
+    },
+    "keira-metz-northern-realms": {
+      "name": "Кейра Мец",
+      "description": "",
+      "images": [
+        "data/reference-images/кейра-мец-королевства-севера-0.png"
+      ]
+    },
+    "crinfrid-reavers-dragon-hunter-northern-realms": {
+      "name": "Рубайлы из Кринфрида",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/рубайлы-из-кринфрида-королевства-севера-0.png"
+      ]
+    },
+    "sile-de-tansarville-northern-realms": {
+      "name": "Шеала де Тансервилль",
+      "description": "",
+      "images": [
+        "data/reference-images/шеала-де-тансервилль-королевства-севера-0.png"
+      ]
+    },
+    "dethmold-northern-realms": {
+      "name": "Детмольд",
+      "description": "",
+      "images": [
+        "data/reference-images/детмольд-королевства-севера-0.png"
+      ]
+    },
+    "havekar-healer-scoiatael": {
+      "name": "Лекарь-гавенкар",
+      "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+      "images": [
+        "data/reference-images/лекарь-гавенкар-специальные-0.png"
+      ]
+    },
+    "riordain-scoiatael": {
+      "name": "Риордаин",
+      "description": "",
+      "images": [
+        "data/reference-images/риордаин-специальные-0.png"
+      ]
+    },
+    "toruviel-scoiatael": {
+      "name": "Торувьель",
+      "description": "",
+      "images": [
+        "data/reference-images/торувьель-специальные-0.png"
+      ]
+    },
+    "elven-skirmisher-scoiatael": {
+      "name": "Эльфийский застрельщик",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/эльфийский-застрельщик-специальные-0.png"
+      ]
+    },
+    "elven-skirmisher-skellige": {
+      "name": "Эльфийский застрельщик",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/эльфийский-застрельщик-скеллиге-0.png"
+      ]
+    },
+    "vrihedd-brigade-recruit-scoiatael": {
+      "name": "Кадет «Врихедда»",
+      "description": "",
+      "images": [
+        "data/reference-images/кадет-врихедда-специальные-0.png"
+      ]
+    },
+    "dol-blathanna-archer-scoiatael": {
+      "name": "Лучник из Дол Балатанны",
+      "description": "",
+      "images": [
+        "data/reference-images/лучник-из-дол-балатанны-специальные-0.png"
+      ]
+    },
+    "ida-emean-aep-sivney-scoiatael": {
+      "name": "Ида Эмеан",
+      "description": "",
+      "images": [
+        "data/reference-images/ида-эмеан-специальные-0.png"
+      ]
+    },
+    "milva-scoiatael": {
+      "name": "Мильва",
+      "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+      "images": [
+        "data/reference-images/мильва-специальные-0.png"
+      ]
+    },
+    "cockatrice-monsters": {
+      "name": "Василиск",
+      "description": "",
+      "images": [
+        "data/reference-images/василиск-чудовища-0.png"
+      ]
+    },
+    "wyvern-monsters": {
+      "name": "Виверна",
+      "description": "",
+      "images": [
+        "data/reference-images/виверна-чудовища-0.png"
+      ]
+    },
+    "gargoyle-monsters": {
+      "name": "Гаргулья",
+      "description": "",
+      "images": [
+        "data/reference-images/гаргулья-чудовища-0.png"
+      ]
+    },
+    "endrega-monsters": {
+      "name": "Эндриага",
+      "description": "",
+      "images": [
+        "data/reference-images/эндриага-чудовища-0.png"
+      ]
+    },
+    "grave-hag-monsters": {
+      "name": "Кладбищенская баба",
+      "description": "",
+      "images": [
+        "data/reference-images/кладбищенская-баба-чудовища-0.png"
+      ]
+    },
+    "toad-monsters": {
+      "name": "Принц-жаба",
+      "description": "Казнь: если дальнобойный ряд противника набрал не менее 10 силы, уберите все сильнейшие отряды в этом ряду, кроме героев.",
+      "images": [
+        "data/reference-images/принц-жаба-чудовища-0.png"
+      ]
+    },
+    "young-berserker-skellige": {
+      "name": "Молодой берсерк",
+      "description": "Берсерк: Под влиянием грибов Мардрём обращается в могучего медведя",
+      "images": [
+        "data/reference-images/молодой-берсерк-скеллиге-0.png"
+      ]
+    },
+    "light-longship-skellige": {
+      "name": "Легкий драккар",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/легкий-драккар-скеллиге-0.png"
+      ]
+    },
+    "clan-brokvar-archer-skellige": {
+      "name": "Лучник клана Броквар",
+      "description": "",
+      "images": [
+        "data/reference-images/лучник-клана-броквар-скеллиге-0.png"
+      ]
+    },
+    "clan-dimun-pirate-skellige": {
+      "name": "Пират из клана Димун",
+      "description": "Казнь: уберите все сильнейшие отряды на поле обеих сторон, кроме героев.",
+      "images": [
+        "data/reference-images/пират-из-клана-димун-скеллиге-0.png"
+      ]
+    },
+    "transformed-young-vildkaarl-skellige": {
+      "name": "Обратившийся молодой вильдкаарл",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/обратившийся-молодой-вильдкаарл-скеллиге-0.png"
+      ]
+    },
+    "gaunter-odimm-neutral": {
+      "name": "Гюнтер о'Дим",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/гюнтер-о-дим-нейтралитет-0.png"
+      ]
+    },
+    "siege-technician-nilfgaard": {
+      "name": "Осадная поддержка",
+      "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+      "images": [
+        "data/reference-images/осадная-поддержка-нильфгаард-0.png"
+      ]
+    },
+    "rotten-mangonel-nilfgaard": {
+      "name": "Сгнившая петрария",
+      "description": "",
+      "images": [
+        "data/reference-images/сгнившая-петрария-нильфгаард-0.png"
+      ]
+    },
+    "zerrikanian-fire-scorpion-nilfgaard": {
+      "name": "Огненный скорпион",
+      "description": "",
+      "images": [
+        "data/reference-images/огненный-скорпион-нильфгаард-0.png"
+      ]
+    },
+    "siege-engineer-nilfgaard": {
+      "name": "Сапер",
+      "description": "",
+      "images": [
+        "data/reference-images/сапер-нильфгаард-0.png"
+      ]
+    },
+    "heavy-zerrikanian-fire-scorpion-nilfgaard": {
+      "name": "Бол. огненный скорпион",
+      "description": "",
+      "images": [
+        "data/reference-images/бол-огненный-скорпион-нильфгаард-0.png"
+      ]
+    },
+    "kaedweni-siege-expert-northern-realms": {
+      "name": "Каэдвенский осадный мастер",
+      "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+      "images": [
+        "data/reference-images/каэдвенский-осадный-мастер-королевства-севера-0.png"
+      ]
+    },
+    "thaler-northern-realms": {
+      "name": "Талер",
+      "description": "Шпион: Выложите на поле вашего противника (сила карты добавится к очкам вашего противника) и возьмите две карты из вашей колоды",
+      "images": [
+        "data/reference-images/талер-королевства-севера-0.png"
+      ]
+    },
+    "dun-banner-medic-northern-realms": {
+      "name": "Лекарь Бурой Хоругви",
+      "description": "Медик: Выберите одну карту из вашего отбоя (не героя и не специальную карту и сыграйте ее немедленно)",
+      "images": [
+        "data/reference-images/лекарь-бурой-хоругви-королевства-севера-0.png"
+      ]
+    },
+    "ballista-northern-realms": {
+      "name": "Баллиста",
+      "description": "",
+      "images": [
+        "data/reference-images/баллиста-королевства-севера-0.png"
+      ]
+    },
+    "siege-tower-northern-realms": {
+      "name": "Осадная башня",
+      "description": "",
+      "images": [
+        "data/reference-images/осадная-башня-королевства-севера-0.png"
+      ]
+    },
+    "trebuchet-northern-realms": {
+      "name": "Требушет",
+      "description": "",
+      "images": [
+        "data/reference-images/требушет-королевства-севера-0.png"
+      ]
+    },
+    "catapult-northern-realms": {
+      "name": "Катапульта",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/катапульта-королевства-севера-0.png"
+      ]
+    },
+    "schirru-scoiatael": {
+      "name": "Ширру",
+      "description": "Казнь: если осадный ряд противника набрал не менее 10 силы, уберите все сильнейшие отряды в этом ряду, кроме героев.",
+      "images": [
+        "data/reference-images/ширру-специальные-0.png"
+      ]
+    },
+    "ice-giant-monsters": {
+      "name": "Ледяной Великан",
+      "description": "",
+      "images": [
+        "data/reference-images/ледяной-великан-чудовища-0.png"
+      ]
+    },
+    "arachas-behemoth-monsters": {
+      "name": "Огромный главоглаз",
+      "description": "Двойник: Найдите в вашей колоде все карты с тем же названием и сыграйте их немедленно",
+      "images": [
+        "data/reference-images/огромный-главоглаз-чудовища-0.png"
+      ]
+    },
+    "earth-elemental-monsters": {
+      "name": "Элементаль земли",
+      "description": "",
+      "images": [
+        "data/reference-images/элементаль-земли-чудовища-0.png"
+      ]
+    },
+    "fire-elemental-monsters": {
+      "name": "Элементаль огня",
+      "description": "",
+      "images": [
+        "data/reference-images/элементаль-огня-чудовища-0.png"
+      ]
+    },
+    "draig-bon-dhu-skellige": {
+      "name": "Драйк Бон-Дху",
+      "description": "Командирский рог: Удваивает силу всех отрядов в своем ряду. В ряду может быть только 1 такая карта.",
+      "images": [
+        "data/reference-images/драйк-бон-дху-скеллиге-0.png"
+      ]
+    },
+    "holger-blackhand-skellige": {
+      "name": "Хольгер Чернорукий",
+      "description": "",
+      "images": [
+        "data/reference-images/хольгер-чернорукий-скеллиге-0.png"
+      ]
+    },
+    "war-longship-skellige": {
+      "name": "Военный драккар",
+      "description": "Прочная связь: Выложите рядом с картой с тем же названием, чтобы удвоить силу обеих карт",
+      "images": [
+        "data/reference-images/военный-драккар-скеллиге-0.png"
+      ]
+    },
+    "olgierd-von-everec-neutral": {
+      "name": "Ольгред фон Эверек",
+      "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+      "images": [
+        "data/reference-images/ольгред-фон-эверек-нейтралитет-0.png"
+      ]
+    },
+    "ciaran-aep-easnillien-scoiatael": {
+      "name": "Киаран аэп Эасниллен",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/киаран-аэп-эасниллен-специальные-0.png"
+      ]
+    },
+    "vrihedd-brigade-veteran-scoiatael": {
+      "name": "Бригада «Врихедд»",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/бригада-врихедд-специальные-0.png"
+      ]
+    },
+    "barclay-els-scoiatael": {
+      "name": "Барклай Эльс",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/барклай-эльс-специальные-0.png"
+      ]
+    },
+    "dol-blathanna-scout-scoiatael": {
+      "name": "Следопыт из Дол Блатанны",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/следопыт-из-дол-блатанны-специальные-0.png"
+      ]
+    },
+    "filavandrel-aen-fidhail-scoiatael": {
+      "name": "Филавандрель",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/филавандрель-специальные-0.png"
+      ]
+    },
+    "yaevinn-scoiatael": {
+      "name": "Яевинн",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/яевинн-скеллиге-0.png"
+      ]
+    },
+    "harpy-monsters": {
+      "name": "Гарпия",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/гарпия-чудовища-0.png"
+      ]
+    },
+    "celaeno-harpy-monsters": {
+      "name": "Гарпия келено",
+      "description": "Проворство: Можно выложить в рукопашном или дальнобойном ряду. После этого передвигать нельзя",
+      "images": [
+        "data/reference-images/гарпия-келено-чудовища-0.png"
+      ]
+    },
+    "olaf-skellige": {
+      "name": "Олаф",
+      "description": "Прилив сил: Дает +1 всем отрядам в ряду (кроме себя самого)",
+      "images": [
+        "data/reference-images/олаф-скеллиге-0.png"
+      ]
+    },
+    "torrential-rain-special": {
+      "name": "Ливень",
+      "description": "Ливень: Снижает силу всех осадных отрядов до 1 у обоих игроков",
+      "images": [
+        "data/reference-images/ливень-специальные-0.png"
+      ]
+    },
+    "impenetrable-fog-special": {
+      "name": "Мгла",
+      "description": "Мгла: Снижает силу всех дальнобойных отрядов до 1 у обоих игроков",
+      "images": [
+        "data/reference-images/мгла-специальные-0.png"
+      ]
+    },
+    "biting-frost-special": {
+      "name": "Мороз",
+      "description": "Мороз: Снижает силу рукопашных отрядов до 1 у обоих игроков",
+      "images": [
+        "data/reference-images/мороз-специальные-0.png"
+      ]
+    },
+    "skellige-storm-skellige": {
+      "name": "Шторм со Скеллиге",
+      "description": "Шторм со Скеллиге: Снижает силу всех дальнобойных и осадных отрядов до 1",
+      "images": [
+        "data/reference-images/шторм-со-скеллиге-скеллиге-0.png"
+      ]
+    },
+    "clear-weather-special": {
+      "name": "Ясное небо",
+      "description": "Ясное небо: Отменяет эффекты всех погодных карт (Мороза, Мглы и Ливня)",
+      "images": [
+        "data/reference-images/ясное-небо-специальные-0.png"
+      ]
+    },
+    "scorch-neutral": {
+      "name": "Казнь",
+      "description": "Казнь: Уничтожает самые сильные карты (или карту) на поле боя. Сыграв, отправьте в отбой",
+      "images": [
+        "data/reference-images/казнь-нейтралитет-0.png"
+      ]
+    },
+    "commanders-horn-neutral": {
+      "name": "Командирский рог",
+      "description": "Командирский рог: Удваивает силу всех отрядов в своем ряду. В ряду может быть только 1 такая карта.",
+      "images": [
+        "data/reference-images/командирский-рог-нейтралитет-0.png"
+      ]
+    },
+    "decoy-neutral": {
+      "name": "Чучело",
+      "description": "Чучело: Обменяйте на уже выложенную карту, чтобы вернуть ее в руку",
+      "images": [
+        "data/reference-images/чучело-нейтралитет-0.png"
+      ]
+    },
+    "mardroeme-skellige": {
+      "name": "Мардрём",
+      "description": "Мардрём: Обращает всех Берсерков в ряду в мудведей",
+      "images": [
+        "data/reference-images/мардрём-скеллиге-0.png"
+      ]
+    },
+    "emhyr-var-emreis-invader-of-the-north-nilfgaard": {
+      "name": "Эмгыр вар Эмрейс: Завоеватель севера",
+      "description": "Завоеватель севера: Способность воскрешения отряда на поле боя восстанавливает произвольный отряд. Влияет на обоих игроков.",
+      "images": [
+        "data/reference-images/эмгыр-вар-эмрейс-завоеватель-севера-нильфгаард-0.png"
+      ]
+    },
+    "emhyr-var-emreis-his-imperial-majesty-nilfgaard": {
+      "name": "Эмгыр вар Эмрейс: Йож из Эрленвальда",
+      "description": "Йож из Эрленвальда: Возьмите из вашей колоды Ливень и сыграйте эту карту немедленно",
+      "images": [
+        "data/reference-images/эмгыр-вар-эмрейс-йож-из-эрленвальда-нильфгаард-0.png"
+      ]
+    },
+    "emhyr-var-emreis-the-emperor-of-nilfgaard-nilfgaard": {
+      "name": "Эмгыр вар Эмрейс: Император Нильфгаарда",
+      "description": "Император Нильфгаарда: Посмотрите три случайные карты из руки противника",
+      "images": [
+        "data/reference-images/эмгыр-вар-эмрейс-император-нильфгаарда-нильфгаард-0.png"
+      ]
+    },
+    "emhyr-var-emreis-the-white-flame-nilfgaard": {
+      "name": "Эмгыр вар Эмрейс: Белое Пламя",
+      "description": "Белое Пламя: Отменяет эффекты умения вражеского лидера",
+      "images": [
+        "data/reference-images/эмгыр-вар-эмрейс-белое-пламя-нильфгаард-0.png"
+      ]
+    },
+    "emhyr-var-emreis-the-relentless-nilfgaard": {
+      "name": "Эмгыр вар Эмрейс: Властелин Юга",
+      "description": "Властелин Юга: Возьмите карту из отбоя вашего соперника",
+      "images": [
+        "data/reference-images/эмгыр-вар-эмрейс-властелин-юга-нильфгаард-0.png"
+      ]
+    },
+    "foltest-lord-commander-of-the-north-northern-realms": {
+      "name": "Фольтест: Предводитель Севера",
+      "description": "Предводитель Севера: Отменяет все эффекты погодных карт (Мороза, Ливня или Мглы)",
+      "images": [
+        "data/reference-images/фольтест-предводитель-севера-королевства-севера-0.png"
+      ]
+    },
+    "foltest-son-of-medell-northern-realms": {
+      "name": "Фольтест: Сын Меделла",
+      "description": "Сын Меделла: Уничтожает самый сильный дальнобойный отряд (или отряды) вашего противника, если общая сила его дальнобойных отрядов равна или превышает 10",
+      "images": [
+        "data/reference-images/фольтест-сын-меделла-королевства-севера-0.png"
+      ]
+    },
+    "foltest-the-steel-forged-northern-realms": {
+      "name": "Фольтест: Железный Владыка",
+      "description": "Железный Владыка: Уничтожает самый сильный осадный отряд (или отряды) противника, если общая сила его осадных отрядов равна или превышает 10",
+      "images": [
+        "data/reference-images/фольтест-железный-владыка-королевства-севера-0.png"
+      ]
+    },
+    "foltest-the-siegemaster-northern-realms": {
+      "name": "Фольтест: Завоеватель",
+      "description": "Завоеватель: Удваивает силу всех ваших осадных отрядов (если в этом ряду нет Командирского рога)",
+      "images": [
+        "data/reference-images/фольтест-завоеватель-королевства-севера-0.png"
+      ]
+    },
+    "foltest-king-of-temeria-northern-realms": {
+      "name": "Фольтест: Король Темерии",
+      "description": "Король Темерии: Возьмите из вашей колоды Мглу и сыграйте эту карту немедленно",
+      "images": [
+        "data/reference-images/фольтест-король-темерии-королевства-севера-0.png"
+      ]
+    },
+    "francesca-findabair-daisy-of-the-valley-scoiatael": {
+      "name": "Францеска Финдабаир: Маргаритка из Долин",
+      "description": "Маргаритка из Долин: Возьмите дополнительную карту в начале боя",
+      "images": [
+        "data/reference-images/францеска-финдабаир-маргаритка-из-долин-специальные-0.png"
+      ]
+    },
+    "francesca-findabair-the-beautiful-scoiatael": {
+      "name": "Францеска Финдабаир: Прекраснейшая",
+      "description": "Прекраснейшая: Удваивает силу всех ваших дальнобойных отрядов (если в этом ряду нет Командирского рога)",
+      "images": [
+        "data/reference-images/францеска-финдабаир-прекраснейшая-специальные-0.png"
+      ]
+    },
+    "francesca-findabair-queen-of-dol-blathanna-scoiatael": {
+      "name": "Францеска Финдабаир: Королева Дол Блатанны",
+      "description": "Королева Дол Блатанны: Уничтожает самй сильный рукопашный отряд (или отряды) вашего противника, если общая сила его рукопашных отрядов равна или превышает 10",
+      "images": [
+        "data/reference-images/францеска-финдабаир-королева-дол-блатанны-специальные-0.png"
+      ]
+    },
+    "francesca-findabair-hope-of-the-aen-seidhe-scoiatael": {
+      "name": "Францеска Финдабаир: Надежда Aen Seidhe",
+      "description": "Надежда Aen Seidhe: Перемещает проворные отряды в ряд, где их сила максимальна (не влияет на отряды уже находящиеся в таком ряду)",
+      "images": [
+        "data/reference-images/францеска-финдабаир-надежда-aen-seidhe-специальные-0.png"
+      ]
+    },
+    "francesca-findabair-pureblood-elf-scoiatael": {
+      "name": "Францеска Финдабаир: Истинная эльфийка",
+      "description": "Истинная эльфийка: Возьмите из вашей колоды Мороз и сыграйте эту карту немедленно",
+      "images": [
+        "data/reference-images/францеска-финдабаир-истинная-эльфийка-специальные-0.png"
+      ]
+    },
+    "eredin-bringer-of-death-monsters": {
+      "name": "Эредин Бреакк Глас: Владыка Тир на Лиа",
+      "description": "Владыка Тир на Лиа: Верните карту из вашего отбоя в руку",
+      "images": [
+        "data/reference-images/эредин-бреакк-глас-владыка-тир-на-лиа-чудовища-0.png"
+      ]
+    },
+    "eredin-commander-of-the-red-riders-monsters": {
+      "name": "Эредин Бреакк Глас: Король Aen Elle",
+      "description": "Король Aen Elle: Удваивает силу всех ваших рукопашных отрядов (если в этом ряду нет Командирского рога)",
+      "images": [
+        "data/reference-images/эредин-бреакк-глас-король-aen-elle-чудовища-0.png"
+      ]
+    },
+    "eredin-king-of-the-wild-hunt-monsters": {
+      "name": "Эредин Бреакк Глас: Командир Дикой Охоты",
+      "description": "Командир Дикой Охоты: Возьмите из вашей колоды любую погодную карту и сыграйте эту карту немедленно",
+      "images": [
+        "data/reference-images/эредин-бреакк-глас-командир-дикой-охоты-чудовища-0.png"
+      ]
+    },
+    "eredin-destroyer-of-worlds-monsters": {
+      "name": "Эредин Бреакк Глас: Убийца Оберона",
+      "description": "Убийца Оберона: Сбросьте две карты и возьмите из вашей колоды одну карту по выбору",
+      "images": [
+        "data/reference-images/эредин-бреакк-глас-убийца-оберона-чудовища-0.png"
+      ]
+    },
+    "eredin-the-treacherous-monsters": {
+      "name": "Эредин Бреакк Глас: Вероломный",
+      "description": "Вероломный: Пассивная способность: удваивает силу всех карт шпионов (у обоих игроков)",
+      "images": [
+        "data/reference-images/эредин-бреакк-глас-вероломный-чудовища-0.png"
+      ]
+    },
+    "king-bran-skellige": {
+      "name": "Король Бран: Король Бран",
+      "description": "Король Бран: В плохую погоду отряды утрачивают половину боевой силы",
+      "images": [
+        "data/reference-images/король-бран-король-бран-скеллиге-0.png"
+      ]
+    },
+    "crach-an-craite-skellige": {
+      "name": "Крах ан Крайт: Крах ан Крайт",
+      "description": "Крах ан Крайт: Отбой обоих игроков тасуется и возвращается в колоды",
+      "images": [
+        "data/reference-images/крах-ан-крайт-крах-ан-крайт-скеллиге-0.png"
+      ]
+    },
+    "retail-2025-geralt": {
+      "name": "Геральт из Ривии (настольное издание)",
+      "description": "Найдите Плотву в своей руке или колоде и сразу сыграйте её."
+    },
+    "retail-2025-ciri": {
+      "name": "Цирилла (настольное издание)",
+      "description": "Найдите Плотву в своей руке или колоде и сразу сыграйте её."
+    },
+    "retail-2025-roach": {
+      "name": "Плотва",
+      "description": ""
+    },
+    "retail-2025-endrega": {
+      "name": "Эндриага (настольное издание)",
+      "description": ""
+    },
+    "retail-2025-hjalmar": {
+      "name": "Хьялмар (настольное издание)",
+      "description": ""
+    },
+    "retail-2025-yaevinn": {
+      "name": "Яевинн (настольное издание)",
+      "description": ""
+    },
+    "retail-2025-toad": {
+      "name": "Принц-жаба (настольное издание)",
+      "description": "Казнь: если дальнобойный ряд противника набрал не менее 10 силы, уберите все сильнейшие отряды в этом ряду, кроме героев."
+    },
+    "retail-2025-arnjolf": {
+      "name": "Арньольф: Отцеубийца",
+      "description": "Выберите свой отряд на поле со способностью «Прочная связь». Найдите его копию в своей колоде и сразу сыграйте её."
+    },
+    "retail-2025-eist": {
+      "name": "Эйст Турсеах: Король Цинтры",
+      "description": "Найдите «Шторм со Скеллиге» в своей колоде и сразу сыграйте его."
+    },
+    "retail-2025-harald": {
+      "name": "Харальд ан Крайт: Калека",
+      "description": "Найдите «Мардрём» в своей колоде и сразу сыграйте его."
+    },
+    "retail-2025-emhyr-relentless": {
+      "name": "Эмгыр вар Эмрейс: Властелин Юга (настольное издание)",
+      "description": "Возьмите карту из отбоя соперника, кроме героев."
+    },
+    "retail-2025-emhyr-invader": {
+      "name": "Эмгыр вар Эмрейс: Завоеватель Севера (настольное издание)",
+      "description": "Пассивно: оба игрока выбирают случайный подходящий отряд при воскрешении."
+    },
+    "retail-2025-emhyr-white-flame": {
+      "name": "Эмгыр вар Эмрейс: Белое Пламя (настольное издание)",
+      "description": "Пассивно: отменяет способность лидера соперника."
+    },
+    "retail-2025-eredin-treacherous": {
+      "name": "Эредин Бреакк Глас: Вероломный (настольное издание)",
+      "description": "Пассивно: удваивает силу шпионов у обоих игроков. Герои сохраняют свою силу."
+    },
+    "retail-2025-cow": {
+      "name": "Корова (настольное издание)",
+      "description": "Когда Корова отправляется с поля в отбой, призовите Приманенного беса из резервной колоды в рукопашный ряд."
+    },
+    "retail-2025-king-bran": {
+      "name": "Король Бран: Объединитель (настольное издание)",
+      "description": "Пассивно: в плохую погоду ваши отряды сохраняют половину силы с округлением вниз."
+    },
+    "retail-2025-francesca-daisy": {
+      "name": "Францеска Финдабаир: Маргаритка из Долин (настольное издание)",
+      "description": "Пассивно: возьмите одну дополнительную карту из своей колоды в начале партии."
+    },
+    "retail-2025-kambi": {
+      "name": "Камби (настольное издание)",
+      "description": "Когда Камби отправляется с поля в отбой, призовите Хеймдалля из резервной колоды в рукопашный ряд."
+    },
+    "geralt": {
+      "name": "Геральт из Ривии"
+    },
+    "ciri": {
+      "name": "Цирилла"
+    },
+    "triss": {
+      "name": "Трисс Меригольд"
+    },
+    "yennefer": {
+      "name": "Йеннифэр из Венгерберга"
+    },
+    "zoltan": {
+      "name": "Золтан Хивай"
+    },
+    "vesemir": {
+      "name": "Весемир"
+    },
+    "vernon": {
+      "name": "Вернон Роше"
+    },
+    "philippa": {
+      "name": "Филиппа Эйльхарт"
+    },
+    "esterad": {
+      "name": "Эстерад Тиссен"
+    },
+    "john-natalis": {
+      "name": "Ян Наталис"
+    },
+    "blue-stripes": {
+      "name": "Боец Синих Полосок"
+    },
+    "dijkstra": {
+      "name": "Сигизмунд Дийкстра"
+    },
+    "stennis": {
+      "name": "Принц Стеннис"
+    },
+    "redanian": {
+      "name": "Реданский пехотинец"
+    },
+    "letho": {
+      "name": "Лето из Гулеты"
+    },
+    "menno": {
+      "name": "Менно Коегоорн"
+    },
+    "morvran": {
+      "name": "Морвран Воорхис"
+    },
+    "tibor": {
+      "name": "Тибор Эггебрахт"
+    },
+    "nausicaa": {
+      "name": "Кавалерия «Наузикаа»"
+    },
+    "impera": {
+      "name": "Бригада «Импера»"
+    },
+    "young-emissary": {
+      "name": "Молодой посланник"
+    },
+    "vattier": {
+      "name": "Ваттье де Ридо"
+    },
+    "isengrim": {
+      "name": "Изенгрим Фаоильтиарна"
+    },
+    "iorveth": {
+      "name": "Иорвет"
+    },
+    "saesenthessis": {
+      "name": "Саэсентессис"
+    },
+    "dwarf-skirmisher": {
+      "name": "Краснолюд-застрельщик"
+    },
+    "dennis": {
+      "name": "Деннис Кранмер"
+    },
+    "draug": {
+      "name": "Драуг"
+    },
+    "imlerith": {
+      "name": "Имлерих"
+    },
+    "leshen": {
+      "name": "Леший"
+    },
+    "ghoul": {
+      "name": "Гуль"
+    }
+  }
+}

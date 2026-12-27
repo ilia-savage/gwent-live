@@ -2,7 +2,7 @@
 'use strict';
 // Normalized, column-major homography for WebGL; same mapping as Geometry.transform.
 function matrix(points){
-  if(!root.GwentGeometry.validCorners(points,true))throw new Error('Некорректные углы');
+  if(!root.GwentGeometry.validCorners(points,true))throw new Error(globalThis.GwentLocale?.serverError('Invalid corners') ?? 'Invalid corners');
   const [a,b,c,d]=points,x1=b.x-c.x,x2=d.x-c.x,x3=a.x-b.x+c.x-d.x,y1=b.y-c.y,y2=d.y-c.y,y3=a.y-b.y+c.y-d.y,det=x1*y2-x2*y1;
   const g=Math.abs(det)<1e-12?0:(x3*y2-x2*y3)/det,h=Math.abs(det)<1e-12?0:(x1*y3-x3*y1)/det;
   return new Float32Array([b.x-a.x+g*b.x,b.y-a.y+g*b.y,g,d.x-a.x+h*d.x,d.y-a.y+h*d.y,h,a.x,a.y,1]);
