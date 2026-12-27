@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/ilia-savage/gwent-live/releases/download/v0.1.0-beta.31/Gwent-Live-0.1.0-beta.31-Windows-x64.exe">Download Gwent Live for Windows x64 (.exe)</a></strong><br>
-  <sub>v0.1.0-beta.31 · 194 MB · Unsigned beta · <a href="https://github.com/ilia-savage/gwent-live/releases/tag/v0.1.0-beta.31">Release notes and SHA-256 checksum</a></sub>
+  <strong><a href="https://github.com/ilia-savage/gwent-live/releases/download/v0.1.0-beta.32/Gwent-Live-0.1.0-beta.32-Windows-x64.exe">Download Gwent Live for Windows x64 (.exe)</a></strong><br>
+  <sub>v0.1.0-beta.32 · 194 MB · Unsigned beta · <a href="https://github.com/ilia-savage/gwent-live/releases/tag/v0.1.0-beta.32">Release notes and SHA-256 checksum</a></sub>
 </p>
 
 ## Play your first match
@@ -104,16 +104,16 @@ The unsigned NSIS installer appears in `desktop/dist/`. To run the desktop app w
 
 The [Windows release workflow](https://github.com/ilia-savage/gwent-live/actions/workflows/windows-release.yml) builds on a fresh GitHub-hosted Windows runner. Use **Run workflow** on `main` to test packaging without publishing. The installer is available as a workflow artifact for three days.
 
-To publish from a reviewed, clean checkout on `main`, update the version in both desktop package files, commit the change, then push the matching tag. For example, for the next beta after `0.1.0-beta.31` run these commands in PowerShell from the repository root.
+To publish from a reviewed, clean checkout on `main`, update the version in both desktop package files, commit the change, then push the matching tag. For example, for the next beta after `0.1.0-beta.32` run these commands in PowerShell from the repository root.
 
 ```powershell
-npm --prefix desktop version 0.1.0-beta.32 --no-git-tag-version
+npm --prefix desktop version 0.1.0-beta.33 --no-git-tag-version
 git diff -- desktop/package.json desktop/package-lock.json
 git add desktop/package.json desktop/package-lock.json
-git commit -m "Prepare Gwent Live 0.1.0-beta.32"
+git commit -m "Prepare Gwent Live 0.1.0-beta.33"
 git push origin main
-git tag v0.1.0-beta.32
-git push origin refs/tags/v0.1.0-beta.32
+git tag v0.1.0-beta.33
+git push origin refs/tags/v0.1.0-beta.33
 ```
 
 A tag like `v1.0.0` creates a stable release. A suffix like `-beta.32` creates a prerelease. The workflow checks the tag against the package version, extracts the installer, verifies the bundled assets, and checks the SHA-256 digest again before publishing. Only the installer is uploaded to the release. GitHub also provides source archives of the tagged commit.
