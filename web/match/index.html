@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#190a09" />
-    <title data-en="Gwent Live · Match tracker">Gwent Live — счётчик партии</title>
+    <title data-i18n>Gwent Live · Match tracker</title>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./favicon.png" />
@@ -22,173 +22,173 @@
         <div class="brand">
           <img class="brand-mark brand-logo" src="./favicon.png" alt="" width="48" height="48">
           <div>
-            <p class="eyebrow" data-en="THE WITCHER 3 · TABLETOP GWENT">ВЕДЬМАК 3 · НАСТОЛЬНЫЙ ГВИНТ</p>
-            <h1 data-en="Gwent Live">Gwent Live</h1>
+            <p class="eyebrow" data-i18n>THE WITCHER 3 · TABLETOP GWENT</p>
+            <h1 data-i18n>Gwent Live</h1>
           </div>
         </div>
         <div class="match-status" id="game-controls">
-          <span id="saved-status" aria-live="polite" data-en="Saved on this device">Сохранено локально</span>
-          <a class="button button-quiet quick-card" href="#card-name" data-en="Add a card">Добавить карту</a>
-          <a class="button button-quiet" id="game-camera-link" href="./camera.html" data-en="Open camera" hidden>Открыть камеру</a>
-          <button class="button button-quiet" id="game-connect-phone" type="button" data-en="Connect a phone" hidden>Подключить телефон</button>
-          <button id="sound-toggle" class="button button-quiet audio-toggle" type="button" aria-pressed="true" data-match-audio data-en="Disable audio">Выключить звук</button>
+          <span id="saved-status" aria-live="polite" data-i18n>Saved on this device</span>
+          <a class="button button-quiet quick-card" href="#card-name" data-i18n>Add a card</a>
+          <a class="button button-quiet" id="game-camera-link" href="./camera.html" data-i18n hidden>Open camera</a>
+          <button class="button button-quiet" id="game-connect-phone" type="button" data-i18n hidden>Connect a phone</button>
+          <button id="sound-toggle" class="button button-quiet audio-toggle" type="button" aria-pressed="true" data-match-audio data-i18n>Disable audio</button>
         </div>
       </header>
       <section id="first-setup" class="welcome parchment" aria-labelledby="first-setup-heading" hidden>
         <p class="eyebrow" id="first-setup-step"></p>
-        <h2 id="first-setup-heading" data-en="Welcome to Gwent Live">Добро пожаловать в Gwent Live</h2>
+        <h2 id="first-setup-heading" data-i18n>Welcome to Gwent Live</h2>
         <div data-setup-panel>
-          <h3 tabindex="-1" data-en="Choose your language">Выберите язык</h3>
-          <label><span data-en="Interface language">Язык интерфейса</span>
-            <select id="ui-language"><option value="en">English</option><option value="ru">Русский</option></select>
+          <h3 tabindex="-1" data-i18n>Choose your language</h3>
+          <label><span data-i18n>Interface language</span>
+            <select id="ui-language"><option value="en">English</option><option value="ru" data-i18n>Russian</option></select>
           </label>
         </div>
         <div data-setup-panel hidden>
-          <h3 tabindex="-1" id="setup-mode-heading" data-en="How will you add cards?">Как добавлять карты?</h3>
+          <h3 tabindex="-1" id="setup-mode-heading" data-i18n>How will you add cards?</h3>
           <div class="setup-options" role="group" aria-labelledby="setup-mode-heading">
             <label><input type="radio" name="setup-play-mode" value="camera" checked>
-              <span><strong data-en="With a camera">С камерой</strong><small data-en="Recognize cards played on the board.">Распознавайте карты на мате.</small></span>
+              <span><strong data-i18n>With a camera</strong><small data-i18n>Recognize cards played on the board.</small></span>
             </label>
             <label><input type="radio" name="setup-play-mode" value="manual">
-              <span><strong data-en="Manually">Вручную</strong><small data-en="Choose cards on the Game screen.">Выбирайте карты на экране игры.</small></span>
+              <span><strong data-i18n>Manually</strong><small data-i18n>Choose cards on the Game screen.</small></span>
             </label>
           </div>
-          <label id="setup-board-choice" hidden><span data-en="Layout">Профиль поля</span>
+          <label id="setup-board-choice" hidden><span data-i18n>Layout</span>
             <select id="setup-field-layout"></select>
           </label>
         </div>
         <div data-setup-panel hidden>
-          <h3 tabindex="-1" data-en="Ready to play">Подготовка к партии</h3>
+          <h3 tabindex="-1" data-i18n>Ready to play</h3>
           <div id="setup-manual-next">
-            <p data-en="Add cards on the Game page and follow the score on the Players page.">Добавляйте карты на странице «Игра» и следите за счётом на экране «Игроки».</p>
-            <button class="button button-quiet audio-toggle" type="button" aria-pressed="false" data-match-audio data-en="Enable audio">Включить звук</button>
+            <p data-i18n>Add cards on the Game page and follow the score on the Players page.</p>
+            <button class="button button-quiet audio-toggle" type="button" aria-pressed="false" data-match-audio data-i18n>Enable audio</button>
             <p id="setup-audio-status" data-audio-status role="status" hidden></p>
           </div>
           <div id="setup-camera-next" hidden>
-            <label><span data-en="Where is the camera?">Где будет камера?</span>
+            <label><span data-i18n>Where is the camera?</span>
               <select id="setup-camera-device">
-                <option value="current" data-en="On this device">На этом устройстве</option>
-                <option value="phone" data-en="On a separate phone">На отдельном телефоне</option>
+                <option value="current" data-i18n>On this device</option>
+                <option value="phone" data-i18n>On a separate phone</option>
               </select>
             </label>
-            <p id="setup-current-help" data-en="Next, allow camera access and calibrate the empty board.">Дальше разрешите доступ к камере и откалибруйте пустой мат.</p>
+            <p id="setup-current-help" data-i18n>Next, allow camera access and calibrate the empty board.</p>
             <p id="setup-phone-help" hidden></p>
             <p id="setup-reference-readiness" class="setup-note" role="status" hidden></p>
             <details class="setup-media">
-              <summary data-en="Import reference photos (ZIP)">Импортировать эталоны карт (ZIP)</summary>
-              <p data-en="Import a pack now or add reference photos later on the Cards page.">Загрузите пакет сейчас или добавьте эталоны позже на странице «Карты».</p>
-              <input id="setup-reference-pack" type="file" accept=".zip,application/zip" aria-label="ZIP с эталонами карт" data-en-label="Card reference ZIP">
+              <summary data-i18n>Import reference photos (ZIP)</summary>
+              <p data-i18n>Import a pack now or add reference photos later on the Cards page.</p>
+              <input id="setup-reference-pack" type="file" accept=".zip,application/zip" aria-label="Card reference ZIP" data-i18n-aria-label>
               <p id="setup-reference-status" role="status"></p>
             </details>
           </div>
         </div>
         <p id="first-setup-status" role="status"></p>
         <div class="welcome-actions">
-          <button id="first-setup-back" class="button button-quiet" type="button" data-en="Back" hidden>Назад</button>
-          <button id="first-setup-next" class="button" type="button" data-en="Next">Далее</button>
-          <button id="first-setup-skip" class="button button-quiet" type="button" data-en="Skip setup">Пропустить</button>
+          <button id="first-setup-back" class="button button-quiet" type="button" data-i18n hidden>Back</button>
+          <button id="first-setup-next" class="button" type="button" data-i18n>Next</button>
+          <button id="first-setup-skip" class="button button-quiet" type="button" data-i18n>Skip setup</button>
         </div>
       </section>
       <div id="game-content">
       <small id="sound-status" class="audio-status" role="status" hidden></small>
-      <section id="sync-setup" class="parchment" hidden style="padding:16px;margin:12px 0"><b data-en="A saved match is on this device">На этом устройстве есть сохранённая партия</b><p data-en="Continue this match to share it with the other devices, or choose New match to start fresh.">Продолжите её, чтобы подключить другие устройства, или начните новую партию.</p><button id="import-local-game" class="button" type="button" data-en="Continue the saved match">Продолжить сохранённую партию</button></section>
+      <section id="sync-setup" class="parchment" hidden style="padding:16px;margin:12px 0"><b data-i18n>A saved match is on this device</b><p data-i18n>Continue this match to share it with the other devices, or choose New match to start fresh.</p><button id="import-local-game" class="button" type="button" data-i18n>Continue the saved match</button></section>
 
-      <section class="score-strip" aria-label="Счёт матча" data-en-label="Match score">
+      <section class="score-strip" aria-label="Match score" data-i18n-aria-label>
         <article class="score-card opponent-score">
-          <p class="side-label" data-en="Top side">Верхняя сторона</p>
-          <div class="name-line"><input id="top-name" aria-label="Имя верхнего игрока" value="Северные королевства" data-en-label="Top player name" /></div>
+          <p class="side-label" data-i18n>Top side</p>
+          <div class="name-line"><input id="top-name" aria-label="Top player name" value="Top player" data-i18n-aria-label /></div>
           <div class="score-value" id="top-score">0</div>
-          <div class="round-gems" id="top-gems" aria-label="Победы верхнего игрока" data-en-label="Top player lives"></div>
+          <div class="round-gems" id="top-gems" aria-label="Top player lives" data-i18n-aria-label></div>
           <small id="top-pass-state"></small>
-          <div class="player-leader"><span data-en="Leader">Лидер</span><p id="top-leader-name" class="leader-name"></p></div>
+          <div class="player-leader"><span data-i18n>Leader</span><p id="top-leader-name" class="leader-name"></p></div>
         </article>
         <div class="round-panel">
-          <p><span data-en="ROUND">РАУНД</span> <strong id="round-number">1</strong></p>
+          <p><span data-i18n>ROUND</span> <strong id="round-number">1</strong></p>
           <div class="round-actions">
-            <button class="button button-red" data-action="finish-round" type="button" data-en="End round">Завершить раунд</button>
-            <button class="button button-quiet match-restart" id="new-game" type="button" aria-label="Перезапустить партию" data-en-label="Restart match" title="Перезапустить партию" data-en-title="Restart match"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 10a8.5 8.5 0 1 1 1 6M3.5 4.5V10H9"/></svg><span class="new-match-label" hidden></span></button>
+            <button class="button button-red" data-action="finish-round" type="button" data-i18n>End round</button>
+            <button class="button button-quiet match-restart" id="new-game" type="button" aria-label="Restart match" data-i18n-aria-label title="Restart match" data-i18n-title><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 10a8.5 8.5 0 1 1 1 6M3.5 4.5V10H9"/></svg><span class="new-match-label" hidden></span></button>
           </div>
         </div>
         <article class="score-card player-score">
-          <p class="side-label" data-en="Bottom side">Нижняя сторона</p>
-          <div class="name-line"><input id="bottom-name" aria-label="Имя нижнего игрока" value="Игрок" data-en-label="Bottom player name" /></div>
+          <p class="side-label" data-i18n>Bottom side</p>
+          <div class="name-line"><input id="bottom-name" aria-label="Bottom player name" value="Bottom player" data-i18n-aria-label /></div>
           <div class="score-value" id="bottom-score">0</div>
-          <div class="round-gems" id="bottom-gems" aria-label="Победы нижнего игрока" data-en-label="Bottom player lives"></div>
+          <div class="round-gems" id="bottom-gems" aria-label="Bottom player lives" data-i18n-aria-label></div>
           <small id="bottom-pass-state"></small>
-          <div class="player-leader"><span data-en="Leader">Лидер</span><p id="bottom-leader-name" class="leader-name"></p></div>
+          <div class="player-leader"><span data-i18n>Leader</span><p id="bottom-leader-name" class="leader-name"></p></div>
         </article>
       </section>
 
       <section class="game-actions parchment" id="game-hints" aria-labelledby="game-hints-heading" hidden>
-        <h2 id="game-hints-heading" data-en="Match hints">Подсказки партии</h2>
+        <h2 id="game-hints-heading" data-i18n>Match hints</h2>
         <div id="ability-events" aria-live="polite"></div>
       </section>
 
       <section class="weather-panel parchment">
-        <div class="weather-title"><span data-en="Weather">Погода на поле</span><small data-en="Applies to both sides">эффект действует на обе стороны</small></div>
+        <div class="weather-title"><span data-i18n="index">Weather</span><small data-i18n>Applies to both sides</small></div>
         <div class="weather-controls" id="weather-controls">
-          <button class="weather-button" data-weather="frost" type="button"><b>❄</b><span data-en="Biting Frost">Пронизывающий холод</span></button>
-          <button class="weather-button" data-weather="fog" type="button"><b>☁</b><span data-en="Impenetrable Fog">Густой туман</span></button>
-          <button class="weather-button" data-weather="rain" type="button"><b>☂</b><span data-en="Torrential Rain">Ливень</span></button>
-          <button class="weather-button clear-weather" data-weather="clear" type="button"><b>☀</b><span data-en="Clear Weather">Ясный день</span></button>
+          <button class="weather-button" data-weather="frost" type="button"><b>❄</b><span data-i18n>Biting Frost</span></button>
+          <button class="weather-button" data-weather="fog" type="button"><b>☁</b><span data-i18n>Impenetrable Fog</span></button>
+          <button class="weather-button" data-weather="rain" type="button"><b>☂</b><span data-i18n>Torrential Rain</span></button>
+          <button class="weather-button clear-weather" data-weather="clear" type="button"><b>☀</b><span data-i18n>Clear Weather</span></button>
         </div>
       </section>
 
 
-      <section class="battlefield" aria-label="Игровое поле" data-en-label="Board">
+      <section class="battlefield" aria-label="Board" data-i18n-aria-label>
         <div class="mat-texture" aria-hidden="true"></div>
         <div class="side-board top-board" id="top-board"></div>
-        <div class="field-divider"><span data-en="BATTLEFIELD">ПОЛЕ БИТВЫ</span></div>
+        <div class="field-divider"><span data-i18n>BATTLEFIELD</span></div>
         <div class="side-board bottom-board" id="bottom-board"></div>
       </section>
 
       <details class="game-actions game-detail-tools parchment">
-        <summary data-en="Leaders and board controls">Лидеры и управление полем</summary>
+        <summary data-i18n>Leaders and board controls</summary>
         <div class="leader-settings">
-          <p class="leader-settings-intro" data-en="Show both leaders to the camera, or select them here. Flip a leader in its slot to use its ability, or choose Activate.">Покажите обоих лидеров камере или выберите их здесь. Для применения способности переверните лидера в слоте или нажмите «Активировать».</p>
+          <p class="leader-settings-intro" data-i18n>Show both leaders to the camera, or select them here. Flip a leader in its slot to use its ability, or choose Activate.</p>
           <div class="leader-settings-grid">
             <fieldset class="leader-settings-player">
-              <legend data-en="Top player">Верхний игрок</legend>
-              <label class="leader-settings-name"><span data-en="Leader">Лидер</span><input id="top-leader" aria-label="Лидер верхнего игрока" placeholder="Не выбран" data-en-label="Top player leader" data-en-placeholder="No leader selected" /></label>
-              <label class="leader-settings-faction"><span data-en="Faction">Фракция</span><select id="top-faction"><option value="" data-en="Use leader’s faction">По лидеру</option><option value="Northern Realms" data-en="Northern Realms">Королевства Севера</option><option value="Nilfgaard" data-en="Nilfgaard">Нильфгаард</option><option value="Scoia’tael" data-en="Scoia’tael">Скоя’таэли</option><option value="Monsters" data-en="Monsters">Чудовища</option><option value="Skellige" data-en="Skellige">Скеллиге</option></select></label>
-              <button class="button" id="activate-top-leader" type="button" data-en="Activate leader">Активировать лидера</button>
+              <legend data-i18n>Top player</legend>
+              <label class="leader-settings-name"><span data-i18n>Leader</span><input id="top-leader" aria-label="Top player leader" placeholder="No leader selected" data-i18n-aria-label data-i18n-placeholder /></label>
+              <label class="leader-settings-faction"><span data-i18n>Faction</span><select id="top-faction"><option value="" data-i18n>Use leader’s faction</option><option value="Northern Realms" data-i18n>Northern Realms</option><option value="Nilfgaard" data-i18n>Nilfgaard</option><option value="Scoia’tael" data-i18n>Scoia’tael</option><option value="Monsters" data-i18n>Monsters</option><option value="Skellige" data-i18n>Skellige</option></select></label>
+              <button class="button" id="activate-top-leader" type="button" data-i18n>Activate leader</button>
             </fieldset>
             <fieldset class="leader-settings-player">
-              <legend data-en="Bottom player">Нижний игрок</legend>
-              <label class="leader-settings-name"><span data-en="Leader">Лидер</span><input id="bottom-leader" aria-label="Лидер нижнего игрока" placeholder="Не выбран" data-en-label="Bottom player leader" data-en-placeholder="No leader selected" /></label>
-              <label class="leader-settings-faction"><span data-en="Faction">Фракция</span><select id="bottom-faction"><option value="" data-en="Use leader’s faction">По лидеру</option><option value="Northern Realms" data-en="Northern Realms">Королевства Севера</option><option value="Nilfgaard" data-en="Nilfgaard">Нильфгаард</option><option value="Scoia’tael" data-en="Scoia’tael">Скоя’таэли</option><option value="Monsters" data-en="Monsters">Чудовища</option><option value="Skellige" data-en="Skellige">Скеллиге</option></select></label>
-              <button class="button" id="activate-bottom-leader" type="button" data-en="Activate leader">Активировать лидера</button>
+              <legend data-i18n>Bottom player</legend>
+              <label class="leader-settings-name"><span data-i18n>Leader</span><input id="bottom-leader" aria-label="Bottom player leader" placeholder="No leader selected" data-i18n-aria-label data-i18n-placeholder /></label>
+              <label class="leader-settings-faction"><span data-i18n>Faction</span><select id="bottom-faction"><option value="" data-i18n>Use leader’s faction</option><option value="Northern Realms" data-i18n>Northern Realms</option><option value="Nilfgaard" data-i18n>Nilfgaard</option><option value="Scoia’tael" data-i18n>Scoia’tael</option><option value="Monsters" data-i18n>Monsters</option><option value="Skellige" data-i18n>Skellige</option></select></label>
+              <button class="button" id="activate-bottom-leader" type="button" data-i18n>Activate leader</button>
             </fieldset>
           </div>
-          <footer class="leader-settings-footer"><p data-en="Passive abilities apply automatically once the leader is known.">Пассивные способности действуют автоматически, когда лидер определён.</p><button class="button button-quiet" data-action="clear-board" type="button" data-en="Clear board">Очистить поле</button></footer>
+          <footer class="leader-settings-footer"><p data-i18n>Passive abilities apply automatically once the leader is known.</p><button class="button button-quiet" data-action="clear-board" type="button" data-i18n>Clear board</button></footer>
         </div>
       </details>
 
       <details id="manual-controls" class="manual-controls parchment" open>
-        <summary data-en="Manual card entry and decks">Ручной ввод карт и колоды</summary>
+        <summary data-i18n>Manual card entry and decks</summary>
         <div class="control-deck">
         <section class="add-card parchment">
           <div class="section-heading">
-            <div><p class="eyebrow" data-en="QUICK ENTRY">БЫСТРЫЙ ВВОД</p><h2 data-en="Play a card">Положить карту на мат</h2></div>
-            <p data-en="Add a card to the selected row and update the score immediately. The catalog stays the same.">Карта добавляется в выбранный ряд и сразу пересчитывает очки. Это не изменяет общий реестр.</p>
+            <div><p class="eyebrow" data-i18n>QUICK ENTRY</p><h2 data-i18n>Play a card</h2></div>
+            <p data-i18n>Add a card to the selected row and update the score immediately. The catalog stays the same.</p>
           </div>
           <form id="card-form" class="card-form">
             <input type="hidden" name="registryId" />
-            <label><span data-en="Card name">Название</span><input id="card-name" name="name" list="card-options" required maxlength="48" placeholder="Например, Геральт из Ривии" data-en-placeholder="For example, Geralt of Rivia" /></label>
-            <label><span data-en="Strength">Сила</span><input name="power" required type="number" min="0" max="99" value="5" /></label>
-            <label><span data-en="Side">Сторона</span><select name="player"><option value="bottom" data-en="Bottom">Нижняя</option><option value="top" data-en="Top">Верхняя</option></select></label>
-            <label><span data-en="Row">Ряд</span><select name="row"><option value="melee" data-en="Close combat">Рукопашный</option><option value="ranged" data-en="Ranged">Дальнобойный</option><option value="siege" data-en="Siege">Осадный</option></select></label>
-            <label><span data-en="Ability">Свойство</span><select name="ability"><option value="none" data-en="None">Нет</option><option value="hero" data-en="Hero">Герой</option><option value="bond" data-en="Tight Bond">Прочная связь</option><option value="morale" data-en="Morale Boost">Боевой дух</option><option value="spy" data-en="Spy">Шпион</option><option value="medic" data-en="Medic">Медик</option></select></label>
-            <button class="button button-red" type="submit" data-en="Add card">Добавить карту</button>
+            <label><span data-i18n>Card name</span><input id="card-name" name="name" list="card-options" required maxlength="48" placeholder="For example, Geralt of Rivia" data-i18n-placeholder /></label>
+            <label><span data-i18n>Strength</span><input name="power" required type="number" min="0" max="99" value="5" /></label>
+            <label><span data-i18n>Side</span><select name="player"><option value="bottom" data-i18n>Bottom</option><option value="top" data-i18n>Top</option></select></label>
+            <label><span data-i18n>Row</span><select name="row"><option value="melee" data-i18n>Close combat</option><option value="ranged" data-i18n>Ranged</option><option value="siege" data-i18n>Siege</option></select></label>
+            <label><span data-i18n>Ability</span><select name="ability"><option value="none" data-i18n>None</option><option value="hero" data-i18n>Hero</option><option value="bond" data-i18n>Tight Bond</option><option value="morale" data-i18n>Morale Boost</option><option value="spy" data-i18n>Spy</option><option value="medic" data-i18n>Medic</option></select></label>
+            <button class="button button-red" type="submit" data-i18n>Add card</button>
           </form>
           <datalist id="card-options"></datalist>
           <datalist id="leader-options"></datalist>
         </section>
         <aside class="legend parchment">
-          <p class="eyebrow" data-en="SCORING">ЛОГИКА СЧЁТА</p>
-          <p data-en="Frost, fog and rain set the base strength of ordinary units in the affected rows to 1.">Холод, туман и ливень снижают обычные карты соответствующего ряда до 1.</p>
-          <p data-en="Heroes ignore these effects. A Horn doubles eligible units in its row. Morale Boost gives other ordinary units +1.">Герои не получают эффектов. Рог удваивает обычные карты ряда, а «Боевой дух» даёт +1 остальным обычным картам.</p>
-          <button class="button link-button" id="open-library" type="button" data-en="Open card catalog">Открыть каталог карт</button>
+          <p class="eyebrow" data-i18n>SCORING</p>
+          <p data-i18n>Frost, fog and rain set the base strength of ordinary units in the affected rows to 1.</p>
+          <p data-i18n>Heroes ignore these effects. A Horn doubles eligible units in its row. Morale Boost gives other ordinary units +1.</p>
+          <button class="button link-button" id="open-library" type="button" data-i18n>Open card catalog</button>
         </aside>
         </div>
       </details>
@@ -196,32 +196,32 @@
     </main>
 
     <dialog id="library-dialog">
-      <div class="dialog-header"><div><p class="eyebrow" data-en="CARD CATALOG">КАТАЛОГ КАРТ</p><h2 data-en="Gwent card catalog">Русская база карт Гвинта</h2></div><button class="close-dialog" aria-label="Закрыть" type="button" data-en-label="Close">×</button></div>
-      <p class="dialog-intro" data-en="Browse cards and preview their effects and voice lines.">Просматривайте карты и слушайте их эффекты и реплики.</p>
-      <input class="library-search" id="library-search" type="search" placeholder="Поиск: Геральт, Нильфгаард, шпион…" data-en-placeholder="Search: Geralt, Nilfgaard, Spy…" />
-      <div class="library-actions"><button class="button" id="import-catalog" type="button" data-en="Import Russian catalog">Обновить общий реестр</button><button class="button button-quiet" id="export-button" type="button" data-en="Download catalog JSON">Скачать реестр JSON</button></div>
-      <p class="registry-status" id="registry-status" data-en="Loading the card catalog…">Стартовый реестр: 31 карта. Для полного импорта откройте приложение через localhost.</p>
+      <div class="dialog-header"><div><p class="eyebrow" data-i18n>CARD CATALOG</p><h2 data-i18n>Gwent card catalog</h2></div><button class="close-dialog" aria-label="Close" type="button" data-i18n-aria-label>×</button></div>
+      <p class="dialog-intro" data-i18n>Browse cards and preview their effects and voice lines.</p>
+      <input class="library-search" id="library-search" type="search" placeholder="Search: Geralt, Nilfgaard, Spy…" data-i18n-placeholder />
+      <div class="library-actions"><button class="button" id="import-catalog" type="button" data-i18n>Import Russian catalog</button><button class="button button-quiet" id="export-button" type="button" data-i18n>Download catalog JSON</button></div>
+      <p class="registry-status" id="registry-status" data-i18n>Loading the card catalog…</p>
       <div class="library-list" id="library-list"></div>
     </dialog>
 
     <template id="row-template">
       <article class="battle-row">
         <div class="row-meta"><span class="row-icon" aria-hidden="true"></span><div><strong class="row-name"></strong><small class="row-effect"></small></div><b class="row-total">0</b></div>
-        <div class="row-lane"><div class="horn-slot"><button type="button" class="horn-button" title="Командирский рог" data-en-title="Commander’s Horn">♩<span data-en="HORN">РОГ</span></button></div><div class="cards-slot"></div></div>
+        <div class="row-lane"><div class="horn-slot"><button type="button" class="horn-button" title="Commander’s Horn" data-i18n-title>♩<span data-i18n>HORN</span></button></div><div class="cards-slot"></div></div>
       </article>
     </template>
     <template id="card-template">
-      <article class="unit-card"><img class="unit-cover" alt="" hidden /><button class="delete-card" type="button" title="Убрать карту" data-en-title="Remove card">×</button><span class="unit-power"></span><div class="unit-title"></div><div class="unit-tags"></div></article>
+      <article class="unit-card"><img class="unit-cover" alt="" hidden /><button class="delete-card" type="button" title="Remove card" data-i18n-title>×</button><span class="unit-power"></span><div class="unit-title"></div><div class="unit-tags"></div></article>
     </template>
-    <nav class="app-nav" aria-label="Разделы Гвинта" data-en-label="Gwent pages">
-      <a href="./index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-en="Game">Игра</span></a>
-      <a href="./camera.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-en="Camera">Камера</span></a>
-      <a href="./players.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-en="Players">Игроки</span></a>
-      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-en="Cards">Карты</span></a>
-      <a href="./settings.html?from=game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-en="Settings">Настройки</span></a>
+    <nav class="app-nav" aria-label="Gwent pages" data-i18n-aria-label>
+      <a href="./index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-i18n>Game</span></a>
+      <a href="./camera.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n>Camera</span></a>
+      <a href="./players.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-i18n>Players</span></a>
+      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-i18n>Cards</span></a>
+      <a href="./settings.html?from=game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-i18n>Settings</span></a>
     </nav>
-    <script src="./card-ids.js"></script>
-    <script src="./legacy-ru.js"></script>
+    <script src="./locales/ru.js"></script>
+    <script src="./locales/cards-ru.js"></script>
     <script src="./catalog-en.js"></script>
     <script src="./locale.js"></script>
     <script src="./field-layouts.js"></script>

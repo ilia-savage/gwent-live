@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201510"><title data-en="Gwent Live · Players">Gwent Live · Игроки</title><link rel="stylesheet" href="./players.css"><link rel="icon" type="image/png" sizes="512x512" href="./favicon.png"><link rel="apple-touch-icon" href="./favicon.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201510"><title data-i18n>Gwent Live · Players</title><link rel="stylesheet" href="./players.css"><link rel="icon" type="image/png" sizes="512x512" href="./favicon.png"><link rel="apple-touch-icon" href="./favicon.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Gwent Live">
@@ -8,37 +8,37 @@
     <link rel="stylesheet" href="./webapp.css">
 </head>
 <body data-page="players">
-  <main class="table-screen" aria-label="Общий экран игроков" data-en-label="Shared player screen">
-    <section class="player-side upper" data-player="top" aria-label="Верхний игрок" data-en-label="Top player">
-      <header class="score-strip"><div class="identity"><h1 id="top-name" data-en="Top player">Верхний игрок</h1><div id="top-lives" class="lives" aria-label="Две жизни" data-en-label="Two lives"></div><small id="top-first"></small></div><strong id="top-score" class="score">0</strong><button id="top-pass" class="pass" data-en="PASS" disabled>ПАС</button></header>
-      <div id="top-hints" class="hints" aria-live="polite"><p class="quiet" data-en="Hints appear when a card with an ability is played.">Подсказки появятся после выкладывания карт со способностями.</p></div>
+  <main class="table-screen" aria-label="Shared player screen" data-i18n-aria-label>
+    <section class="player-side upper" data-player="top" aria-label="Top player" data-i18n-aria-label>
+      <header class="score-strip"><div class="identity"><h1 id="top-name" data-i18n>Top player</h1><div id="top-lives" class="lives" aria-label="Two lives" data-i18n-aria-label></div><small id="top-first"></small></div><strong id="top-score" class="score">0</strong><button id="top-pass" class="pass" data-i18n disabled>PASS</button></header>
+      <div id="top-hints" class="hints" aria-live="polite"><p class="quiet" data-i18n>Hints appear when a card with an ability is played.</p></div>
     </section>
     <aside class="match-strip">
-      <div class="player-match-status"><span id="connection" role="status" data-en="Connecting…">Подключаюсь…</span><b id="round" data-en="Round 1">Раунд 1</b></div><span id="match-message"></span>
+      <div class="player-match-status"><span id="connection" role="status" data-i18n>Connecting…</span><b id="round" data-i18n>Round 1</b></div><span id="match-message"></span>
       <div class="match-controls"><div class="round-controls">
-      <button id="next-round" class="match-next" type="button" data-en="Next round" hidden>Следующий раунд</button><button id="new-game" class="match-restart" type="button" aria-label="Перезапустить партию" data-en-label="Restart match" title="Перезапустить партию" data-en-title="Restart match"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 10a8.5 8.5 0 1 1 1 6M3.5 4.5V10H9"/></svg><span class="new-match-label" hidden></span></button>
+      <button id="next-round" class="match-next" type="button" data-i18n hidden>Next round</button><button id="new-game" class="match-restart" type="button" aria-label="Restart match" data-i18n-aria-label title="Restart match" data-i18n-title><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 10a8.5 8.5 0 1 1 1 6M3.5 4.5V10H9"/></svg><span class="new-match-label" hidden></span></button>
       </div></div>
       <div class="player-utilities">
-        <button id="sound-toggle" class="audio-toggle" type="button" aria-pressed="true" data-match-audio data-en="Disable audio">Выключить звук</button>
-        <a class="paired-settings" href="./settings.html?from=players" aria-label="Настройки" data-en-label="Settings" title="Настройки" data-en-title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg></a>
+        <button id="sound-toggle" class="audio-toggle" type="button" aria-pressed="true" data-match-audio data-i18n>Disable audio</button>
+        <a class="paired-settings" href="./settings.html?from=players" aria-label="Settings" data-i18n-aria-label title="Settings" data-i18n-title><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg></a>
       </div>
       <small id="sound-status" class="audio-status" role="status" hidden></small>
     </aside>
-    <section class="player-side lower" data-player="bottom" aria-label="Нижний игрок" data-en-label="Bottom player">
-      <header class="score-strip"><div class="identity"><h1 id="bottom-name" data-en="Bottom player">Нижний игрок</h1><div id="bottom-lives" class="lives" aria-label="Две жизни" data-en-label="Two lives"></div><small id="bottom-first"></small></div><strong id="bottom-score" class="score">0</strong><button id="bottom-pass" class="pass" data-en="PASS" disabled>ПАС</button></header>
-      <div id="bottom-hints" class="hints" aria-live="polite"><p class="quiet" data-en="Hints appear when a card with an ability is played.">Подсказки появятся после выкладывания карт со способностями.</p></div>
+    <section class="player-side lower" data-player="bottom" aria-label="Bottom player" data-i18n-aria-label>
+      <header class="score-strip"><div class="identity"><h1 id="bottom-name" data-i18n>Bottom player</h1><div id="bottom-lives" class="lives" aria-label="Two lives" data-i18n-aria-label></div><small id="bottom-first"></small></div><strong id="bottom-score" class="score">0</strong><button id="bottom-pass" class="pass" data-i18n disabled>PASS</button></header>
+      <div id="bottom-hints" class="hints" aria-live="polite"><p class="quiet" data-i18n>Hints appear when a card with an ability is played.</p></div>
     </section>
   </main>
 
-    <nav class="app-nav" aria-label="Разделы Гвинта" data-en-label="Gwent pages">
-      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-en="Game">Игра</span></a>
-      <a href="./camera.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-en="Camera">Камера</span></a>
-      <a href="./players.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-en="Players">Игроки</span></a>
-      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-en="Cards">Карты</span></a>
-      <a href="./settings.html?from=players"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-en="Settings">Настройки</span></a>
+    <nav class="app-nav" aria-label="Gwent pages" data-i18n-aria-label>
+      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-i18n>Game</span></a>
+      <a href="./camera.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n>Camera</span></a>
+      <a href="./players.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-i18n>Players</span></a>
+      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-i18n>Cards</span></a>
+      <a href="./settings.html?from=players"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-i18n>Settings</span></a>
     </nav>
-    <script src="./card-ids.js"></script>
-    <script src="./legacy-ru.js"></script>
+    <script src="./locales/ru.js"></script>
+    <script src="./locales/cards-ru.js"></script>
     <script src="./rules.js"></script>
     <script src="./catalog-en.js"></script>
     <script src="./locale.js"></script>

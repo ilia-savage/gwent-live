@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#190a09">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title data-en="Gwent Live · Settings">Gwent Live · Настройки</title>
+  <title data-i18n>Gwent Live · Settings</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./webapp.css">
   <link rel="icon" href="./favicon.png">
@@ -16,81 +16,81 @@
 <body data-page="settings">
   <main class="app-shell settings-shell">
     <header class="topbar">
-      <div class="brand"><img class="brand-mark brand-logo" src="./favicon.png" alt="" width="48" height="48"><h1 data-en="Settings">Настройки</h1></div>
-      <a id="settings-back" class="button button-quiet settings-back" href="./index.html" data-en="Back">Назад</a>
+      <div class="brand"><img class="brand-mark brand-logo" src="./favicon.png" alt="" width="48" height="48"><h1 data-i18n>Settings</h1></div>
+      <a id="settings-back" class="button button-quiet settings-back" href="./index.html" data-i18n>Back</a>
     </header>
-    <p class="settings-intro" data-en="Set up this device for your next match. Changes are saved automatically.">Подготовьте это устройство к следующей партии. Изменения сохраняются автоматически.</p>
+    <p class="settings-intro" data-i18n>Set up this device for your next match. Changes are saved automatically.</p>
     <div class="settings-grid">
       <div class="settings-primary">
       <section class="settings-panel settings-general parchment">
-        <h2 data-en="General">Общие</h2>
-        <label><span data-en="Interface language">Язык интерфейса</span>
-          <select id="ui-language"><option value="en">English</option><option value="ru">Русский</option></select>
+        <h2 data-i18n>General</h2>
+        <label><span data-i18n>Interface language</span>
+          <select id="ui-language"><option value="en">English</option><option value="ru" data-i18n>Russian</option></select>
         </label>
-        <p data-en="These settings apply to this device.">Эти настройки действуют на этом устройстве.</p>
+        <p data-i18n>These settings apply to this device.</p>
         <div data-owner-settings>
-          <label><span data-en="How cards are added">Добавление карт</span>
-            <select id="play-mode" data-preference="play-mode"><option value="camera" data-en="With a camera">С камерой</option><option value="manual" data-en="Manually">Вручную</option></select>
+          <label><span data-i18n>How cards are added</span>
+            <select id="play-mode" data-preference="play-mode"><option value="camera" data-i18n>With a camera</option><option value="manual" data-i18n>Manually</option></select>
           </label>
-          <p data-en="Camera mode adds a camera or phone shortcut to the Game screen and collapses manual entry.">В режиме камеры на экране игры появится кнопка камеры или подключения телефона, а ручной ввод будет свёрнут.</p>
+          <p data-i18n>Camera mode adds a camera or phone shortcut to the Game screen and collapses manual entry.</p>
           <div class="settings-actions">
-            <a class="button" href="./index.html?setup=1" data-en="Run the setup wizard">Открыть мастер настройки</a>
-            <button id="settings-pair" class="button" type="button" data-en="Connect a phone" hidden>Подключить телефон</button>
+            <a class="button" href="./index.html?setup=1" data-i18n>Run the setup wizard</a>
+            <button id="settings-pair" class="button" type="button" data-i18n hidden>Connect a phone</button>
           </div>
         </div>
       </section>
       <section class="settings-panel settings-audio parchment" data-match-settings>
-        <h2 data-en="Match audio">Звук партии</h2>
-        <button class="button button-quiet audio-toggle" type="button" aria-pressed="true" data-match-audio data-en="Disable audio">Выключить звук</button>
-        <label class="volume-setting"><span data-en="Volume">Громкость</span> <input id="sound-volume" type="range" min="0" max="100" value="65" data-preference="sound-volume"> <output id="sound-volume-value" for="sound-volume"></output></label>
-        <label><span data-en="Card voices">Реплики</span>
+        <h2 data-i18n>Match audio</h2>
+        <button class="button button-quiet audio-toggle" type="button" aria-pressed="true" data-match-audio data-i18n>Disable audio</button>
+        <label class="volume-setting"><span data-i18n>Volume</span> <input id="sound-volume" type="range" min="0" max="100" value="65" data-preference="sound-volume"> <output id="sound-volume-value" for="sound-volume"></output></label>
+        <label><span data-i18n>Card voices</span>
           <select id="sound-language" data-preference="voice-language">
             <option value="en">English</option>
-            <option value="auto" data-en="Match interface language">По языку интерфейса</option>
-            <option value="ru" data-en="Russian">Русский</option>
-            <option value="off" data-en="Voices off">Без реплик</option>
+            <option value="auto" data-i18n>Match interface language</option>
+            <option value="ru" data-i18n>Russian</option>
+            <option value="off" data-i18n>Voices off</option>
           </select>
         </label>
-        <button id="sound-test" class="button" type="button" data-en="Play a test sound">Проверить звук</button>
+        <button id="sound-test" class="button" type="button" data-i18n>Play a test sound</button>
         <small id="sound-status" role="status"></small>
-        <details class="settings-audio-help"><summary data-en="Where will the sound play?">Где будет играть звук?</summary><p data-en="Audio is on by default. Each page remembers its own speaker setting after restarting the app. Match events play on Game and Players; turning one page off does not mute the other. If the browser pauses audio, tap the page to resume it. Camera has its own board-loss alert.">Звук включён по умолчанию. Каждая страница отдельно запоминает состояние динамика после перезапуска приложения. События партии звучат на экранах «Игра» и «Игроки»; отключение на одном не выключает другой. Если браузер приостановил звук, коснитесь страницы для возобновления. У камеры отдельный сигнал потери поля.</p></details>
+        <details class="settings-audio-help"><summary data-i18n>Where will the sound play?</summary><p data-i18n>Audio is on by default. Each page remembers its own speaker setting after restarting the app. Match events play on Game and Players; turning one page off does not mute the other. If the browser pauses audio, tap the page to resume it. Camera has its own board-loss alert.</p></details>
       </section>
       </div>
       <section class="settings-panel settings-camera parchment" data-camera-settings>
-        <h2 data-en="Camera and recognition">Камера и распознавание</h2>
-        <label><span data-en="Layout">Профиль поля</span>
+        <h2 data-i18n>Camera and recognition</h2>
+        <label><span data-i18n>Layout</span>
           <select id="field-layout" data-preference="field-layout"></select>
         </label>
-        <label id="reference-profile-setting" hidden><span data-en="Card references used on all cameras">Эталоны карт для всех камер</span>
-          <select id="reference-profile"><option value="en" data-en="English retail deck and personal references">Английская коробка и свои эталоны</option><option value="ru" data-en="Russian deck and personal references">Русская колода и свои эталоны</option><option value="personal" data-en="Personal references only">Только свои эталоны</option></select>
+        <label id="reference-profile-setting" hidden><span data-i18n>Card references used on all cameras</span>
+          <select id="reference-profile"><option value="en" data-i18n>English retail deck and personal references</option><option value="ru" data-i18n>Russian deck and personal references</option><option value="personal" data-i18n>Personal references only</option></select>
         </label>
-        <label><input id="camera-alert-setting" type="checkbox" data-preference="tracking-sound"> <span data-en="Sound an alert when the board is lost">Звуковой сигнал при потере мата</span></label>
-        <label><span data-en="Recognition detail">Детализация распознавания</span>
-          <select id="recognition-resolution" data-preference="recognition-resolution"><option value="960" data-en="High">Высокая</option><option value="720" data-en="Fast">Быстрая</option></select>
+        <label><input id="camera-alert-setting" type="checkbox" data-preference="tracking-sound"> <span data-i18n>Sound an alert when the board is lost</span></label>
+        <label><span data-i18n>Recognition detail</span>
+          <select id="recognition-resolution" data-preference="recognition-resolution"><option value="960" data-i18n>High</option><option value="720" data-i18n>Fast</option></select>
         </label>
         <details>
-          <summary data-en="Advanced recognition settings">Расширенные параметры распознавания</summary>
-          <label><span data-en="Processing rate">Частота обработки</span>
+          <summary data-i18n>Advanced recognition settings</summary>
+          <label><span data-i18n>Processing rate</span>
             <select id="vision-fps" data-preference="vision-fps"><option value="10">10 FPS</option><option value="15">15 FPS</option><option value="30">30 FPS</option></select>
           </label>
-          <label><input id="vision-align" type="checkbox" data-preference="vision-align"> <span data-en="Track movement and rotation">Сопровождать сдвиг и поворот мата</span></label>
-          <label><input id="zones-auto" type="checkbox" data-preference="zones-auto"> <span data-en="Refine white-strip zones after marking corners">Уточнять зоны мата с белыми полосками после разметки углов</span></label>
-          <label><span data-en="Change threshold">Порог отличия</span> <input id="vision-threshold" type="range" min="15" max="65" data-preference="vision-threshold"></label>
+          <label><input id="vision-align" type="checkbox" data-preference="vision-align"> <span data-i18n>Track movement and rotation</span></label>
+          <label><input id="zones-auto" type="checkbox" data-preference="zones-auto"> <span data-i18n>Refine white-strip zones after marking corners</span></label>
+          <label><span data-i18n>Change threshold</span> <input id="vision-threshold" type="range" min="15" max="65" data-preference="vision-threshold"></label>
         </details>
-        <p data-en="Camera settings sync with the desktop and connected camera phones. Corner calibration stays on each camera device.">Настройки камеры синхронизируются с компьютером и подключёнными телефонами. Разметка углов хранится отдельно на устройстве камеры.</p>
+        <p data-i18n>Camera settings sync with the desktop and connected camera phones. Corner calibration stays on each camera device.</p>
       </section>
     </div>
     <p id="settings-status" class="settings-status" role="status"></p>
   </main>
-  <nav class="app-nav" aria-label="Разделы Гвинта" data-en-label="Gwent pages">
-      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-en="Game">Игра</span></a>
-      <a href="./camera.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-en="Camera">Камера</span></a>
-      <a href="./players.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-en="Players">Игроки</span></a>
-      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-en="Cards">Карты</span></a>
-      <a href="./settings.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-en="Settings">Настройки</span></a>
+  <nav class="app-nav" aria-label="Gwent pages" data-i18n-aria-label>
+      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-i18n>Game</span></a>
+      <a href="./camera.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n>Camera</span></a>
+      <a href="./players.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-i18n>Players</span></a>
+      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-i18n>Cards</span></a>
+      <a href="./settings.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-i18n>Settings</span></a>
   </nav>
-  <script src="./card-ids.js"></script>
-  <script src="./legacy-ru.js"></script>
+  <script src="./locales/ru.js"></script>
+  <script src="./locales/cards-ru.js"></script>
   <script src="./rules.js"></script>
     <script src="./catalog-en.js"></script>
   <script src="./locale.js"></script>

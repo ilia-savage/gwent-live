@@ -1,5 +1,5 @@
 (function(root){
-  const locale=root.GwentLocale,t=locale?.text||((ru)=>ru),zoneLabel=locale?.zoneLabel||((zone)=>zone.label);
+  const locale=root.GwentLocale,t=locale?.text||((english)=>english),zoneLabel=locale?.zoneLabel||((zone)=>zone.label);
   const cardName=locale?.cardName||((card)=>card.name),factionName=locale?.faction||((name)=>name);
   function polygonArea(points){return Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;}
   function overlap(polygon,zone){let points=polygon.map(p=>[...p]);for(const [axis,bound,sign] of [[0,zone.x,1],[0,zone.x+zone.w,-1],[1,zone.y,1],[1,zone.y+zone.h,-1]]){const out=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],insideA=(a[axis]-bound)*sign>=0,insideB=(b[axis]-bound)*sign>=0;if(insideA)out.push(a);if(insideA!==insideB){const t=(bound-a[axis])/(b[axis]-a[axis]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}points=out;if(!points.length)return 0;}return polygonArea(points);}
@@ -38,9 +38,9 @@
   const isDecoy=card=>card?.type==='special'&&GwentRules.isDecoy(card);
   class ScanSchedule{
     constructor(){this.reset();}
-    reset(){this.last=-Infinity;this.baseline=null;this.burstUntil=-Infinity;this.mode=t('быстрый поиск','fast scan');}
+    reset(){this.last=-Infinity;this.baseline=null;this.burstUntil=-Infinity;this.mode=t("fast scan");}
     changed(sample){if(!this.baseline||sample.length!==this.baseline.length)return true;let offset=0;for(let i=0;i<sample.length;i++)offset+=sample[i]-this.baseline[i];offset=Math.max(-25,Math.min(25,offset/sample.length));let changed=0;for(let i=0;i<sample.length;i++)if(Math.abs(sample[i]-this.baseline[i]-offset)>12)changed++;return changed>Math.max(8,sample.length*.003);}
-    due(now,sample,fallback=450){if(!sample)return now-this.last>=fallback;if(this.changed(sample))this.burstUntil=now+2400;const active=now<this.burstUntil;this.mode=active?t('быстрый поиск','fast scan'):t('поле неподвижно · экономный режим','board still · reduced scan rate');return now-this.last>=(active?600:2500);}
+    due(now,sample,fallback=450){if(!sample)return now-this.last>=fallback;if(this.changed(sample))this.burstUntil=now+2400;const active=now<this.burstUntil;this.mode=active?t("fast scan"):t("board still · reduced scan rate");return now-this.last>=(active?600:2500);}
     record(now,sample){if(!this.baseline)this.burstUntil=now+2400;this.last=now;this.baseline=sample?Uint8Array.from(sample):null;}
   }
   class CardMemory {
@@ -79,10 +79,10 @@
   let game;
   async function ensureGame(){
     if(typeof root.GwentGame?.applyCamera!=='function'){
-      await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./'+(root.location?.pathname?.endsWith('/camera.html')?'camera-game.js':'app.js')+'?retry='+Date.now();script.onload=resolve;script.onerror=()=>reject(new Error(t('Не удалось загрузить модуль игры. Обновите страницу','Could not load the game module. Reload the page.')));document.head.append(script);});
+      await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./'+(root.location?.pathname?.endsWith('/camera.html')?'camera-game.js':'app.js')+'?retry='+Date.now();script.onload=resolve;script.onerror=()=>reject(new Error(t("Could not load the game module. Reload the page.")));document.head.append(script);});
     }
     game=root.GwentGame;
-    if(typeof game?.applyCamera!=='function'||typeof game?.registry!=='function')throw new Error(t('Модуль игры не запустился. Обновите страницу; калибровку удалять не нужно','The game module could not start. Reload the page. Your board setup is saved.'));
+    if(typeof game?.applyCamera!=='function'||typeof game?.registry!=='function')throw new Error(t("The game module could not start. Reload the page. Your board setup is saved."));
   }
   let latest=null,busy=false,lastScan=0,session=0,lastUsable=0,failures=0,retryAt=0;const stable=new Map(),manualZones=new Set(),accepted=new Map(),memory=new CardMemory(),clearedControls=new Set(),schedule=new ScanSchedule();
   function message(text,brief=text){$('recognition-status').textContent=text;const feedback=$('recognition-feedback');if(feedback)feedback.textContent=brief;}
@@ -93,31 +93,31 @@
   function trackingAdvice(info){
     if(info.state==='ready'){clearRecognitionIssue('tracking');return;}
     if(info.state==='setup'){clearRecognitionIssue('tracking');return;}
-    const text=info.state==='locked'?t('Поле потеряно. Загрузите последнюю настройку, если камера и мат не менялись, или настройте поле заново. Счёт сохранён.','Board lost. Load the last setup if the camera and board are unchanged, or set up again. The score is saved.')
-      :info.state==='paused'?t('Подключите камеру, чтобы продолжить распознавание. Счёт и настройка сохранены.','Connect the camera to resume recognition. Your score and setup are saved.')
-      :t('Верните весь мат в кадр, уберите руки и держите камеру неподвижно. Распознавание продолжится после совмещения.','Bring the whole board into view, move your hands away and keep the camera still. Recognition resumes after alignment.');
-    showRecognitionIssue(info.state==='paused'?t('Камера остановлена','Camera stopped'):t('Проверяем положение поля','Checking board alignment'),text,'tracking');
+    const text=info.state==='locked'?t("Board lost. Load the last setup if the camera and board are unchanged, or set up again. The score is saved.")
+      :info.state==='paused'?t("Connect the camera to resume recognition. Your score and setup are saved.")
+      :t("Bring the whole board into view, move your hands away and keep the camera still. Recognition resumes after alignment.");
+    showRecognitionIssue(info.state==='paused'?t("Camera stopped"):t("Checking board alignment"),text,'tracking');
   }
-  root.addEventListener('gwent-camera-error',event=>showRecognitionIssue(t('Камера недоступна','Camera unavailable'),event.detail.message,'tracking'));
+  root.addEventListener('gwent-camera-error',event=>showRecognitionIssue(t("Camera unavailable"),event.detail.message,'tracking'));
   function reportError(stage,error){const detail={stage,name:error.name||'Error',message:error.message,stack:error.stack||''};(root.GwentVision??={}).lastError=detail;const output=$('vision-error-detail'),panel=$('vision-errors');if(output&&panel){output.textContent=new Date().toLocaleTimeString('ru-RU')+' · '+JSON.stringify(detail,null,2);panel.hidden=false;}}
   let trackingBlocked=!!root.GwentTracking&&root.GwentTracking.state!=='ready',resumeAfterTracking=false;
-  function trackingStatus(info){trackingAdvice(info);const blocked=info.state!=='ready';if(blocked){resumeAfterTracking||=$('recognition-auto').checked;$('recognition-auto').checked=false;session++;latest=null;root.GwentRecognitionBoxes=null;message(info.reason||t('Сначала настройте поле. Счёт сохранён.','Set up the board first. The score is saved.'));}else if(resumeAfterTracking){$('recognition-auto').checked=true;resumeAfterTracking=false;message(t('Сопровождение восстановлено, автоматическое распознавание продолжено.','Tracking recovered. Automatic recognition has resumed.'));}trackingBlocked=blocked;if(blocked)schedule.reset();$('recognition-auto').disabled=blocked;$('recognition-once').disabled=blocked;}
+  function trackingStatus(info){trackingAdvice(info);const blocked=info.state!=='ready';if(blocked){resumeAfterTracking||=$('recognition-auto').checked;$('recognition-auto').checked=false;session++;latest=null;root.GwentRecognitionBoxes=null;message(info.reason||t("Set up the board first. The score is saved."));}else if(resumeAfterTracking){$('recognition-auto').checked=true;resumeAfterTracking=false;message(t("Tracking recovered. Automatic recognition has resumed."));}trackingBlocked=blocked;if(blocked)schedule.reset();$('recognition-auto').disabled=blocked;$('recognition-once').disabled=blocked;}
   root.addEventListener('gwent-tracking-status',event=>trackingStatus(event.detail));if(root.GwentTracking)trackingStatus(root.GwentTracking);
   const scanInterval=/\.home$|^localhost$|^192\.168\./.test(root.location?.hostname||'')?450:1800;
   root.addEventListener('gwent-camera-frame',event=>{latest=event.detail;lastUsable=performance.now();if($('recognition-auto').checked&&!busy&&schedule.due(performance.now(),latest.motionSample,scanInterval)&&performance.now()>=retryAt)scan();});
   let captureCanvas;
-  async function capture(frame){const source=frame.recognitionCanvas?.()||frame.canvas,canvas=captureCanvas??=document.createElement('canvas');if(canvas.width!==source.width)canvas.width=source.width;if(canvas.height!==source.height)canvas.height=source.height;const context=canvas.getContext('2d'),s=frame.shift;context.save?.();context.fillStyle='#210f0c';context.fillRect(0,0,canvas.width,canvas.height);context.translate(canvas.width/2,canvas.height/2);context.rotate(-(s.angle||0)*Math.PI/180);context.translate(-canvas.width/2-s.dx*canvas.width/96,-canvas.height/2-s.dy*canvas.height/136);context.drawImage(source,0,0);context.restore?.();if(!canvas.toBlob||!root.FileReader)return canvas.toDataURL('image/jpeg',.94);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));if(!blob)throw new Error(t('Не удалось подготовить кадр камеры','Could not prepare the camera frame.'));return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);});}
+  async function capture(frame){const source=frame.recognitionCanvas?.()||frame.canvas,canvas=captureCanvas??=document.createElement('canvas');if(canvas.width!==source.width)canvas.width=source.width;if(canvas.height!==source.height)canvas.height=source.height;const context=canvas.getContext('2d'),s=frame.shift;context.save?.();context.fillStyle='#210f0c';context.fillRect(0,0,canvas.width,canvas.height);context.translate(canvas.width/2,canvas.height/2);context.rotate(-(s.angle||0)*Math.PI/180);context.translate(-canvas.width/2-s.dx*canvas.width/96,-canvas.height/2-s.dy*canvas.height/136);context.drawImage(source,0,0);context.restore?.();if(!canvas.toBlob||!root.FileReader)return canvas.toDataURL('image/jpeg',.94);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));if(!blob)throw new Error(t("Could not prepare the camera frame."));return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);});}
 
-  async function setManual(zone,entries,text){try{await game.applyCamera(zone.id,entries);manualZones.add(zone.id);message(text);}catch(error){reportError('score',error);message(t('Не удалось сохранить корректировку на сервере: ','Could not save the correction on the server: ')+error.message);}}
+  async function setManual(zone,entries,text){try{await game.applyCamera(zone.id,entries);manualZones.add(zone.id);message(text);}catch(error){reportError('score',error);message(t("Could not save the correction on the server: ")+error.message);}}
   const resultPanels=new Map();let panelRegistry,artworkAfter=0;
   const abilityLabels={
-    spy:t('Шпион','Spy'),medic:t('Медик','Medic'),bond:t('Прочная связь','Tight Bond'),
-    morale:t('Боевой дух','Morale Boost'),horn:t('Рог','Horn'),muster:t('Сбор','Muster'),
-    scorch:t('Казнь','Scorch'),berserker:t('Берсерк','Berserker'),mardroeme:t('Мардрём','Mardroeme')
+    spy:t("Spy"),medic:t("Medic"),bond:t("Tight Bond"),
+    morale:t("Morale Boost"),horn:t("Horn"),muster:t("Muster"),
+    scorch:t("Scorch"),berserker:t("Berserker"),mardroeme:t("Mardroeme")
   };
-  const weatherLabels={frost:t('Мороз','Biting Frost'),fog:t('Мгла','Impenetrable Fog'),
-    rain:t('Ливень','Torrential Rain'),clear:t('Ясное небо','Clear Weather')};
-  const types={unit:t('Отряд','Unit'),special:t('Особая','Special'),weather:t('Погода','Weather'),leader:t('Лидер','Leader')};
+  const weatherLabels={frost:t("Biting Frost", {}, "recognition"),fog:t("Impenetrable Fog", {}, "recognition"),
+    rain:t("Torrential Rain"),clear:t("Clear Weather", {}, "recognition")};
+  const types={unit:t("Unit"),special:t("Special", {}, "recognition"),weather:t("Weather"),leader:t("Leader")};
   const rows=Object.fromEntries(['melee','ranged','siege'].map(row=>[row,locale?.row(row)||row]));
   function abilitiesOf(card){return [...new Set([...(card.abilities||[]),card.ability].filter(key=>Object.hasOwn(abilityLabels,key)))];}
   function field(form,title,control){const label=document.createElement('label');label.append(title,control);form.append(label);return control;}
@@ -146,7 +146,7 @@
           resolve(canvas.toDataURL('image/jpeg',.94));
         }catch(error){reject(error);}finally{URL.revokeObjectURL(url);}
       };
-      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(t('Не удалось открыть фото.','Could not open the photo.')));};
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(t("Could not open the photo.", {}, "recognition")));};
       img.src=url;
     });
   }
@@ -156,37 +156,37 @@
     form.className='reference-review';form.append(details,fields,photo);
     const description=locale?.cardDescription(base)||base.description||'';
     details.textContent=existing?[cardName(card),factionName(card.faction),types[card.type],
-      card.type==='unit'?[card.power,rows[card.row]].join(' · '):'',card.hero||card.ability==='hero'?t('Герой','Hero'):'',
-      card.agile?t('Проворство','Agile'):'',...abilitiesOf(card).map(key=>abilityLabels[key]),
+      card.type==='unit'?[card.power,rows[card.row]].join(' · '):'',card.hero||card.ability==='hero'?t("Hero"):'',
+      card.agile?t("Agile"):'',...abilitiesOf(card).map(key=>abilityLabels[key]),
       ...((root.GwentRules?.weatherFor(card)||[]).map(key=>weatherLabels[key])),description].filter(Boolean).join(' · ')
-      :t('Укажите данные с печатной карты.','Enter the details printed on the card.');
-    photo.alt=t('Снимок для нового эталона','New reference preview');
+      :t("Enter the details printed on the card.");
+    photo.alt=t("New reference preview");
     let image=hit?.preview||'',loading=false;
     photo.hidden=!image;if(image)photo.src=image;
     const file=document.createElement('input');file.type='file';file.accept='image/*';
-    field(form,t('Фото всей карты крупным планом','Close-up of the whole card'),file);
+    field(form,t("Close-up of the whole card"),file);
     const status=document.createElement('p');status.setAttribute('role','status');
-    status.textContent=t('Проверьте, что на снимке видна только эта карта целиком. Если кадр обрезан или закрыт, снимите карту отдельно.','Check that the entire card is visible by itself. If it is cut off or covered, take a separate photo.');
+    status.textContent=t("Check that the entire card is visible by itself. If it is cut off or covered, take a separate photo.");
     const variant=document.createElement('input');variant.type='checkbox';variant.checked=!existing;
-    if(existing)field(fields,t('Отдельный вариант с другими характеристиками','Separate variant with different stats'),variant);
+    if(existing)field(fields,t("Separate variant with different stats"),variant);
     const editor=document.createElement('div');editor.hidden=existing;fields.append(editor);
     variant.onchange=()=>{editor.hidden=!variant.checked;};
     const name=document.createElement('input');name.value=existing?cardName(card):'';name.maxLength=160;
-    field(editor,t('Название','Name'),name);
+    field(editor,t("Name"),name);
     const faction=document.createElement('input');faction.value=factionName(base.faction||'Neutral');faction.maxLength=80;
-    field(editor,t('Фракция','Faction'),faction);
-    const type=selectField(editor,t('Тип','Type'),types,base.type||'unit');
-    const row=selectField(editor,t('Ряд','Row'),rows,base.row||'melee');
+    field(editor,t("Faction"),faction);
+    const type=selectField(editor,t("Type"),types,base.type||'unit');
+    const row=selectField(editor,t("Row"),rows,base.row||'melee');
     const power=document.createElement('input');power.type='number';power.min=0;power.max=999;power.value=base.power??0;
-    field(editor,t('Сила','Strength'),power);
-    const abilities=optionsField(editor,t('Способности','Abilities'),abilityLabels,abilitiesOf(base));
-    const weather=optionsField(editor,t('Погода','Weather'),weatherLabels,root.GwentRules?.weatherFor(base)||[]);
-    const flags=optionsField(editor,t('Свойства','Properties'),{hero:t('Герой','Hero'),agile:t('Проворство','Agile')},
+    field(editor,t("Strength"),power);
+    const abilities=optionsField(editor,t("Abilities"),abilityLabels,abilitiesOf(base));
+    const weather=optionsField(editor,t("Weather"),weatherLabels,root.GwentRules?.weatherFor(base)||[]);
+    const flags=optionsField(editor,t("Properties"),{hero:t("Hero"),agile:t("Agile")},
       [base.hero||base.ability==='hero'?'hero':'',base.agile?'agile':'']);
     const descriptionInput=document.createElement('textarea');descriptionInput.value=description;
-    descriptionInput.maxLength=6000;field(editor,t('Описание способности','Ability description'),descriptionInput);
-    const submit=document.createElement('button');submit.textContent=t('Подтвердить карту и сохранить эталон','Confirm card and save reference');submit.disabled=!image;
-    const close=document.createElement('button');close.type='button';close.textContent=t('Отмена','Cancel');
+    descriptionInput.maxLength=6000;field(editor,t("Ability description"),descriptionInput);
+    const submit=document.createElement('button');submit.textContent=t("Confirm card and save reference");submit.disabled=!image;
+    const close=document.createElement('button');close.type='button';close.textContent=t("Cancel");
     close.onclick=()=>panel.review.replaceChildren();
     file.onchange=async()=>{
       const selected=file.files[0];if(!selected)return;
@@ -205,15 +205,15 @@
         abilities:selected(abilities),weather:type.value==='weather'?selected(weather):[],
         hero:flags[0].checked,agile:flags[1].checked}:null;
       if(custom&&(!custom.name.trim()||!custom.faction.trim())){
-        status.textContent=t('Укажите название и фракцию.','Enter the name and faction.');return;
+        status.textContent=t("Enter the name and faction.");return;
       }
       submit.disabled=file.disabled=close.disabled=true;
-      status.textContent=t('Сохраняю эталон…','Saving the reference…');
+      status.textContent=t("Saving the reference…");
       try{
         await root.GwentVision.post('/api/vision/learn',{cardId:card?.id,variant:custom,image,revision},25000);
         await root.GwentRegistry?.refresh();
         panel.review.replaceChildren();
-        message(t('Эталон сохранён. Камера начнёт использовать его после обновления индекса.','Reference saved. The camera will use it after the index updates.'));
+        message(t("Reference saved. The camera will use it after the index updates."));
       }catch(error){status.textContent=error.message;}
       finally{submit.disabled=file.disabled=close.disabled=false;}
     };
@@ -223,7 +223,7 @@
     artworkAfter=performance.now()+4000;
     for(const [zone,panel] of targets){
       panel.looked=true;panel.lookup.disabled=true;
-      panel.suggestions.textContent=t('Ищу похожие иллюстрации…','Looking for similar artwork…');
+      panel.suggestions.textContent=t("Looking for similar artwork…");
     }
     try{
       const result=await root.GwentVision.post('/api/vision/artwork',{image,previews:true,
@@ -238,30 +238,30 @@
           if(card&&assignZone(hit.polygon,frame.zones)?.id===zone.id&&
               !panel.matches.some(match=>samePlace(match.polygon,hit.polygon))&&!candidates.has(card.id))candidates.set(card.id,{card,hit});
         }
-        panel.suggestions.textContent=candidates.size?t('Возможные карты. Выберите вариант и сверьте данные с печатной картой.','Possible matches. Choose one and check the printed details.')
-          :t('Подходящих иллюстраций не найдено.','No matching artwork found.');
+        panel.suggestions.textContent=candidates.size?t("Possible matches. Choose one and check the printed details.")
+          :t("No matching artwork found.");
         for(const {card,hit} of [...candidates.values()].slice(0,3)){
           const choose=document.createElement('button');choose.type='button';choose.textContent=cardName(card);
           choose.onclick=()=>reviewCard(panel,card,hit,result.revision);panel.suggestions.append(choose);
         }
         const add=document.createElement('button');add.type='button';
-        add.textContent=t('Сохранить другой эталон','Save another reference');
+        add.textContent=t("Save another reference");
         add.onclick=()=>{
           const card=registry.find(c=>c.id===panel.select.value);
           reviewCard(panel,card,null,result.revision);
         };
-        const create=document.createElement('button');create.type='button';create.textContent=t('Новая карта','New card');
+        const create=document.createElement('button');create.type='button';create.textContent=t("New card");
         create.onclick=()=>reviewCard(panel,null,null,result.revision);panel.suggestions.append(add,create);
       }
     }catch(error){
-      if(run===session)for(const [,panel] of targets)panel.suggestions.textContent=t('Не удалось проверить иллюстрации. Повторите поиск.','Artwork lookup failed. Try again.');
+      if(run===session)for(const [,panel] of targets)panel.suggestions.textContent=t("Artwork lookup failed. Try again.");
     }finally{for(const [,panel] of targets)panel.lookup.disabled=false;}
   }
   async function findArtwork(zone,panel){
     if(busy||trackingBlocked||!latest||performance.now()-lastUsable>1500)return;
     busy=true;
     try{const frame=latest;await searchArtwork(frame,await capture(frame),[[zone,panel]]);}
-    catch{panel.suggestions.textContent=t('Не удалось подготовить кадр. Повторите поиск.','Could not capture a frame. Try again.');}
+    catch{panel.suggestions.textContent=t("Could not capture a frame. Try again.");}
     finally{busy=false;}
   }
   function showResults(frame,grouped,artworkAvailable){const container=$('recognition-results'),registry=game.registry();
@@ -270,13 +270,13 @@
     const visible=new Set(),targets=[];
     for(const zone of frame.zones){if(/(?:gems|deck|discard)$/.test(zone.id))continue;const matches=grouped.get(zone.id)||[],reading=frame.occupied.find(r=>r.id===zone.id),occupied=reading?.occupied;if(!matches.length&&!occupied)continue;visible.add(zone.id);
       let panel=resultPanels.get(zone.id);
-      if(!panel){const div=document.createElement('div'),text=document.createElement('p'),confirm=document.createElement('button'),select=document.createElement('select'),count=document.createElement('input'),assign=document.createElement('button');div.className='recognition-result';confirm.textContent=t('Подтвердить найденные','Confirm matches');select.setAttribute('aria-label',t('Карта в зоне ','Card in zone ')+zoneLabel(zone));for(const c of registry.filter(c=>usable(c,zone)))select.append(new Option(cardName(c),c.id));if(matches[0]&&matches[0].card.type!=='leader-back')select.value=matches[0].cardId;count.type='number';count.min=1;count.max=12;count.value=1;count.style.width='50px';count.setAttribute('aria-label',t('Количество экземпляров','Number of copies'));assign.textContent=t('Задать карту и количество','Set card and quantity');
+      if(!panel){const div=document.createElement('div'),text=document.createElement('p'),confirm=document.createElement('button'),select=document.createElement('select'),count=document.createElement('input'),assign=document.createElement('button');div.className='recognition-result';confirm.textContent=t("Confirm matches");select.setAttribute('aria-label',t("Card in zone ")+zoneLabel(zone));for(const c of registry.filter(c=>usable(c,zone)))select.append(new Option(cardName(c),c.id));if(matches[0]&&matches[0].card.type!=='leader-back')select.value=matches[0].cardId;count.type='number';count.min=1;count.max=12;count.value=1;count.style.width='50px';count.setAttribute('aria-label',t("Number of copies"));assign.textContent=t("Set card and quantity");
         const lookup=document.createElement('button'),suggestions=document.createElement('div'),review=document.createElement('div');
-        lookup.type='button';lookup.textContent=t('Искать по иллюстрации','Find by artwork');
+        lookup.type='button';lookup.textContent=t("Find by artwork");
         suggestions.setAttribute('aria-live','polite');
         panel={div,text,confirm,matches,select,lookup,suggestions,review};
         lookup.onclick=()=>findArtwork(zone,panel);
-        confirm.onclick=()=>setManual(zone,panel.matches.filter(m=>m.card.type!=='leader-back').map(m=>({cardId:m.cardId})),zoneLabel(zone)+t(': подтверждено. Автоисправления этой зоны приостановлены до её очистки.',': confirmed. Automatic corrections for this zone are paused until it is cleared.'));assign.onclick=()=>{if(!select.value)return;setManual(zone,Array.from({length:Math.min(12,Math.max(1,Number(count.value)||1))},()=>({cardId:select.value})),t('Ручная корректировка сохранена для ','Manual correction saved for ')+zoneLabel(zone)+'.');};div.append(text,confirm,lookup,suggestions,select,count,assign,review);resultPanels.set(zone.id,panel);container.append(div);}
+        confirm.onclick=()=>setManual(zone,panel.matches.filter(m=>m.card.type!=='leader-back').map(m=>({cardId:m.cardId})),zoneLabel(zone)+t(": confirmed. Automatic corrections for this zone are paused until it is cleared."));assign.onclick=()=>{if(!select.value)return;setManual(zone,Array.from({length:Math.min(12,Math.max(1,Number(count.value)||1))},()=>({cardId:select.value})),t("Manual correction saved for ")+zoneLabel(zone)+'.');};div.append(text,confirm,lookup,suggestions,select,count,assign,review);resultPanels.set(zone.id,panel);container.append(div);}
       const covered=matches.reduce((area,match)=>area+overlap(match.polygon,zone),0)/(zone.w*zone.h);
       const unknown=occupied&&(!matches.length||reading.ratio-covered>.085);
       panel.lookup.hidden=panel.suggestions.hidden=!artworkAvailable||!unknown||manualZones.has(zone.id);
@@ -287,14 +287,14 @@
         panel.pending=(panel.pending||0)+1;
         if(!panel.looked&&panel.pending>=2&&!panel.review.childElementCount)targets.push([zone,panel]);
       }
-      panel.matches=matches;panel.div.hidden=false;panel.confirm.hidden=!matches.some(m=>m.card.type!=='leader-back');const text=zoneLabel(zone)+': '+(matches.length?matches.map(m=>cardName(m.card)+(m.held?t(' · запомнена',' · remembered'):m.confirmed?'':(m.method==='template'?t(' · по рисунку',' · by emblem'):(' · '+m.inliers+t(' опор',' matches'))))+(m.confirmed?(m.card.type==='leader-back'?t(' · подтверждена',' · confirmed'):t(' · в счёте',' · counted')):t(' · ожидает подтверждения',' · awaiting confirmation'))).join(', '):t('предмет виден, карта не распознана','object detected, card unknown'))+(manualZones.has(zone.id)?t(' · ручная корректировка',' · manual correction'):'');if(panel.text.textContent!==text)panel.text.textContent=text;
+      panel.matches=matches;panel.div.hidden=false;panel.confirm.hidden=!matches.some(m=>m.card.type!=='leader-back');const text=zoneLabel(zone)+': '+(matches.length?matches.map(m=>cardName(m.card)+(m.held?t(" · remembered"):m.confirmed?'':(m.method==='template'?t(" · by emblem"):(' · '+m.inliers+t(" matches"))))+(m.confirmed?(m.card.type==='leader-back'?t(" · confirmed"):t(" · counted")):t(" · awaiting confirmation"))).join(', '):t("object detected, card unknown"))+(manualZones.has(zone.id)?t(" · manual correction"):'');if(panel.text.textContent!==text)panel.text.textContent=text;
     }
     for(const [id,panel] of resultPanels)if(!visible.has(id)){panel.div.hidden=true;panel.suggestions.replaceChildren();panel.looked=false;panel.pending=0;}
-    const metrics=$('recognition-metrics');if(metrics?.closest('details')?.open)metrics.textContent=[...grouped.values()].flat().map(m=>cardName(m.card)+': '+(m.method==='template'?t('совпадение рисунка ','emblem match '):m.inliers+t(' опор · условная оценка ',' matches · estimate '))+Math.round(m.confidence*100)+'%'+(m.held?t(' · прошлый кадр',' · previous frame'):'')).join('; ');
+    const metrics=$('recognition-metrics');if(metrics?.closest('details')?.open)metrics.textContent=[...grouped.values()].flat().map(m=>cardName(m.card)+': '+(m.method==='template'?t("emblem match "):m.inliers+t(" matches · estimate "))+Math.round(m.confidence*100)+'%'+(m.held?t(" · previous frame"):'')).join('; ');
     return targets;
   }
-  async function scan(){if(busy)return;if(trackingBlocked){message(root.GwentTracking?.reason||t('Требуется настройка поля. Счёт сохранён.','Set up the board first. The score is saved.'));return;}if(!latest||performance.now()-lastUsable>1500){message(t('Нужен устойчивый кадр: включите камеру, сохраните пустое поле и проверьте сопровождение.','Connect the camera, capture the empty board and wait for a stable frame.'));return;}busy=true;lastScan=performance.now();schedule.record(lastScan,latest.motionSample);const run=session,frame={...latest,zones:latest.zones,occupied:latest.occupied};let stage='game';message(t('Ищу карты по изображениям…','Looking for cards…'));try{await ensureGame();stage='capture';const image=await capture(frame);if(run!==session||trackingBlocked)return;stage='server';const leaderZones=frame.zones.filter(z=>z.id.endsWith('-leader')).map(z=>[z.x,z.y,z.w,z.h]);const result=await root.GwentVision.post('/api/vision/scan',{image,leaderZones,...(frame.emptyReference?{reference:frame.emptyReference}:{})},25000);stage='apply';if(run!==session||trackingBlocked||!latest||performance.now()-lastUsable>2000||latest.revision!==frame.revision)return;if(result.references===0&&!result.artworkAvailable){$('recognition-auto').checked=false;message(t('Добавьте эталоны в разделе «Карты», чтобы включить распознавание.','Add reference images in Cards to enable recognition.'));showRecognitionIssue(t('Нет эталонов карт','No reference images'),$('recognition-status').textContent,'recognition');return;}const grouped=new Map(),updates=[];let found=0;
-    for(const item of result.cards){const card=item.kind==='leader-back'?{id:item.cardId,type:'leader-back',faction:item.faction,name:t('Рубашка ','Card back · ')+factionName(item.faction)}:game.registry().find(c=>c.id===item.cardId),zone=card?assignZone(item.polygon,frame.zones,card):null;if(!card||!zone||!usable(card,zone))continue;if(!grouped.has(zone.id))grouped.set(zone.id,[]);grouped.get(zone.id).push({...item,card});found++;}
+  async function scan(){if(busy)return;if(trackingBlocked){message(root.GwentTracking?.reason||t("Set up the board first. The score is saved.", {}, "recognition"));return;}if(!latest||performance.now()-lastUsable>1500){message(t("Connect the camera, capture the empty board and wait for a stable frame."));return;}busy=true;lastScan=performance.now();schedule.record(lastScan,latest.motionSample);const run=session,frame={...latest,zones:latest.zones,occupied:latest.occupied};let stage='game';message(t("Looking for cards…"));try{await ensureGame();stage='capture';const image=await capture(frame);if(run!==session||trackingBlocked)return;stage='server';const leaderZones=frame.zones.filter(z=>z.id.endsWith('-leader')).map(z=>[z.x,z.y,z.w,z.h]);const result=await root.GwentVision.post('/api/vision/scan',{image,leaderZones,...(frame.emptyReference?{reference:frame.emptyReference}:{})},25000);stage='apply';if(run!==session||trackingBlocked||!latest||performance.now()-lastUsable>2000||latest.revision!==frame.revision)return;if(result.references===0&&!result.artworkAvailable){$('recognition-auto').checked=false;message(t("Add reference images in Cards to enable recognition."));showRecognitionIssue(t("No reference images"),$('recognition-status').textContent,'recognition');return;}const grouped=new Map(),updates=[];let found=0;
+    for(const item of result.cards){const card=item.kind==='leader-back'?{id:item.cardId,type:'leader-back',faction:item.faction,name:t("Card back · ")+factionName(item.faction)}:game.registry().find(c=>c.id===item.cardId),zone=card?assignZone(item.polygon,frame.zones,card):null;if(!card||!zone||!usable(card,zone))continue;if(!grouped.has(zone.id))grouped.set(zone.id,[]);grouped.get(zone.id).push({...item,card});found++;}
     for(const zone of frame.zones){const matches=grouped.get(zone.id)||[],occupied=frame.occupied.find(r=>r.id===zone.id)?.occupied;
       if(!result.references&&!manualZones.has(zone.id))continue;
       const reading=frame.occupied.find(r=>r.id===zone.id),empty=controlEmpty(zone.id,reading),old=stable.get(zone.id),emptyCount=empty?(old?.empty||0)+1:0;stable.set(zone.id,{...old,empty:emptyCount});if(!empty)clearedControls.delete(zone.id);
@@ -309,13 +309,13 @@
     const audioObserved=[...grouped].map(([zoneId,tracks])=>({zoneId,entries:tracks.filter(m=>m.card.type!=='leader-back'&&!m.held&&(m.confirmed||m.inliers>=9&&m.confidence>=.75)).map(m=>({cardId:m.cardId}))}));
     stage='score';if(result.references){if(game.applyCameraBatch)await game.applyCameraBatch(updates,audioObserved);else for(const update of updates){if(update.leaderBack)await game.observeLeaderBack?.(update.zoneId.split('-')[0],update.leaderBack);else await game.applyCamera(update.zoneId,update.entries);}}if(run!==session)return;
     root.GwentTrackingMasks={revision:frame.revision,polygons:[...grouped.values()].flat().filter(m=>m.confirmed).map(m=>m.polygon)};
-    root.GwentRecognitionBoxes={time:performance.now(),revision:frame.revision,boxes:[...grouped.values()].flat().map(m=>({polygon:m.polygon,name:cardName(m.card).split(' (')[0]+(m.held?t(' · память',' · remembered'):''),confidence:m.confidence,confirmed:m.confirmed,held:m.held}))};
-    const elapsed=Math.round(performance.now()-lastScan),timing=Number.isFinite(result.processingMs)?t(` Сервер: ${result.processingMs} мс${result.profile?' · '+(result.profile.backend==='cuda'?'GPU':'CPU')+' (признаки '+result.profile.featuresMs+' мс, поиск '+result.profile.matchingMs+' мс)':''}; остальная задержка: ${Math.max(0,elapsed-result.processingMs)} мс.`,` Server: ${result.processingMs} ms${result.profile?' · '+(result.profile.backend==='cuda'?'GPU':'CPU')+' (features '+result.profile.featuresMs+' ms, matching '+result.profile.matchingMs+' ms)':''}. Other delay: ${Math.max(0,elapsed-result.processingMs)} ms.`):'';
-    const pool=result.profile?.searchReferences??result.references,factions=result.profile?.scopeFactions||[],scopeNote=(factions.length?t('Фракции: ','Factions: ')+factions.map(factionName).join(t(' и ',' and '))+t(', нейтральные и специальные карты.',', plus neutral and special cards.'):t('Полный поиск: выберите лидеров или фракции обоих игроков на странице игры.','Full search. Choose both leaders or factions on the Game page to narrow the search.'))+(Number.isFinite(result.profile?.knownCards)?t(' Ускоренная проверка: ',' Faster verification: ')+result.profile.knownCards+t(' карт.',' cards.'):'');
-    stage='display';clearRecognitionIssue('recognition');const targets=showResults(frame,grouped,result.artworkAvailable);failures=0;retryAt=0;message(t(`Найдено сейчас: ${found}. В памяти и счёте: ${[...accepted.values()].flat().length}. Эталонов в поиске: ${pool} из ${result.references}. ${scopeNote}${timing} ${schedule.mode}. Подтверждение каждой карты: 2–4 проверки; удаление — только после трёх проверок пустого места.`,`Found: ${found}. Remembered and counted: ${[...accepted.values()].flat().length}. References searched: ${pool} of ${result.references}. ${scopeNote}${timing} ${schedule.mode}. Cards are confirmed after 2–4 checks. A card is removed after three checks show its place is empty.`),schedule.mode);scanStats(found,[...accepted.values()].flat().length,elapsed);
+    root.GwentRecognitionBoxes={time:performance.now(),revision:frame.revision,boxes:[...grouped.values()].flat().map(m=>({polygon:m.polygon,name:cardName(m.card).split(' (')[0]+(m.held?t(" · remembered", {}, "recognition"):''),confidence:m.confidence,confirmed:m.confirmed,held:m.held}))};
+    const elapsed=Math.round(performance.now()-lastScan),timing=Number.isFinite(result.processingMs)?t(" Server: {processingMs} ms{profile}. Other delay: {delay} ms.", {processingMs: result.processingMs, profile: result.profile ? t(' · {backend} (features {features} ms, matching {matching} ms)', {backend: result.profile.backend==='cuda'?'GPU':'CPU', features: result.profile.featuresMs, matching: result.profile.matchingMs}) : '', delay: Math.max(0,elapsed-result.processingMs)}):'';
+    const pool=result.profile?.searchReferences??result.references,factions=result.profile?.scopeFactions||[],scopeNote=(factions.length?t("Factions: ")+factions.map(factionName).join(t(" and "))+t(", plus neutral and special cards."):t("Full search. Choose both leaders or factions on the Game page to narrow the search."))+(Number.isFinite(result.profile?.knownCards)?t(" Faster verification: ")+result.profile.knownCards+t(" cards."):'');
+    stage='display';clearRecognitionIssue('recognition');const targets=showResults(frame,grouped,result.artworkAvailable);failures=0;retryAt=0;message(t("Found: {found}. Remembered and counted: {length}. References searched: {pool} of {references}. {scopeNote}{timing} {mode}. Cards are confirmed after 2–4 checks. A card is removed after three checks show its place is empty.", {found, length: [...accepted.values()].flat().length, pool, references: result.references, scopeNote, timing, mode: schedule.mode}),schedule.mode);scanStats(found,[...accepted.values()].flat().length,elapsed);
     if(targets.length&&performance.now()>=artworkAfter)await searchArtwork(frame,image,targets);
-  }catch(error){if(run!==session)return;reportError(stage,error);if(stage==='score')accepted.clear();if((stage==='server'||stage==='score')&&!error.permanent&&error.retryable!==false){failures++;const seconds=Math.min(10,2*failures);retryAt=performance.now()+seconds*1000;message(t(`Временный сбой связи с сервером. Счёт сохранён. ${$('recognition-auto').checked?'Повторю поиск через '+seconds+' с.':'Нажмите «Распознать кадр» для повтора.'}`,`Temporary server connection problem. The score is saved. ${$('recognition-auto').checked?'Retrying in '+seconds+' s.':'Choose Scan frame to retry.'}`));}else{message(t('Ошибка обработки карты (','Card processing error (')+({game:t('модуль игры','game module'),capture:t('подготовка кадра','frame capture'),server:t('ответ сервера','server response'),apply:t('сопоставление','matching'),score:t('пересчёт','score update'),display:t('список карт','card list')}[stage]||stage)+'): '+error.message+t('. Откройте «Диагностика камеры → Подробности последней ошибки».','. Open Camera diagnostics → Latest error details.'));$('recognition-auto').checked=false;}showRecognitionIssue(t('Проверьте распознавание','Check recognition'),$('recognition-status').textContent,'recognition');}finally{busy=false;}}
-  $('recognition-once').onclick=scan;$('recognition-pause').onclick=()=>{session++;resumeAfterTracking=false;$('recognition-auto').checked=false;stable.clear();message(t('Автоперенос приостановлен.','Automatic scoring paused.'));};
+  }catch(error){if(run!==session)return;reportError(stage,error);if(stage==='score')accepted.clear();if((stage==='server'||stage==='score')&&!error.permanent&&error.retryable!==false){failures++;const seconds=Math.min(10,2*failures);retryAt=performance.now()+seconds*1000;message(t("Temporary server connection problem. The score is saved. {retry}", {retry: $('recognition-auto').checked ? t('Retrying in {seconds} s.', {seconds}) : t('Choose Scan frame to retry.')}));}else{message(t("Card processing error (")+({game:t("game module"),capture:t("frame capture"),server:t("server response"),apply:t("matching"),score:t("score update"),display:t("card list")}[stage]||stage)+'): '+error.message+t(". Open Camera diagnostics → Latest error details."));$('recognition-auto').checked=false;}showRecognitionIssue(t("Check recognition"),$('recognition-status').textContent,'recognition');}finally{busy=false;}}
+  $('recognition-once').onclick=scan;$('recognition-pause').onclick=()=>{session++;resumeAfterTracking=false;$('recognition-auto').checked=false;stable.clear();message(t("Automatic scoring paused."));};
   root.addEventListener('gwent-round-reset',event=>{
     session++;scanStats('—','—','—');clearRecognitionIssue('recognition');
     const startRound=event.detail?.startRound===true;
@@ -325,8 +325,8 @@
     schedule.reset();failures=0;retryAt=0;artworkAfter=0;
     root.GwentTrackingMasks=null;root.GwentRecognitionBoxes=null;resultPanels.clear();$('recognition-results').replaceChildren();
     message(startRound?(trackingBlocked
-      ?t('Распознавание запустится, когда камера получит устойчивый кадр поля.','Recognition will start when the camera has a stable view of the board.')
-      :t('Автоматическое распознавание включено.','Automatic recognition is on.'))
-      :t('Распознавание приостановлено. Подготовьте поле к следующему раунду.','Recognition is paused. Prepare the board for the next round.'));
+      ?t("Recognition will start when the camera has a stable view of the board.")
+      :t("Automatic recognition is on."))
+      :t("Recognition is paused. Prepare the board for the next round."));
   });
 })(globalThis);

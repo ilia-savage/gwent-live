@@ -1,22 +1,22 @@
 (() => {
   const M=globalThis.GwentModel;
-  const locale=globalThis.GwentLocale,t=locale?.text||((ru)=>ru);
+  const locale=globalThis.GwentLocale,t=locale?.text||((english)=>english);
   const cardName=locale?.cardName||((card)=>card.name);
   const playerName=locale?.playerName||((name)=>name);
   const factionName=locale?.faction||((name)=>name);
   let sessionClient=null,derivedModel=null;
   const model=()=>derivedModel??=M.create(state);
   const ROWS = {
-    melee: { name: t("Рукопашный ряд","Close combat"), icon: "⚔", weather: "frost", label: t("Пронизывающий холод","Biting Frost") },
-    ranged: { name: t("Дальнобойный ряд","Ranged"), icon: "➹", weather: "fog", label: t("Густой туман","Impenetrable Fog") },
-    siege: { name: t("Осадный ряд","Siege"), icon: '<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 23h24M9 23l7-13 8 13M16 10 10 3M7 3h7M16 10l10-6"/><circle cx="8" cy="27" r="3"/><circle cx="25" cy="27" r="3"/><circle cx="27" cy="3" r="2"/></svg>', weather: "rain", label: t("Ливень","Torrential Rain") },
+    melee: { name: t("Close combat", {}, "app"), icon: "⚔", weather: "frost", label: t("Biting Frost") },
+    ranged: { name: t("Ranged", {}, "app"), icon: "➹", weather: "fog", label: t("Impenetrable Fog") },
+    siege: { name: t("Siege", {}, "app"), icon: '<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 23h24M9 23l7-13 8 13M16 10 10 3M7 3h7M16 10l10-6"/><circle cx="8" cy="27" r="3"/><circle cx="25" cy="27" r="3"/><circle cx="27" cy="3" r="2"/></svg>', weather: "rain", label: t("Torrential Rain") },
   };
   const ABILITIES = {
-    hero:t("Герой","Hero"),bond:t("Прочная связь","Tight Bond"),morale:t("Боевой дух","Morale Boost"),
-    spy:t("Шпион","Spy"),medic:t("Медик","Medic"),horn:t("Командирский рог","Commander’s Horn"),
-    muster:t("Двойник","Muster"),scorch:t("Казнь","Scorch"),berserker:t("Берсерк","Berserker"),mardroeme:t("Мардрём","Mardroeme")
+    hero:t("Hero"),bond:t("Tight Bond"),morale:t("Morale Boost"),
+    spy:t("Spy"),medic:t("Medic"),horn:t("Commander’s Horn"),
+    muster:t("Muster", {}, "app"),scorch:t("Scorch"),berserker:t("Berserker"),mardroeme:t("Mardroeme")
   };
-  const stateKey = "gwent-chronicles-v1";
+  const stateKey = "gwent-live-match";
   const blank=()=>M.blank();
   let state;
   try { state = { ...blank(), ...JSON.parse(localStorage.getItem(stateKey) || "null") }; } catch { state = blank(); }
@@ -34,8 +34,8 @@
   function coverDatabase() { return new Promise((resolve, reject) => { const request=indexedDB.open("gwent-card-covers",1); request.onupgradeneeded=()=>request.result.createObjectStore("covers"); request.onsuccess=()=>resolve(request.result); request.onerror=()=>reject(request.error); }); }
   async function applyCover(image, id) { if(!id) return; try {const card=allCards().find(c=>c.id===id);if(card?._edited){const url=card.images?.[0];if(url){image.src=url;image.hidden=false;}else{image.removeAttribute('src');image.hidden=true;}return;}let url=coverUrls.get(id); if(!url){const db=await coverDatabase();const blob=await new Promise((resolve,reject)=>{const req=db.transaction("covers").objectStore("covers").get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});url=blob?URL.createObjectURL(blob):card?.images?.[0];if(!url)return;coverUrls.set(id,url);}image.src=url;image.hidden=false;}catch{} }
   function hydrateCovers() { document.querySelectorAll("img[data-cover-id]").forEach(image=>applyCover(image,image.dataset.coverId)); }
-  function persist(){localStorage.setItem(stateKey,JSON.stringify(state));if(!sessionClient)$ ('#saved-status').textContent=t('Сохранено локально','Saved on this device');renderAbilityLog();}
-  function act(action,defer=false){if(sessionClient){if(!sessionClient.connected)return Promise.reject(new Error(t('Нет связи с сервером. Действие не отправлено; повторите после подключения.','Disconnected. Try this action again when the server is back.')));return Promise.resolve().then(()=>{if(!sessionClient.document?.state&&!['import','new-game'].includes(action.type))throw new Error(t('Сначала перенесите текущую партию на сервер кнопкой продолжения партии','Continue the local match or start a new one first.'));return sessionClient.command(action);}).catch(error=>{$('#saved-status').textContent=error.message;throw error;});}const next=M.reduce(state,action),changed=JSON.stringify(next)!==JSON.stringify(state);state=next;derivedModel=null;if(changed&&!defer)render();return state;}
+  function persist(){localStorage.setItem(stateKey,JSON.stringify(state));if(!sessionClient)$ ('#saved-status').textContent=t("Saved on this device");renderAbilityLog();}
+  function act(action,defer=false){if(sessionClient){if(!sessionClient.connected)return Promise.reject(new Error(t("Disconnected. Try this action again when the server is back.")));return Promise.resolve().then(()=>{if(!sessionClient.document?.state&&!['import','new-game'].includes(action.type))throw new Error(t("Continue the local match or start a new one first."));return sessionClient.command(action);}).catch(error=>{$('#saved-status').textContent=error.message;throw error;});}const next=M.reduce(state,action),changed=JSON.stringify(next)!==JSON.stringify(state);state=next;derivedModel=null;if(changed&&!defer)render();return state;}
   function send(action){Promise.resolve(act(action)).catch(()=>{});}
   function cameraSpecials(){return Object.values(state.cameraSlots).flat();}
   function activeWeather(){const physical=cameraSpecials().filter(c=>!(state.ignoredWeather||[]).includes(c.id)).flatMap(c=>GwentRules.weatherFor(c));return physical.includes('clear')?[]:[...new Set([...state.weather,...physical])];}
@@ -56,18 +56,18 @@
       if(row==='siege')icon.innerHTML=details.icon;
       else icon.textContent=details.icon;
       node.querySelector(".row-name").textContent=details.name;
-      node.querySelector(".row-effect").textContent=activeWeather().includes(details.weather) ? details.label : t("Без погодного эффекта","No weather effect");
+      node.querySelector(".row-effect").textContent=activeWeather().includes(details.weather) ? details.label : t("No weather effect");
       const horn=node.querySelector(".horn-button"); horn.classList.toggle("active",!!optionsFor({player,row}).horn); horn.setAttribute("aria-pressed",!!optionsFor({player,row}).horn);
       const cards=rowCards(player,row); const score=cards.reduce((sum,card)=>sum+effectFor(card,row,cards),0);
       node.querySelector(".row-total").textContent=score;
       const slot=node.querySelector(".cards-slot");
-      slot.dataset.emptyLabel=t('Положите карту в этот ряд','Place a card in this row');
+      slot.dataset.emptyLabel=t("Place a card in this row");
       cards.forEach(card => { const cardNode=$("#card-template").content.firstElementChild.cloneNode(true); const p=effectFor(card,row,cards); cardNode.classList.toggle("hero",card.ability==="hero"); cardNode.dataset.id=card.id; const image=cardNode.querySelector(".unit-cover");image.dataset.coverId=card.formRegistryId||card.registryId||""; applyCover(image,image.dataset.coverId); cardNode.querySelector(".unit-power").textContent=p; cardNode.querySelector(".unit-title").textContent=cardName(card); const tags=[ABILITIES[card.ability],p!==card.power?`${card.power} → ${p}`:""].filter(Boolean); cardNode.querySelector(".unit-tags").textContent=tags.join(" · "); slot.append(cardNode); });
       board.append(node);
     });
   }
   function playerScore(player){return model().score(player);}
-  function renderGems(player) { const el=$(`#${player}-gems`);el.setAttribute('aria-label',t('Осталось жизней: ','Lives left: ')+(state.players[player].lives??2)); el.innerHTML=""; for(let n=0;n<2;n++){const gem=document.createElement("i");gem.className=`gem ${n<(state.players[player].lives??2)?"won":""}`;el.append(gem);} }
+  function renderGems(player) { const el=$(`#${player}-gems`);el.setAttribute('aria-label',t("Lives left: ")+(state.players[player].lives??2)); el.innerHTML=""; for(let n=0;n<2;n++){const gem=document.createElement("i");gem.className=`gem ${n<(state.players[player].lives??2)?"won":""}`;el.append(gem);} }
   let optionsCatalog;
   function allCards() { return globalThis.GwentFullCatalog || (state.registry.length ? state.registry : (globalThis.GwentCatalog || [])); }
 
@@ -91,7 +91,7 @@
     for(const card of cards){const name=cardName(card);counts.set(name,(counts.get(name)||0)+1);}
     return new Map(cards.map(card=>{
       const name=cardName(card);
-      const label=counts.get(name)>1?name+' · '+(factionName(card.faction)||t('Моя карта','Custom card')):name;
+      const label=counts.get(name)>1?name+' · '+(factionName(card.faction)||t("Custom card")):name;
       return [label,card];
     }));
   }
@@ -112,7 +112,7 @@
       $(`#${id}`).replaceChildren(...[...choices].map(([label,card])=>{
         const option=document.createElement('option');
         option.value=label;
-        option.label=`${factionName(card.faction)||t('Моя карта','Custom card')} · ${card.power}`;
+        option.label=`${factionName(card.faction)||t("Custom card")} · ${card.power}`;
         return option;
       }));
     }
@@ -126,13 +126,13 @@
   function renderLibrary() {
     if(!$("#library-dialog").open)return;
     const list=$("#library-list"), query=normalizedName($("#library-search")?.value || ""); list.innerHTML="";
-    $("#registry-status").textContent=t(`Общий реестр: ${allCards().length} карт. `,`Shared catalog: ${allCards().length} cards.`);
+    $("#registry-status").textContent=t("Shared catalog: {length} cards.", {length: allCards().length});
     const catalog=visibleCatalog().filter(card=>normalizedName([card.name,cardName(card),card.faction,factionName(card.faction),ABILITIES[card.ability]].join(" ")).includes(query));
-    if(!catalog.length) list.innerHTML=t('<p>Карт по этому запросу нет. Обновите общий реестр или уточните название.</p>','<p>No matching cards. Try a different name or update the catalog.</p>');
-    catalog.forEach(card=>{const item=document.createElement("div");item.className="library-item";const rowName=ROWS[card.row]?.name || (card.type === 'leader' ? t('Лидер','Leader') : card.type === 'weather' ? t('Погода','Weather') : t('Специальная карта','Special card'));item.innerHTML=`<div><b>${escapeHtml(cardName(card))}</b><small>${escapeHtml(factionName(card.faction) || t("Моя карта","Custom card"))} · ${card.power || "—"} · ${rowName}${ABILITIES[card.ability] ? ` · ${ABILITIES[card.ability]}` : ""}</small></div><div class="catalog-actions"></div>`;list.append(item);});
+    if(!catalog.length) list.innerHTML=t("<p>No matching cards. Try a different name or update the catalog.</p>");
+    catalog.forEach(card=>{const item=document.createElement("div");item.className="library-item";const rowName=ROWS[card.row]?.name || (card.type === 'leader' ? t("Leader") : card.type === 'weather' ? t("Weather") : t("Special card"));item.innerHTML=`<div><b>${escapeHtml(cardName(card))}</b><small>${escapeHtml(factionName(card.faction) || t("Custom card"))} · ${card.power || "—"} · ${rowName}${ABILITIES[card.ability] ? ` · ${ABILITIES[card.ability]}` : ""}</small></div><div class="catalog-actions"></div>`;list.append(item);});
     for(let i=0;i<catalog.length;i++){const description=locale?locale.cardDescription(catalog[i]):catalog[i].description;if(description){const text=document.createElement('small');text.textContent=description;list.children[i]?.firstElementChild?.append(text);}}
     hydrateCovers();
-    for(let i=0;i<catalog.length;i++){const card=catalog[i],button=document.createElement('button');button.type='button';button.className='catalog-preview';button.textContent='▶';button.setAttribute('aria-label',t('Прослушать: ','Play audio: ')+cardName(card));button.title=t('Прослушать эффект и доступную реплику карты','Play the card effect and available voice line');button.onclick=()=>GwentAudio.preview(card);list.children[i]?.lastElementChild?.append(button);}
+    for(let i=0;i<catalog.length;i++){const card=catalog[i],button=document.createElement('button');button.type='button';button.className='catalog-preview';button.textContent='▶';button.setAttribute('aria-label',t("Play audio: ")+cardName(card));button.title=t("Play the card effect and available voice line");button.onclick=()=>GwentAudio.preview(card);list.children[i]?.lastElementChild?.append(button);}
   }
   function escapeHtml(value) { const el=document.createElement("span");el.textContent=value;return el.innerHTML; }
   let hintFeed=null,hintSignature='',shownHints=new Set();
@@ -147,21 +147,21 @@
     $('#game-hints').hidden=!hints.length;
     container.replaceChildren(...hints.map(hint=>{
       const panel=document.createElement('article');panel.className='ability-event '+(hint.ability||'');
-      const title=document.createElement('b');title.textContent=(locale?locale.hintTitle(hint):hint.sourceName)||t('Подсказка','Hint');
+      const title=document.createElement('b');title.textContent=(locale?locale.hintTitle(hint):hint.sourceName)||t("Hint");
       const body=document.createElement('p');body.textContent=locale?locale.hintText(hint):hint.text;
       panel.append(title,body);
       if(hint.targetInfo?.length){
         const targets=document.createElement('ul');
         for(const target of hint.targetInfo){
           const item=document.createElement('li');
-          item.textContent=[cardName(target),t('сила ','strength ')+target.power,playerName(state.players[target.player]?.name||target.player),locale?.row(target.row)||ROWS[target.row]?.name||''].join(' · ')+(target.present?'':t(' · уже убрана',' · already removed'));
+          item.textContent=[cardName(target),t("strength ")+target.power,playerName(state.players[target.player]?.name||target.player),locale?.row(target.row)||ROWS[target.row]?.name||''].join(' · ')+(target.present?'':t(" · already removed"));
           targets.append(item);
         }
         panel.append(targets);
       }
       const button=document.createElement('button'),required=globalThis.GwentHints.requiresAction(hint);
       button.type='button';button.className='button'+(required?'':' button-quiet');
-      button.textContent=required?t('Карты убраны','Cards removed'):t('Скрыть','Dismiss');
+      button.textContent=required?t("Cards removed"):t("Dismiss");
       button.onclick=()=>send({type:'ack',id:hint.id});panel.append(button);
       return panel;
     }));
@@ -184,17 +184,17 @@
       renderBoard(side);
       renderGems(side);
       field('score').textContent=playerScore(side);
-      field('pass-state').textContent=player.passed?t('ПАС','PASS'):state.round===1&&state.startingPlayer===side?t('Первый ход','Plays first'):'';
+      field('pass-state').textContent=player.passed?t("PASS"):state.round===1&&state.startingPlayer===side?t("Plays first"):'';
       if(document.activeElement!==field('name'))field('name').value=playerName(player.name);
       if(document.activeElement!==field('leader'))field('leader').value=leaderLabel(player.leader);
-      field('leader-name').textContent=leaderLabel(player.leader)||t('Не выбран','No leader selected');
+      field('leader-name').textContent=leaderLabel(player.leader)||t("No leader selected");
       $(`#activate-${side}-leader`).disabled=!!GwentRules.leaderEffect(leaderFor(side)).passive;
       field('faction').value=player.faction||'';
     }
     $("#round-number").textContent=state.round;
     document.querySelectorAll("[data-weather]").forEach(button=>button.classList.toggle("active",state.weather.includes(button.dataset.weather)));
     const finish=$('[data-action="finish-round"]');
-    finish.textContent=state.phase==='round-ended'?t('Следующий раунд','Next round'):t('Завершить раунд','End round');
+    finish.textContent=state.phase==='round-ended'?t("Next round"):t("End round");
     finish.disabled=state.phase==='match-ended';
     finish.classList.toggle('next-round-ready',state.phase==='round-ended');
     finish.hidden=state.phase==='match-ended';
@@ -203,8 +203,8 @@
     restart.querySelector('svg').toggleAttribute('hidden',ended);
     const restartLabel=restart.querySelector('.new-match-label');
     restartLabel.hidden=!ended;
-    restartLabel.textContent=t('Новая партия','New match');
-    const restartTitle=ended?restartLabel.textContent:t('Перезапустить партию','Restart match');
+    restartLabel.textContent=t("New match");
+    const restartTitle=ended?restartLabel.textContent:t("Restart match");
     restart.setAttribute('aria-label',restartTitle);
     restart.title=restartTitle;
     renderLibrary();
@@ -241,12 +241,12 @@
       send({type:'player',player,key:'leader',value:leader?.name||e.target.value});
     });
   }
-  $('#new-game').addEventListener('click',()=>{if(confirm(t('Перезапустить партию на всех устройствах? Счёт, жизни и раунды сбросятся. Реестр и составы колод сохранятся.','Restart the shared match on all devices? Scores, lives and rounds will reset. The catalog and deck lists will be kept.')))send({type:'new-game'});});
+  $('#new-game').addEventListener('click',()=>{if(confirm(t("Restart the shared match on all devices? Scores, lives and rounds will reset. The catalog and deck lists will be kept.")))send({type:'new-game'});});
   $('[data-action="clear-board"]').onclick=()=>{
-    if(confirm(t('Очистить игровое поле на всех устройствах?','Clear the board on all devices?')))send({type:'clear-board'});
+    if(confirm(t("Clear the board on all devices?")))send({type:'clear-board'});
   };
   const dialog=$("#library-dialog"); $("#open-library").addEventListener("click",()=>{dialog.showModal();renderLibrary();}); $(".close-dialog").addEventListener("click",()=>dialog.close());
-  $("#import-catalog").addEventListener("click",async()=>{const button=$("#import-catalog"),status=$("#registry-status");button.disabled=true;status.textContent=t("Загружаю и разбираю общую базу…","Importing the shared catalog…");try{const response=await fetch("/api/registry/duskworld",{method:"POST"});const data=await response.json();if(!response.ok)throw new Error((globalThis.GwentLocale?.serverError?.(data.error) ?? data.error)||t("Не удалось импортировать реестр","Could not import the catalog"));await act({type:'registry',cards:data.cards});status.textContent=t(`Импортировано ${data.cards.length} карт в общий реестр.`,`Imported ${data.cards.length} cards into the shared catalog.`);}catch(error){status.textContent=t("Импорт недоступен. Откройте приложение через node server.js и проверьте соединение.","Catalog import is unavailable. Check the server connection.");}finally{button.disabled=false;}});
+  $("#import-catalog").addEventListener("click",async()=>{const button=$("#import-catalog"),status=$("#registry-status");button.disabled=true;status.textContent=t("Importing the shared catalog…");try{const response=await fetch("/api/registry/duskworld",{method:"POST"});const data=await response.json();if(!response.ok)throw new Error((globalThis.GwentLocale?.serverError?.(data.error) ?? data.error)||t("Could not import the catalog"));await act({type:'registry',cards:data.cards});status.textContent=t("Imported {length} cards into the shared catalog.", {length: data.cards.length});}catch(error){status.textContent=t("Catalog import is unavailable. Check the server connection.");}finally{button.disabled=false;}});
   $("#library-search").addEventListener("input",renderLibrary);
   $("#export-button").addEventListener("click",()=>{const data={registry:allCards(),decks:state.decks};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="gwent-russian-card-registry.json";link.click();URL.revokeObjectURL(link.href);});
   const manualControls=$('#manual-controls'),phoneButton=$('#game-connect-phone'),prefs=globalThis.GwentPreferences;
@@ -282,8 +282,8 @@
     const hasMatch=!!sessionClient?.document?.state;
     const status=$('#saved-status');
     status.dataset.connection=online?'online':'offline';
-    status.textContent=!online?t('Нет связи с сервером · счёт сохранён','Offline · score saved')
-      :hasMatch?t('Счёт синхронизирован','Score synced'):t('Нет активной партии','No active match');
+    status.textContent=!online?t("Offline · score saved")
+      :hasMatch?t("Score synced"):t("No active match");
   }});
   sessionClient=connect();
   window.addEventListener('pagehide',()=>sessionClient.stop());

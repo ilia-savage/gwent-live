@@ -7,7 +7,6 @@ import sqlite3
 import subprocess
 import threading
 import time
-from backend.card_ids import migrate_ids
 
 
 class GameStore:
@@ -24,13 +23,6 @@ class GameStore:
         self.catalog_provider=None
         row=self.db.execute('SELECT revision,document FROM game WHERE id=1').fetchone()
         self.document={'revision':row[0],**json.loads(row[1])} if row else {'revision':0,'state':None,'view':None}
-        migrated = migrate_ids(self.document)
-        if migrated != self.document:
-            migrated['revision'] += 1
-            with self.db:
-                self.db.execute('UPDATE game SET revision=?,document=? WHERE id=1',
-                                (migrated['revision'],json.dumps({k:v for k,v in migrated.items() if k!='revision'},ensure_ascii=False)))
-            self.document = migrated
 
     def engine(self,state,action):
         if self.worker is None or self.worker.poll() is not None:
@@ -68,7 +60,6 @@ class GameStore:
             return dict(self.document)
 
     def act(self,command_id,action):
-        action = migrate_ids(action)
         if not isinstance(command_id,str) or not 8<=len(command_id)<=120:raise ValueError('Invalid command ID')
         if not isinstance(action,dict):raise ValueError('Missing action')
         with self.condition:

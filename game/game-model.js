@@ -3,18 +3,16 @@
 function gameError(message){
   return new Error(globalThis.GwentLocale?.serverError?.(message) ?? message);
 }
-const ids=typeof module!=='undefined'?require('./card-ids'):globalThis.GwentCardIds;
 const BOVINE_ID='bovine-defense-force-neutral';
 const HEMDALL_ID='hemdall-skellige';
 const retailSummon=card=>card.registryId==='retail-2025-cow'?BOVINE_ID:card.registryId==='retail-2025-kambi'?HEMDALL_ID:null;
-const prepare=ids.migrate;
-let catalog=prepare(sourceCatalog);
+let catalog=sourceCatalog;
 const sides=['top','bottom'];
 const ROWS={melee:{name:'Close combat row',weather:'frost'},ranged:{name:'Ranged row',weather:'fog'},siege:{name:'Siege row',weather:'rain'}};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
 const blank=()=>({gameId:uid(),round:1,phase:'playing',startingPlayer:null,players:{top:{name:'Top player',rounds:0,leader:'',deck:10,discard:0,lives:2,passed:false},bottom:{name:'Bottom player',rounds:0,leader:'',deck:10,discard:0,lives:2,passed:false}},cards:[],graveyard:{top:[],bottom:[]},graveyardComplete:true,weather:[],horns:{top:{melee:false,ranged:false,siege:false},bottom:{melee:false,ranged:false,siege:false}},cameraSlots:{},registry:[],decks:{top:{},bottom:{}},abilityLog:[],leaderHorns:{},roundHistory:[]});
-function normalize(value){const state={...blank(),...ids.migrate(clone(value||{}))};for(const p of sides){state.players[p]={...blank().players[p],...state.players?.[p]};state.players[p].leader=ids.leaderName(state.players[p].leader,state.matchCatalog||catalog);state.players[p].name=String(state.players[p].name||p).slice(0,60);state.players[p].lives=Math.max(0,Math.min(2,Number(state.players[p].lives)??2));state.horns[p]||=blank().horns[p];state.decks[p]||={};}for(const key of ['cards','weather','registry','abilityLog','roundHistory'])if(!Array.isArray(state[key]))throw gameError('Invalid state: '+key);if(state.cards.length>200||state.abilityLog.length>200||state.registry.length>500)throw gameError('State too large');state.cameraSlots||={};for(const card of [...state.cards,...Object.values(state.cameraSlots).flat()])delete card.decoyCovered;state.leaderHorns||={};if(!value?.graveyard)state.graveyardComplete=false;return state;}
+function normalize(value){const state={...blank(),...clone(value||{})};for(const p of sides){state.players[p]={...blank().players[p],...state.players?.[p]};state.players[p].name=String(state.players[p].name||p).slice(0,60);state.players[p].lives=Math.max(0,Math.min(2,Number(state.players[p].lives)??2));state.horns[p]||=blank().horns[p];state.decks[p]||={};}for(const key of ['cards','weather','registry','abilityLog','roundHistory'])if(!Array.isArray(state[key]))throw gameError('Invalid state: '+key);if(state.cards.length>200||state.abilityLog.length>200||state.registry.length>500)throw gameError('State too large');state.cameraSlots||={};state.leaderHorns||={};if(!value?.graveyard)state.graveyardComplete=false;return state;}
 function create(initial){let state=normalize(initial),pending=[];const render=()=>{};const allCards=()=>state.matchCatalog||catalog;
   if(!initial?.graveyard){state.graveyard={top:[],bottom:[]};state.graveyardComplete=false;}
   for(const p of sides)if(!Array.isArray(state.graveyard[p])||state.graveyard[p].length>200)throw gameError('Invalid discard pile');
@@ -28,7 +26,7 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
     const departures=[];
     for(const c of removed){const i=remaining.findIndex(n=>n.player===c.player&&samePrint(n,c));if(i>=0)remaining.splice(i,1);else departures.push(c);}
     // The camera can confirm the replacement before it confirms the discard.
-    const savedEarly=state.earlySummons||state.earlyBovines;
+    const savedEarly=state.earlySummons;
     const earlySummons=new Set(Array.isArray(savedEarly)?savedEarly:[]);
     for(const p of sides){
       const countDecoys=cards=>cards.filter(c=>c.player===p&&GwentRules.isDecoy(c)).length;
@@ -51,18 +49,16 @@ function create(initial){let state=normalize(initial),pending=[];const render=()
       }
     }
     if(earlySummons.size||savedEarly)state.earlySummons=state.cards.filter(card=>earlySummons.has(card.id)).map(card=>card.id);
-    delete state.earlyBovines;
     for(const c of remaining.filter(unit)){const pile=state.graveyard[c.player];const i=pile.findIndex(old=>samePrint(old,c));if(i>=0)pile.splice(i,1);}
   }
   function randomUnits(cards,count){const pool=[...cards],chosen=[];while(pool.length&&chosen.length<count)chosen.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);return chosen;}
   function selectionText(cards){return cards.map(c=>c.name+' — '+c.power+' strength, '+ROWS[c.row]?.name.toLowerCase()).join('; ');}
   // Placement belongs to the match, not the camera slot's lifetime or round.
-  // Seed older saves before their first update so existing leaders stay silent.
-  if(!state.leaderPlacements){state.leaderPlacements={};for(const card of [...Object.values(state.cameraSlots).flat(),...(state.soundEvents||[]).filter(e=>e.kind==='leader-place')])if(card.type==='leader'||card.kind==='leader-place')state.leaderPlacements[card.player]=true;}
+  state.leaderPlacements||={};
   function cameraSpecials(){return Object.values(state.cameraSlots).flat();}
   function activeWeather(){const physical=cameraSpecials().filter(c=>!(state.ignoredWeather||[]).includes(c.id)).flatMap(c=>GwentRules.weatherFor(c));return physical.includes('clear')?[]:[...new Set([...state.weather,...physical])];}
   function clearWeatherEffect(){state.weather=[];state.ignoredWeather=cameraSpecials().filter(c=>c.type==='weather').map(c=>c.id);}
-  function leaderFor(player){const name=state.players[player].leader;if(!name)return undefined;const card=allCards().find(c=>c.type==='leader'&&c.name===name);return card?.faction==='Special'&&card.id?.startsWith('francesca-findabair-')?{...card,faction:'Scoia’tael'}:card;}
+  function leaderFor(player){const name=state.players[player].leader;if(!name)return undefined;const card=allCards().find(c=>c.type==='leader'&&c.name===name);return card;}
   function leaderEnabled(player){
     const other=player==='top'?'bottom':'top';
     const effect=GwentRules.leaderEffect(leaderFor(other));
@@ -261,7 +257,7 @@ function arrival(card){
     if(!deferRender)render();
     return true;
   }
-  function observeLeaderBack(player,faction,deferRender=false){if(!['top','bottom'].includes(player))return false;const card=leaderFor(player);if(!card||card.faction!==ids.faction(faction)||state.players[player].leaderUsed||!leaderEnabled(player))return false;return activateLeader(player,deferRender);}
+  function observeLeaderBack(player,faction,deferRender=false){if(!['top','bottom'].includes(player))return false;const card=leaderFor(player);if(!card||card.faction!==faction||state.players[player].leaderUsed||!leaderEnabled(player))return false;return activateLeader(player,deferRender);}
 
 function playerScore(player){return Object.keys(ROWS).reduce((sum,row)=>sum+rowCards(player,row).reduce((s,c)=>s+effectFor(c,row,rowCards(player,row)),0),0);}
 function faction(p){return state.players[p].faction||leaderFor(p)?.faction||'';}
@@ -284,7 +280,7 @@ function prepareRoundCarry(){
 function settle(){if(state.phase!=='playing')return;if(state.abilityLog.some(e=>!e.done&&e.targets?.some(id=>state.cards.some(c=>c.id===id))))throw gameError('Remove the indicated Scorch targets and confirm first');const scores={top:playerScore('top'),bottom:playerScore('bottom')};let winner=scores.top>scores.bottom?'top':scores.bottom>scores.top?'bottom':null;if(!winner&&(faction('top')==='Nilfgaard')!==(faction('bottom')==='Nilfgaard'))winner=faction('top')==='Nilfgaard'?'top':'bottom';for(const p of sides){state.players[p].passed=true;if(p!==winner)state.players[p].lives=Math.max(0,state.players[p].lives-1);else state.players[p].rounds++;}const dead=sides.filter(p=>state.players[p].lives<=0);state.phase=dead.length?'match-ended':'round-ended';state.result={round:state.round,scores,winner,matchWinner:dead.length===1?(dead[0]==='top'?'bottom':'top'):null};state.roundHistory.push(clone(state.result));sound('round');if(state.phase==='round-ended')prepareRoundCarry();}
 function requireSide(p){if(!sides.includes(p))throw gameError('Unknown player');return p;}
 function action(a){
- a=ids.migrate(a);
+ a=clone(a);
  const before=[...state.cards];
  const opening=state.round===1&&state.phase==='playing'&&!hasPlayedOpeningTurn();
  actionBody(a);
@@ -293,7 +289,7 @@ function action(a){
  if(state.round===1&&!state.firstTurnStarted&&hasPlayedOpeningTurn())state.firstTurnStarted=true;
 }
 function actionBody(a){if(!a||typeof a.type!=='string')throw gameError('Missing action');
- if(a.type==='pin-catalog'){if(!state.matchCatalog&&Array.isArray(a.cards))state.matchCatalog=prepare(a.cards);return;}
+ if(a.type==='pin-catalog'){if(!state.matchCatalog&&Array.isArray(a.cards))state.matchCatalog=clone(a.cards);return;}
  if(a.type==='restore-card-counting')return;
  if(a.type==='prepare-round-carry'){if(state.phase==='round-ended')prepareRoundCarry();return;}
  if(a.type==='new-game'){const previous=state;state=blank();state.leaderPlacements={};state.registry=previous.registry;state.decks=previous.decks;for(const p of sides){state.players[p].name=previous.players[p].name;state.players[p].faction=previous.players[p].faction||'';}state.startingPlayer=Math.random()<.5?'top':'bottom';return;}
@@ -310,7 +306,6 @@ function actionBody(a){if(!a||typeof a.type!=='string')throw gameError('Missing 
     ...cameraSpecials().filter(c=>retailSummon(c)&&(state.suppressedCamera||[]).includes(c.id)).map(c=>c.id)]);
   state.round++;state.phase='playing';state.cards=kept;state.cameraSlots=Object.fromEntries(Object.entries(state.cameraSlots).map(([zone,cards])=>[zone,cards.filter(c=>kept.some(k=>k.id===c.id)||retiredSummoners.has(c.id))]).filter(([,cards])=>cards.length));state.weather=[];state.horns=blank().horns;state.leaderHorns={};state.ignoredWeather=[];state.suppressedCamera=[...retiredSummoners];
   delete state.earlySummons;
-  delete state.earlyBovines;
   for(const card of [...kept])if(isAvenger(card))turnCow(card);
   for(const card of discarded){const targetId=retailSummon(card);if(targetId)summonFromDiscard(card.player,targetId);}
   for(const card of state.cards)if(monsterChoices[card.player]?.some(c=>c.id===card.id)&&card.source!=='camera'){card.source='virtual';delete card.zoneId;}
@@ -319,7 +314,7 @@ function actionBody(a){if(!a||typeof a.type!=='string')throw gameError('Missing 
   }state.result=null;return;
  }
  if(a.type==='ack'){const event=state.abilityLog.find(e=>e.id===a.id);if(event&&!event.done){if(event.targets?.length){const cows=state.cards.filter(c=>event.targets.includes(c.id)&&isAvenger(c)),ids=new Set(event.targets.filter(id=>!cows.some(c=>c.id===id)));for(const card of state.cards)if(ids.has(card.id))archiveBear(card);state.cards=state.cards.filter(c=>!ids.has(c.id));state.suppressedCamera=[...new Set([...(state.suppressedCamera||[]),...ids])];for(const card of cows)turnCow(card);}event.done=true;}return;}
- if(a.type==='player'){requireSide(a.player);if(!['name','leader','faction'].includes(a.key))throw gameError('Unknown field');const value=String(a.value||'').slice(0,160);state.players[a.player][a.key]=a.key==='faction'?ids.faction(value):a.key==='leader'?ids.leaderName(value,allCards()):value;return;}
+ if(a.type==='player'){requireSide(a.player);if(!['name','leader','faction'].includes(a.key))throw gameError('Unknown field');const value=String(a.value||'').slice(0,160);state.players[a.player][a.key]=value;return;}
  if(a.type==='counter'){requireSide(a.player);if(!['deck','discard'].includes(a.key))throw gameError('Unknown counter');state.players[a.player][a.key]=Math.max(0,Math.min(999,state.players[a.player][a.key]+Number(a.delta||0)));return;}
  if(a.type==='deck'){requireSide(a.player);if(!catalog.some(c=>c.id===a.cardId))throw gameError('Card not found');const deck=state.decks[a.player];deck[a.cardId]=Math.max(0,Math.min(99,(deck[a.cardId]||0)+Number(a.delta||0)));if(!deck[a.cardId])delete deck[a.cardId];return;}
  if(a.type==='registry'){if(!Array.isArray(a.cards)||a.cards.length>500)throw gameError('Invalid catalog');state.registry=a.cards;return;}
@@ -347,5 +342,5 @@ function view(){const scores={top:playerScore('top'),bottom:playerScore('bottom'
 return {action,state:()=>state,view,score:playerScore,optionsFor,activeWeather,leaderEnabled};}
 function reduce(state,action){const game=create(state);game.action(action);return game.state();}
 function view(state){return create(state).view();}
-return {blank,normalize,create,reduce,view,catalog:()=>catalog,setCatalog:cards=>{catalog=prepare(cards);}};
+return {blank,normalize,create,reduce,view,catalog:()=>catalog,setCatalog:cards=>{catalog=cards;}};
 });

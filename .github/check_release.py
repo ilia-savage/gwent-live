@@ -14,7 +14,7 @@ DESKTOP = Path("desktop")
 PACKAGE = json.loads((DESKTOP / "package.json").read_bytes())
 VERSION = PACKAGE["version"]
 INSTALLER = f"Gwent-Live-{VERSION}-Windows-x64.exe"
-DATA = {"data/legacy-ru.json", "data/recognition-registry.json"}
+DATA = {"data/recognition-registry.json"}
 ASSETS = set(json.loads(Path("web/assets.json").read_bytes()).values())
 PRIVATE = re.compile(
     r"(^|/)(sounds|media|bundled-packs|reference-photos|reference-images|certificates|"
@@ -59,6 +59,7 @@ def check_source():
                 "web/assets.json", "web/favicon.png", "web/companion-icon.svg", "web/manifest.webmanifest",
                 "desktop/package.json", "desktop/package-lock.json", "desktop/icon.ico",
                 "desktop/Build-Backend.ps1", "desktop/installer.nsh",
+                "desktop/locales/ru.js", "desktop/locales/ru.nsh", "web/locales/ru.webmanifest",
             } or re.fullmatch(r"backend/\w+\.py|game/[\w-]+\.js|web/[\w/-]+\.(js|css|html)|desktop/[\w-]+\.(cjs|js|html)", name),
                     f"Unexpected build input: {name}")
     require(ASSETS <= tracked and all(n.startswith(("game/", "web/")) for n in ASSETS),

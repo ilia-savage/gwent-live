@@ -39,27 +39,27 @@
     return result;
   }
   const specs=[
-    {id:'retail-2025',name:{en:'Gwent: The Legendary Card Game (2025)',ru:'Gwent: The Legendary Card Game (2025)'},geometry:'paper',aspect:591/438,markers:false,storageKey:'mat:retail-2025',referenceProfile:'en',accent:'#718366'},
+    {id:'retail-2025',name:'Gwent: The Legendary Card Game (2025)',geometry:'paper',aspect:591/438,markers:false,storageKey:'mat:retail-2025',referenceProfile:'en',accent:'#718366'},
   ];
   const products=[
-    ['wood','Original Wood','Оригинальное дерево','gwent-playmat-original-wood','#9d7348'],
-    ['geralt','Geralt','Геральт','gwent-geralt-playmat-1p','#c47a35'],
-    ['ciri','Ciri','Цири','gwent-ciri-playmat-1p','#459e9a'],
-    ['northern-realms','Northern Realms','Королевства Севера','gwent-playmat-northern-realms','#587fa7'],
-    ['nilfgaard','Nilfgaard','Нильфгаард','gwent-playmat-nilfgaard','#b29849'],
-    ['monsters','Monsters','Чудовища','gwent-playmat-skellige','#a75352'],
-    ['scoiatael',"Scoia’tael",'Скоя’таэли','gwent-playmat-scoaitael','#5b9668'],
-    ['skellige','Skellige','Скеллиге','gwent-playmat-monsters','#8d72aa']
+    ['wood','Original Wood','gwent-playmat-original-wood','#9d7348'],
+    ['geralt','Geralt','gwent-geralt-playmat-1p','#c47a35'],
+    ['ciri','Ciri','gwent-ciri-playmat-1p','#459e9a'],
+    ['northern-realms','Northern Realms','gwent-playmat-northern-realms','#587fa7'],
+    ['nilfgaard','Nilfgaard','gwent-playmat-nilfgaard','#b29849'],
+    ['monsters','Monsters','gwent-playmat-skellige','#a75352'],
+    ['scoiatael',"Scoia’tael",'gwent-playmat-scoaitael','#5b9668'],
+    ['skellige','Skellige','gwent-playmat-monsters','#8d72aa']
   ];
-  for(const [key,en,ru,slug,accent] of products)specs.push({id:'nlg-'+key,choice:'nlg-paired',name:{en:'No Loading Games · '+en+' (2 × 1P)',ru:'No Loading Games · '+ru+' (2 × 1P)'},geometry:'paired',aspect:73/58,markers:false,storageKey:'mat:nlg-'+key,referenceProfile:'en',accent,source:'https://www.noloadinggames.com/products/'+slug});
-  specs.push({id:'nlg-paired',name:{en:'No Loading Games · two 1P mats',ru:'No Loading Games · два мата 1P'},geometry:'paired',aspect:73/58,markers:false,storageKey:'mat:nlg-paired',referenceProfile:'en',accent:'#9d7348'});
-  specs.push({id:'classic',name:{en:'Russian Unofficial Layout',ru:'Русский неофициальный мат'},geometry:'classic',aspect:480/680,markers:true,storageKey:'mat',referenceProfile:'ru',accent:'#a84b45'});
-  specs.push({id:'manual',name:{en:'Other board · vertical layout',ru:'Другое поле · вертикальная разметка'},geometry:'manual',aspect:480/680,markers:false,storageKey:'mat:manual',referenceProfile:null,accent:'#887762',templateOf:'classic'});
-  specs.push({id:'manual-retail',name:{en:'Other board · shared weather',ru:'Другое поле · общая погода'},geometry:'paper',aspect:591/438,markers:false,storageKey:'mat:manual-retail',referenceProfile:null,accent:'#718366',templateOf:'retail-2025'});
-  specs.push({id:'manual-paired',name:{en:'Other board · opposing halves',ru:'Другое поле · встречные половины'},geometry:'paired',aspect:73/58,markers:false,storageKey:'mat:manual-paired',referenceProfile:null,accent:'#9d7348',templateOf:'nlg-paired'});
+  for(const [key,en,slug,accent] of products)specs.push({id:'nlg-'+key,choice:'nlg-paired',name:'No Loading Games · '+en+' (2 × 1P)',geometry:'paired',aspect:73/58,markers:false,storageKey:'mat:nlg-'+key,referenceProfile:'en',accent,source:'https://www.noloadinggames.com/products/'+slug});
+  specs.push({id:'nlg-paired',name:'No Loading Games · two 1P mats',geometry:'paired',aspect:73/58,markers:false,storageKey:'mat:nlg-paired',referenceProfile:'en',accent:'#9d7348'});
+  specs.push({id:'classic',name:'Russian Unofficial Layout',geometry:'classic',aspect:480/680,markers:true,storageKey:'mat',referenceProfile:'ru',accent:'#a84b45'});
+  specs.push({id:'manual',name:'Other board · vertical layout',geometry:'manual',aspect:480/680,markers:false,storageKey:'mat:manual',referenceProfile:null,accent:'#887762',templateOf:'classic'});
+  specs.push({id:'manual-retail',name:'Other board · shared weather',geometry:'paper',aspect:591/438,markers:false,storageKey:'mat:manual-retail',referenceProfile:null,accent:'#718366',templateOf:'retail-2025'});
+  specs.push({id:'manual-paired',name:'Other board · opposing halves',geometry:'paired',aspect:73/58,markers:false,storageKey:'mat:manual-paired',referenceProfile:null,accent:'#9d7348',templateOf:'nlg-paired'});
   const byId=new Map(specs.map(spec=>[spec.id,spec]));
   function get(id){return {...(byId.get(id)||byId.get('classic'))};}
-  // Keep a legacy mat's exact calibration identity under the shared display name.
+  // Keep a paired mat's exact calibration identity under the shared display name.
   function list(selected){
     const active=byId.get(selected);
     return specs.filter(spec=>!spec.choice).map(spec=>

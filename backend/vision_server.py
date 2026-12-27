@@ -15,7 +15,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from http.cookies import CookieError, SimpleCookie
 from urllib.parse import urlsplit, unquote, parse_qs
 from backend.game_store import GameStore
-from backend.card_ids import BASE_CARDS, LEGACY, canonical_faction, canonical_id, migrate_ids
+
 from backend.registry_store import RegistryStore, Conflict, ReferencePackError, REFERENCE_PACK_LIMIT, CATALOG_PACK_LIMIT, LEADER_BACK_FACTIONS
 from backend.mat_calibration import orient_mat
 from backend.leader_back_recognition import LeaderBackTemplates
@@ -29,15 +29,8 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-CARDS = list(BASE_CARDS.values())
-CARD_BY_ID = BASE_CARDS
-# Share the same alias table and translations with the browser and Node.
-CARD_DATA = ('globalThis.GwentCardData=' + json.dumps({
-    'aliases': LEGACY['aliases'], 'factions': LEGACY['factions'],
-    'ru': {key: {k: v for k, v in card.items() if k != 'images'}
-           for key, card in LEGACY['cards'].items()},
-    'en': {c['id']: {'name': c['name'], 'description': c['description']} for c in CARDS}
-}, ensure_ascii=False) + ';\n').encode('utf-8')
+CARDS = json.loads((ROOT / 'data/recognition-registry.json').read_text(encoding='utf-8'))
+CARD_BY_ID = {card['id']: card for card in CARDS}
 LOCK = threading.Lock()
 PACK_UPLOAD = threading.Lock()
 
@@ -45,8 +38,8 @@ PACK_UPLOAD = threading.Lock()
 def recognition_cards(cards, entries=None, media_root=None):
     """User scans replace recognition artwork only, never catalogue covers/rules."""
     manifest = ROOT / 'data/user-references.json'
-    cards = migrate_ids(cards)
-    entries = migrate_ids(entries if entries is not None else (json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else []))
+    if entries is None:
+        entries = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else []
     known=set(CARD_BY_ID)|{c['id'] for c in cards}
     custom = {}
     for entry in entries:
@@ -63,13 +56,13 @@ def recognition_cards(cards, entries=None, media_root=None):
 
 def recognition_backs():
     manifest=ROOT/'data/card-backs.json'
-    backs=migrate_ids(json.loads(manifest.read_text(encoding='utf-8'))) if manifest.exists() else []
+    backs=json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else []
     allowed_directory = (ROOT/'data/recognition-backs').resolve()
     definitions = {key: {'id':key, 'type':'leader-back', 'faction':faction, 'images':[]}
                    for key, faction in LEADER_BACK_FACTIONS.items()}
     for back in backs:
         key = back['id']
-        if back.get('type')!='leader-back' or key not in definitions or canonical_faction(back.get('faction'))!=LEADER_BACK_FACTIONS[key]:
+        if back.get('type')!='leader-back' or key not in definitions or back.get('faction')!=LEADER_BACK_FACTIONS[key]:
             raise ValueError('Invalid back reference')
         for filename in back['images']:
             path=(ROOT/filename).resolve()
@@ -91,23 +84,17 @@ def recognition_scope(cards,state):
         name = player.get('leader')
         leader = next((card for card in catalog if card.get('type') == 'leader'
                        and card.get('name') == name), {})
-        if name and not leader:
-            leader = next((card for card in catalog if card.get('type') == 'leader'
-                           and LEGACY['cards'].get(card.get('id'), {}).get('name') == name), {})
-        faction = canonical_faction(player.get('faction') or leader.get('faction'))
-        if faction == 'Special' and canonical_id(leader.get('id', '')).startswith('francesca-findabair-'):
-            faction = 'Scoia’tael'
+        faction = player.get('faction') or leader.get('faction')
         if faction not in FACTIONS:return None
         factions.add(faction)
     # Unknown/custom factions and every service/leader card stay available.
-    ids={c['id'] for c in cards if c.get('type')!='unit' or canonical_faction(c.get('faction')) not in FACTIONS or canonical_faction(c.get('faction')) in factions}
+    ids={c['id'] for c in cards if c.get('type')!='unit' or c.get('faction') not in FACTIONS or c.get('faction') in factions}
     for card in state.get('cards',[]):
         ids.update(v for v in (card.get('registryId'),card.get('formRegistryId')) if v)
     return {'cardIds':ids,'factions':sorted(factions)}
 
 class Recognizer:
     def __init__(self, cards, entries=None, media_root=None, *, artwork=None, profile='all'):
-        cards = migrate_ids(cards)
         self.sift = cv2.SIFT_create(nfeatures=700, contrastThreshold=.025)
         self.refs = []
         reference_features = ReferenceFeatures(media_root)
@@ -779,8 +766,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         body = target.read_bytes()
-        if route == 'card-ids.js':
-            body = CARD_DATA + body
         self.send_response(200)
         self.send_header('Content-Type', 'application/manifest+json' if route=='manifest.webmanifest' else mimetypes.guess_type(route)[0] or 'application/octet-stream')
         self.send_header('Content-Length', str(len(body)))
@@ -788,7 +773,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         try:
             self.wfile.write(body)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
 
     def do_POST(self):

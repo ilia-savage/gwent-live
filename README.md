@@ -98,7 +98,7 @@ npm ci
 npm run package:windows
 ```
 
-The unsigned NSIS installer appears in `desktop/dist/`. To run the desktop app without installing it, use `npm start` from `desktop/` after building the backend and running `npm ci`. The desktop app uses the existing Gwent Tabletop Companion profile if one is present.
+The unsigned NSIS installer appears in `desktop/dist/`. To run the desktop app without installing it, use `npm start` from `desktop/` after building the backend and running `npm ci`. The desktop app stores its profile in `%APPDATA%\Gwent Live`.
 
 ### Publish a Windows release
 
@@ -129,16 +129,26 @@ docker run --rm -p 127.0.0.1:4176:4176 -v gwent-state:/state gwent-live
 
 The default image uses CPU matching. For a compatible NVIDIA Linux host, build with `--build-arg GPU=1` and run with `--gpus all`. The named volume keeps your match and media between runs.
 
+## Localization
+
+English is the default interface and the fallback for missing translations. The interface language, recognition profile, and voice language are independent.
+
+- Browser pages use English text with `data-i18n` or `data-i18n-aria-label`, `data-i18n-placeholder`, `data-i18n-title`, and `data-i18n-alt`. Scripts use `GwentLocale.text('Step {step} of 3', {step})`. Keep placeholders intact. For different translations of the same phrase, use a context such as `data-i18n="cards"` or `text('Muster', {}, 'cards')` and the key `cards|Muster`.
+- `web/locales/ru.js` contains messages, factions, and errors. `web/locales/cards-ru.js` maps English card IDs to display labels. `web/locales/ru.webmanifest` provides localized install text.
+- To add a browser language, copy those resources under a new language code, register the paths in `web/assets.json` and load the scripts before `locale.js` on the relevant pages. The language selector reads the registered languages. Include new files in the offline cache, phone gateway allowlist, and release checks.
+- Desktop messages and installer prompts live in `desktop/locales/`. Register additional desktop languages in `desktop/locale.js`, the desktop pages and pairing script, `desktop/package.json`, and `desktop/installer.nsh`.
+
+Use current card IDs in media packs and saves. This version does not convert older IDs or infer card effects from translated descriptions.
+
 ## Source layout
 
-Run `node .github/check_catalog.cjs` after editing the catalog to check legacy saves, aliases, and card effects.
+Run `node .github/check_catalog.cjs` after editing the catalog to check translations, current card IDs, and card effects.
 
 
 - `backend/` contains the HTTP server, storage and recognition code.
-- `game/` contains the shared match model, rules, card ID migrations and Node worker.
+- `game/` contains the shared match model, rules, and Node worker.
 - `web/` contains browser pages, styles and scripts. `assets.json` maps public filenames to source paths. The server generates `/catalog-full.js` from the active card catalog.
 - `data/recognition-registry.json` is the English source of truth for cards. Keep IDs stable when editing labels. Set `weather` for weather cards and `scorchRow` for row-specific Scorch effects.
-- `data/legacy-ru.json` holds Russian display text, old image paths, and ID and faction mappings for existing saves and media packs. The server supplies these mappings to the browser through `/card-ids.js`. The Node worker reads the same file directly. `game/legacy-ru.js` handles older custom cards with rules encoded in free text.
 - `desktop/` contains the Electron launcher, phone pairing and Windows build files.
 
 The source is licensed under the [MIT License](LICENSE). No private reference photos, artwork or voice recordings are distributed here.

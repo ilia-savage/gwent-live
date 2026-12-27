@@ -35,5 +35,4 @@ build/
 /media/
 /data/*
 !/data/recognition-registry.json
-!/data/legacy-ru.json
 **/reference-feature-cache/

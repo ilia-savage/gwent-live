@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#190a09" />
-    <title data-en="Camera · Gwent Live">Камера — Gwent Live</title>
+    <title data-i18n>Camera · Gwent Live</title>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./calibration.css" />
     <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png" />
@@ -21,125 +21,125 @@
   <body data-page="camera">
     <main class="app-shell camera-shell">
       <header class="topbar">
-        <div class="brand"><img class="brand-mark brand-logo" src="./favicon.png" alt="" width="48" height="48"><div><p class="eyebrow" data-en="Gwent Live">Gwent Live</p><h1 data-en="Board camera">Камера мата</h1></div></div>
+        <div class="brand"><img class="brand-mark brand-logo" src="./favicon.png" alt="" width="48" height="48"><div><p class="eyebrow" data-i18n>Gwent Live</p><h1 data-i18n>Board camera</h1></div></div>
         <div class="match-status">
-          <button id="tracking-sound" class="button button-quiet audio-toggle" type="button" aria-pressed="true" data-en="Board alert on">Сигнал мата включён</button>
-          <a class="button button-quiet paired-settings" href="./settings.html?from=camera" data-en="Settings">Настройки</a>
+          <button id="tracking-sound" class="button button-quiet audio-toggle" type="button" aria-pressed="true" data-i18n>Board alert on</button>
+          <a class="button button-quiet paired-settings" href="./settings.html?from=camera" data-i18n>Settings</a>
         </div>
       </header>
       <small id="sound-status" class="audio-status" role="status" hidden></small>
       <section class="calibration parchment" aria-labelledby="calibration-heading" data-setup-step="camera">
-        <div class="setup-focus-bar"><details class="setup-focus-instructions"><summary aria-label="Помощь" data-en-label="Help" title="Помощь" data-en-title="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2-2.5 3.7M12 17h.01"/></svg><span data-en="Help">Помощь</span></summary><div class="camera-help-content camera-popover"><div class="camera-panel-heading"><strong data-en="Setup help">Помощь по настройке</strong><button class="camera-panel-close" type="button" data-close-details aria-label="Закрыть панель" data-en-label="Close panel">×</button></div><p id="setup-focus-help"></p></div></details><button id="setup-focus-toggle" class="button button-quiet camera-focus-toggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="focus-minimize" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/><path class="focus-expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span id="setup-focus-label" data-en="Minimize setup">Свернуть настройку</span></button></div>
-        <h2 id="calibration-heading" data-en="Camera and board setup">Камера и калибровка мата</h2>
+        <div class="setup-focus-bar"><details class="setup-focus-instructions"><summary aria-label="Help" data-i18n-aria-label title="Help" data-i18n-title><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2-2.5 3.7M12 17h.01"/></svg><span data-i18n>Help</span></summary><div class="camera-help-content camera-popover"><div class="camera-panel-heading"><strong data-i18n>Setup help</strong><button class="camera-panel-close" type="button" data-close-details aria-label="Close panel" data-i18n-aria-label>×</button></div><p id="setup-focus-help"></p></div></details><button id="setup-focus-toggle" class="button button-quiet camera-focus-toggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="focus-minimize" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/><path class="focus-expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span id="setup-focus-label" data-i18n>Minimize setup</span></button></div>
+        <h2 id="calibration-heading" data-i18n>Camera and board setup</h2>
 
-        <div id="tracking-alert" class="tracking-alert" role="alert" hidden><strong data-en="Board lost · recognition stopped">Поле потеряно — распознавание остановлено</strong><p data-en="Secure your phone. Load the last setup if the camera and board are unchanged, or set up again. The score is saved.">Закрепите телефон. Если камера и поле не менялись, загрузите последнюю настройку. Иначе настройте поле заново. Счёт сохранён.</p><button id="tracking-recalibrate" class="button" type="button" data-en="Set up board again">Настроить поле заново</button></div>
-        <nav id="setup-steps" class="setup-steps" aria-label="Этапы настройки" data-en-label="Setup steps">
-          <button type="button" data-step="camera" aria-label="1. Камера" data-en-label="1. Camera"><span class="setup-step-index" aria-hidden="true">1</span><span class="setup-step-name" data-en="Camera">Камера</span></button>
-          <button type="button" data-step="corners" aria-label="2. Углы" data-en-label="2. Corners"><span class="setup-step-index" aria-hidden="true">2</span><span class="setup-step-name" data-en="Corners">Углы</span></button>
-          <button type="button" data-step="zones" aria-label="3. Зоны" data-en-label="3. Zones"><span class="setup-step-index" aria-hidden="true">3</span><span class="setup-step-name" data-en="Zones">Зоны</span></button>
-          <button type="button" data-step="baseline" aria-label="4. Пустое поле" data-en-label="4. Empty board"><span class="setup-step-index" aria-hidden="true">4</span><span class="setup-step-name" data-en="Empty board">Пустое поле</span></button>
+        <div id="tracking-alert" class="tracking-alert" role="alert" hidden><strong data-i18n>Board lost · recognition stopped</strong><p data-i18n>Secure your phone. Load the last setup if the camera and board are unchanged, or set up again. The score is saved.</p><button id="tracking-recalibrate" class="button" type="button" data-i18n>Set up board again</button></div>
+        <nav id="setup-steps" class="setup-steps" aria-label="Setup steps" data-i18n-aria-label>
+          <button type="button" data-step="camera" aria-label="1. Camera" data-i18n-aria-label><span class="setup-step-index" aria-hidden="true">1</span><span class="setup-step-name" data-i18n>Camera</span></button>
+          <button type="button" data-step="corners" aria-label="2. Corners" data-i18n-aria-label><span class="setup-step-index" aria-hidden="true">2</span><span class="setup-step-name" data-i18n>Corners</span></button>
+          <button type="button" data-step="zones" aria-label="3. Zones" data-i18n-aria-label><span class="setup-step-index" aria-hidden="true">3</span><span class="setup-step-name" data-i18n>Zones</span></button>
+          <button type="button" data-step="baseline" aria-label="4. Empty board" data-i18n-aria-label><span class="setup-step-index" aria-hidden="true">4</span><span class="setup-step-name" data-i18n>Empty board</span></button>
         </nav>
-        <p id="setup-help" class="setup-help" role="status" data-en="Secure your phone so the whole board is visible, then connect the camera.">Закрепите телефон так, чтобы весь мат был виден, и подключите камеру.</p>
+        <p id="setup-help" class="setup-help" role="status" data-i18n>Secure your phone so the whole board is visible, then connect the camera.</p>
         <div id="calibration-notice-host" class="camera-notice-host"></div>
         <div class="calibration-views">
         <div class="camera-controls">
           <div class="camera-primary-actions">
-            <button class="button camera-connect" id="camera-start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h5v15H3V6z"/><circle cx="12" cy="13" r="4"/></svg><span data-en="Connect camera">Подключить камеру</span></button>
-            <button class="button button-quiet" id="calibration-load" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></svg><span data-en="Load last setup">Загрузить настройку</span></button>
+            <button class="button camera-connect" id="camera-start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h5v15H3V6z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n>Connect camera</span></button>
+            <button class="button button-quiet" id="calibration-load" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></svg><span data-i18n>Load last setup</span></button>
           </div>
-          <details class="camera-source-options camera-settings" data-setup-panel><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h5v15H3V6z"/><circle cx="12" cy="13" r="4"/></svg><span data-en="Camera options">Параметры камеры</span><span class="camera-settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <details class="camera-source-options camera-settings" data-setup-panel><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h5v15H3V6z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n>Camera options</span><span class="camera-settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
             <div class="camera-options-content camera-popover camera-settings-content">
-              <button class="camera-panel-heading camera-panel-collapse" type="button" data-close-details aria-label="Свернуть: параметры камеры" data-en-label="Collapse camera options"><strong data-en="Camera options">Параметры камеры</strong><span class="camera-collapse-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></button>
-              <label class="camera-device-label"><span data-en="Camera">Камера</span><select id="camera-device"><option value="" data-en="Rear camera / default">Задняя камера / по умолчанию</option></select></label>
+              <button class="camera-panel-heading camera-panel-collapse" type="button" data-close-details aria-label="Collapse camera options" data-i18n-aria-label><strong data-i18n>Camera options</strong><span class="camera-collapse-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></button>
+              <label class="camera-device-label"><span data-i18n>Camera</span><select id="camera-device"><option value="" data-i18n>Rear camera / default</option></select></label>
               <div class="calibration-tools camera-source-actions">
-                <button class="button button-quiet" id="camera-stop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v6m8-6v6M6 9h12v3a6 6 0 0 1-6 6v4M3 3l18 18"/></svg><span data-en="Disconnect">Отключить</span></button>
-                <label class="button button-quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 18 5-5 4 4 4-7 5 8"/></svg><span data-en="Open board photo">Открыть фото мата</span><input id="mat-photo" type="file" accept="image/*" hidden /></label>
+                <button class="button button-quiet" id="camera-stop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v6m8-6v6M6 9h12v3a6 6 0 0 1-6 6v4M3 3l18 18"/></svg><span data-i18n>Disconnect</span></button>
+                <label class="button button-quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 18 5-5 4 4 4-7 5 8"/></svg><span data-i18n>Open board photo</span><input id="mat-photo" type="file" accept="image/*" hidden /></label>
               </div>
             </div>
           </details>
-          <details class="camera-layout-options camera-settings" data-setup-panel><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M8 3v18"/></svg><span data-en="Board setup">Настройка поля</span><span class="camera-settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <details class="camera-layout-options camera-settings" data-setup-panel><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M8 3v18"/></svg><span data-i18n>Board setup</span><span class="camera-settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
             <div class="camera-layout-content camera-popover camera-settings-content">
-              <button class="camera-panel-heading camera-panel-collapse" type="button" data-close-details aria-label="Свернуть: настройка поля" data-en-label="Collapse board setup"><strong data-en="Board setup">Настройка поля</strong><span class="camera-collapse-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></button>
+              <button class="camera-panel-heading camera-panel-collapse" type="button" data-close-details aria-label="Collapse board setup" data-i18n-aria-label><strong data-i18n>Board setup</strong><span class="camera-collapse-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></button>
               <div class="camera-layout">
-                <label class="calibration-tools layout-choice"><span data-en="Layout">Профиль поля</span>
+                <label class="calibration-tools layout-choice"><span data-i18n>Layout</span>
                   <select id="field-layout"></select>
                 </label>
               </div>
               <div class="calibration-tools setup-recovery">
-                <button id="setup-start" class="button button-quiet" type="button" data-en="Set up board again">Настроить поле заново</button>
-                <button id="setup-corners" class="button button-quiet" type="button" data-en="Edit corners">Исправить углы</button>
+                <button id="setup-start" class="button button-quiet" type="button" data-i18n>Set up board again</button>
+                <button id="setup-corners" class="button button-quiet" type="button" data-i18n>Edit corners</button>
               </div>
             </div>
           </details>
         </div>
 
-          <div class="camera-view"><h3 data-en="Camera preview">Изображение камеры</h3><p class="camera-placement-help setup-help" role="status" data-en="Secure the phone so the whole board fits in the frame. Connect the camera and tap Next.">Закрепите телефон: весь мат должен помещаться в кадре. Подключите камеру и нажмите «Далее».</p><canvas id="camera-canvas" width="640" height="480" aria-label="Укажите четыре угла мата" data-en-label="Mark the four outer corners"></canvas>
+          <div class="camera-view"><h3 data-i18n>Camera preview</h3><p class="camera-placement-help setup-help" role="status" data-i18n>Secure the phone so the whole board fits in the frame. Connect the camera and tap Next.</p><canvas id="camera-canvas" width="640" height="480" aria-label="Mark the four outer corners" data-i18n-aria-label></canvas>
 
           </div>
-          <div class="mat-view"><h3 data-en="Aligned board · zones">Выровненный мат · зоны</h3><canvas id="mat-canvas" width="480" height="680" aria-label="Выровненный мат и редактируемые зоны" data-en-label="Aligned board and editable zones"></canvas><div id="setup-focus-progress" role="status" aria-live="polite" aria-atomic="true" hidden><strong id="setup-countdown-value">3</strong><div><b data-en="Capturing in…">Снимок через…</b><span data-en="Move your hands away. Keep the camera still.">Уберите руки. Не двигайте камеру.</span></div></div></div>
+          <div class="mat-view"><h3 data-i18n>Aligned board · zones</h3><canvas id="mat-canvas" width="480" height="680" aria-label="Aligned board and editable zones" data-i18n-aria-label></canvas><div id="setup-focus-progress" role="status" aria-live="polite" aria-atomic="true" hidden><strong id="setup-countdown-value">3</strong><div><b data-i18n>Capturing in…</b><span data-i18n>Move your hands away. Keep the camera still.</span></div></div></div>
           <div class="setup-tool-panel"><div class="setup-adjustments">
-            <div class="corner-controls"><p class="corner-control-title" data-en="Select a corner">Выберите угол</p><div id="corner-buttons" class="corner-buttons" aria-label="Выбор угла" data-en-label="Corner selection"><button type="button" data-corner="0">1 ↖</button><button type="button" data-corner="1">2 ↗</button><button type="button" data-corner="2">3 ↘</button><button type="button" data-corner="3">4 ↙</button></div><div class="corner-fine"><div class="corner-magnifier"><canvas id="corner-zoom" width="180" height="180" aria-label="Увеличение выбранного угла" data-en-label="Magnified corner"></canvas><small data-en="Magnified view">Увеличение</small></div><div class="corner-nudge"><button type="button" data-nudge="0,-1" aria-label="Угол вверх" data-en-label="Move corner up">↑</button><button type="button" data-nudge="-1,0" aria-label="Угол влево" data-en-label="Move corner left">←</button><button type="button" data-nudge="1,0" aria-label="Угол вправо" data-en-label="Move corner right">→</button><button type="button" data-nudge="0,1" aria-label="Угол вниз" data-en-label="Move corner down">↓</button><span class="nudge-step" aria-hidden="true">1 px</span></div></div></div>
+            <div class="corner-controls"><p class="corner-control-title" data-i18n>Select a corner</p><div id="corner-buttons" class="corner-buttons" aria-label="Corner selection" data-i18n-aria-label><button type="button" data-corner="0">1 ↖</button><button type="button" data-corner="1">2 ↗</button><button type="button" data-corner="2">3 ↘</button><button type="button" data-corner="3">4 ↙</button></div><div class="corner-fine"><div class="corner-magnifier"><canvas id="corner-zoom" width="180" height="180" aria-label="Magnified corner" data-i18n-aria-label></canvas><small data-i18n>Magnified view</small></div><div class="corner-nudge"><button type="button" data-nudge="0,-1" aria-label="Move corner up" data-i18n-aria-label>↑</button><button type="button" data-nudge="-1,0" aria-label="Move corner left" data-i18n-aria-label>←</button><button type="button" data-nudge="1,0" aria-label="Move corner right" data-i18n-aria-label>→</button><button type="button" data-nudge="0,1" aria-label="Move corner down" data-i18n-aria-label>↓</button><span class="nudge-step" aria-hidden="true">1 px</span></div></div></div>
             <div class="orientation-tools">
-            <div class="calibration-tools"><button class="button button-quiet" id="orientation-auto" type="button" data-en="Auto orientation">Автоповорот</button><button class="button button-quiet" id="orientation-left" type="button">↶ 90°</button><button class="button button-quiet" id="orientation-right" type="button">↷ 90°</button><button class="button button-quiet" id="orientation-confirm" type="button" aria-pressed="false" hidden data-en="Orientation is correct">Ориентация верна</button></div>
+            <div class="calibration-tools"><button class="button button-quiet" id="orientation-auto" type="button" data-i18n>Auto orientation</button><button class="button button-quiet" id="orientation-left" type="button">↶ 90°</button><button class="button button-quiet" id="orientation-right" type="button">↷ 90°</button><button class="button button-quiet" id="orientation-confirm" type="button" aria-pressed="false" hidden data-i18n>Orientation is correct</button></div>
           </div>
           </div>
-          <div class="zone-editor"><h3 data-en="Adjust a zone">Ручная корректировка зоны</h3><select id="zone-select" aria-label="Зона мата" data-en-label="Board zone"></select><details class="zone-precision"><summary aria-label="Точные размеры" data-en-label="Precise dimensions" title="Точные размеры" data-en-title="Precise dimensions"><svg class="precision-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 13-13 4 4L8 21zM13 8l3 3M9 12l3 3M5 16l3 3"/></svg><span data-en="Precise dimensions">Точные размеры</span><span class="camera-settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="zone-precision-content camera-popover"><button class="camera-panel-heading camera-panel-collapse" type="button" data-close-details aria-label="Свернуть точные размеры" data-en-label="Collapse precise dimensions"><strong data-en="Precise dimensions">Точные размеры</strong><span class="camera-collapse-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></button><div id="zone-fields"></div><p id="zone-save-status" class="zone-save-status" role="status" hidden></p></div></details><p data-en="Tap a zone to select it. Drag a corner to resize it or drag inside to move it.">Коснитесь зоны, чтобы выбрать её. Потяните за угол для изменения размера или за середину для перемещения.</p></div>
+          <div class="zone-editor"><h3 data-i18n>Adjust a zone</h3><select id="zone-select" aria-label="Board zone" data-i18n-aria-label></select><details class="zone-precision"><summary aria-label="Precise dimensions" data-i18n-aria-label title="Precise dimensions" data-i18n-title><svg class="precision-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 13-13 4 4L8 21zM13 8l3 3M9 12l3 3M5 16l3 3"/></svg><span data-i18n>Precise dimensions</span><span class="camera-settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="zone-precision-content camera-popover"><button class="camera-panel-heading camera-panel-collapse" type="button" data-close-details aria-label="Collapse precise dimensions" data-i18n-aria-label><strong data-i18n>Precise dimensions</strong><span class="camera-collapse-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></button><div id="zone-fields"></div><p id="zone-save-status" class="zone-save-status" role="status" hidden></p></div></details><p data-i18n>Tap a zone to select it. Drag a corner to resize it or drag inside to move it.</p></div>
           <div class="empty-confirm">
-            <div class="empty-heading"><h3 data-en="Capture the empty board">Снимок пустого поля</h3><span data-en="3-second timer">Таймер 3 секунды</span></div>
-            <ol class="empty-checklist"><li data-en="Clear all cards and objects from the board.">Уберите все карты и предметы с поля.</li><li data-en="Start the capture, then move your hands away. Keep the phone still.">Запустите снимок и уберите руки. Телефон должен оставаться неподвижным.</li></ol>
-            <p class="empty-reminder" data-en="Remove cards and objects from the board. After starting the timer, move your hands out of the frame and keep the phone still.">Уберите карты и предметы с поля. После запуска таймера уберите руки из кадра и не двигайте телефон.</p>
-            <label><input id="empty-confirm" type="checkbox" /><span data-en="The board is clear — ready to capture">Поле пустое — можно снимать</span></label>
-            <p data-en="After capture, return the cards to their previous positions.">После снимка верните карты на прежние места.</p>
+            <div class="empty-heading"><h3 data-i18n>Capture the empty board</h3><span data-i18n>3-second timer</span></div>
+            <ol class="empty-checklist"><li data-i18n>Clear all cards and objects from the board.</li><li data-i18n>Start the capture, then move your hands away. Keep the phone still.</li></ol>
+            <p class="empty-reminder" data-i18n>Remove cards and objects from the board. After starting the timer, move your hands out of the frame and keep the phone still.</p>
+            <label><input id="empty-confirm" type="checkbox" /><span data-i18n>The board is clear — ready to capture</span></label>
+            <p data-i18n>After capture, return the cards to their previous positions.</p>
           </div>
         </div>
         <div class="recognition-panel">
-          <h3 data-en="Card recognition and scoring">Распознавание карт и счёт</h3>
+          <h3 data-i18n>Card recognition and scoring</h3>
           <div id="recognition-notice-host" class="camera-notice-host"></div>
-          <aside id="recognition-leader-tip" class="recognition-tip"><strong data-en="Start with both leaders">Сначала поставьте обоих лидеров</strong><p data-en="Place both leaders in their slots before playing units. Their factions narrow the search and speed up recognition.">До выкладывания отрядов поставьте обоих лидеров в свои слоты. Их фракции сузят поиск и ускорят распознавание.</p></aside>
+          <aside id="recognition-leader-tip" class="recognition-tip"><strong data-i18n>Start with both leaders</strong><p data-i18n>Place both leaders in their slots before playing units. Their factions narrow the search and speed up recognition.</p></aside>
           <aside id="recognition-issue" class="recognition-tip recognition-issue" role="status" hidden><strong id="recognition-issue-title"></strong><p id="recognition-issue-text"></p></aside>
-          <dl class="recognition-stats" aria-label="Статистика распознавания" data-en-label="Recognition statistics"><div><dt data-en="In frame">В кадре</dt><dd id="recognition-found">—</dd></div><div><dt data-en="Counted">В счёте</dt><dd id="recognition-counted">—</dd></div><div><dt data-en="Frame time">Задержка кадра</dt><dd><span id="recognition-latency">—</span> <small data-en="ms">мс</small></dd></div></dl>
-          <div class="calibration-tools"><button class="button" id="recognition-once" type="button" data-en="Scan frame">Распознать кадр</button><label><input type="checkbox" id="recognition-auto" /> <span data-en="Scan automatically">Распознавать автоматически</span></label><button class="button" id="recognition-pause" type="button" data-en="Pause">Приостановить</button></div>
-          <p id="recognition-feedback" class="recognition-feedback" role="status" data-en="Waiting for a stable board view.">Ожидаю устойчивый кадр поля.</p>
-          <details class="recognition-details"><summary data-en="Processing details">Подробности обработки</summary><p id="recognition-status" data-en="Recognition is off. Frames are sent to your server for processing and are discarded after use.">Распознавание выключено. Кадры передаются на ваш сервер через HTTPS и не сохраняются.</p>
-          <p class="recognition-explainer" data-en="Keep cards face up. Confirmed cards stay counted while partly covered; removal needs three checks of an empty spot.">Кладите карты лицом вверх. Подтверждённые карты остаются в счёте при перекрытии; удаление требует трёх проверок пустого места.</p></details>
+          <dl class="recognition-stats" aria-label="Recognition statistics" data-i18n-aria-label><div><dt data-i18n>In frame</dt><dd id="recognition-found">—</dd></div><div><dt data-i18n>Counted</dt><dd id="recognition-counted">—</dd></div><div><dt data-i18n>Frame time</dt><dd><span id="recognition-latency">—</span> <small data-i18n>ms</small></dd></div></dl>
+          <div class="calibration-tools"><button class="button" id="recognition-once" type="button" data-i18n>Scan frame</button><label><input type="checkbox" id="recognition-auto" /> <span data-i18n>Scan automatically</span></label><button class="button" id="recognition-pause" type="button" data-i18n>Pause</button></div>
+          <p id="recognition-feedback" class="recognition-feedback" role="status" data-i18n>Waiting for a stable board view.</p>
+          <details class="recognition-details"><summary data-i18n>Processing details</summary><p id="recognition-status" data-i18n>Recognition is off. Frames are sent to your server for processing and are discarded after use.</p>
+          <p class="recognition-explainer" data-i18n>Keep cards face up. Confirmed cards stay counted while partly covered; removal needs three checks of an empty spot.</p></details>
           <div id="recognition-results"></div>
         </div>
         </div>
-        <div class="setup-actions"><div id="setup-notice-host" class="camera-notice-host"><aside id="orientation-notice" class="orientation-notice" hidden aria-label="Уведомление камеры" data-en-label="Camera notification"><div class="camera-notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="notice-info-mark" d="M12 11v5M12 7h.01"/><path class="notice-error-mark" d="M12 7v6M12 17h.01"/><path class="notice-success-mark" d="m8 12 3 3 5-6"/></svg></div><div class="camera-notice-copy"><strong id="orientation-notice-title"></strong><p id="orientation-status" role="status" aria-live="polite" aria-atomic="true" tabindex="0"></p></div><button id="orientation-dismiss" type="button" aria-label="Закрыть уведомление" data-en-label="Dismiss notification"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></aside></div><button id="setup-back" class="button button-quiet" type="button" data-en="Back">Назад</button><button id="setup-next" class="button" type="button" data-en="Next · Mark corners">Далее: четыре угла</button></div>
-        <p id="calibration-status" role="status" data-en="Camera off. You can use a photo to set up the zones.">Камера выключена. Можно настроить зоны по фотографии.</p>
+        <div class="setup-actions"><div id="setup-notice-host" class="camera-notice-host"><aside id="orientation-notice" class="orientation-notice" hidden aria-label="Camera notification" data-i18n-aria-label><div class="camera-notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="notice-info-mark" d="M12 11v5M12 7h.01"/><path class="notice-error-mark" d="M12 7v6M12 17h.01"/><path class="notice-success-mark" d="m8 12 3 3 5-6"/></svg></div><div class="camera-notice-copy"><strong id="orientation-notice-title"></strong><p id="orientation-status" role="status" aria-live="polite" aria-atomic="true" tabindex="0"></p></div><button id="orientation-dismiss" type="button" aria-label="Dismiss notification" data-i18n-aria-label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></aside></div><button id="setup-back" class="button button-quiet" type="button" data-i18n>Back</button><button id="setup-next" class="button" type="button" data-i18n>Next · Mark corners</button></div>
+        <p id="calibration-status" role="status" data-i18n>Camera off. You can use a photo to set up the zones.</p>
         <div class="calibration-tools zone-tools">
-          <button class="button button-quiet" id="zones-refine" type="button" data-en="Refine from board artwork">Уточнить по рисунку</button>
-          <button class="button button-quiet" id="zones-undo" type="button" data-en="Undo refinement">Отменить уточнение</button>
+          <button class="button button-quiet" id="zones-refine" type="button" data-i18n>Refine from board artwork</button>
+          <button class="button button-quiet" id="zones-undo" type="button" data-i18n>Undo refinement</button>
         </div>
-        <p id="vision-status" role="status" data-en="Capture the empty board to detect cards.">Для обнаружения карт сохраните снимок пустого поля.</p>
+        <p id="vision-status" role="status" data-i18n>Capture the empty board to detect cards.</p>
         <details class="camera-diagnostics">
-          <summary data-en="Camera diagnostics">Диагностика камеры</summary>
-          <details><summary data-en="Match diagnostics">Технические оценки совпадений</summary><p data-en="The match estimate is based on aligned features. The app scans less often while the board is still.">Оценка совпадения основана на количестве геометрических опор. Когда поле неподвижно, приложение сканирует реже.</p><div id="recognition-metrics"></div></details>
-          <details><summary data-en="Zone diagnostics">Диагностика зон</summary><div id="occupancy-zones" class="occupancy-zones"></div><ol id="occupancy-events" class="occupancy-events" aria-label="Появление и исчезновение карт" data-en-label="Cards added and removed"></ol>
-            <h3 data-en="Saved empty board">Сохранённое пустое поле</h3><img id="baseline-preview" alt="Сохранённый эталон пустого мата" hidden data-en-alt="Saved empty-board reference" />
+          <summary data-i18n>Camera diagnostics</summary>
+          <details><summary data-i18n>Match diagnostics</summary><p data-i18n>The match estimate is based on aligned features. The app scans less often while the board is still.</p><div id="recognition-metrics"></div></details>
+          <details><summary data-i18n>Zone diagnostics</summary><div id="occupancy-zones" class="occupancy-zones"></div><ol id="occupancy-events" class="occupancy-events" aria-label="Cards added and removed" data-i18n-aria-label></ol>
+            <h3 data-i18n>Saved empty board</h3><img id="baseline-preview" alt="Saved empty-board reference" hidden data-i18n-alt />
           </details>
-          <details id="vision-errors" hidden><summary data-en="Latest error details">Подробности последней ошибки</summary><pre id="vision-error-detail" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+          <details id="vision-errors" hidden><summary data-i18n>Latest error details</summary><pre id="vision-error-detail" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
         </details>
         <video id="calibration-video" autoplay playsinline muted hidden></video>
       </section>
-      <section class="camera-summary parchment" aria-label="Общая партия" data-en-label="Shared match">
-        <div><small id="camera-top-name" data-en="Top player">Верхний игрок</small><strong id="camera-top-score">—</strong></div>
-        <p id="camera-round" data-en="Connecting to match…">Подключение к партии…</p>
-        <div><small id="camera-bottom-name" data-en="Bottom player">Нижний игрок</small><strong id="camera-bottom-score">—</strong></div>
-        <p id="camera-connection" role="status" data-en="Connecting to server…">Подключаюсь к серверу…</p>
-        <p id="camera-game-note" data-en="Keep this page open on the camera phone. Follow the match and enable audio from the Game page on another device.">Оставляйте эту страницу открытой на телефоне с камерой. За игрой и звуками следите на основной странице другого устройства.</p>
-        <small data-en="Keep this page in the foreground. Switching tabs or locking your phone can pause the camera.">На телефоне держите камеру на переднем плане: переключение вкладки или блокировка экрана может приостановить съёмку.</small>
+      <section class="camera-summary parchment" aria-label="Shared match" data-i18n-aria-label>
+        <div><small id="camera-top-name" data-i18n>Top player</small><strong id="camera-top-score">—</strong></div>
+        <p id="camera-round" data-i18n>Connecting to match…</p>
+        <div><small id="camera-bottom-name" data-i18n>Bottom player</small><strong id="camera-bottom-score">—</strong></div>
+        <p id="camera-connection" role="status" data-i18n>Connecting to server…</p>
+        <p id="camera-game-note" data-i18n>Keep this page open on the camera phone. Follow the match and enable audio from the Game page on another device.</p>
+        <small data-i18n>Keep this page in the foreground. Switching tabs or locking your phone can pause the camera.</small>
       </section>
     </main>
-    <nav class="app-nav" aria-label="Разделы Гвинта" data-en-label="Gwent pages">
-      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-en="Game">Игра</span></a>
-      <a href="./camera.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-en="Camera">Камера</span></a>
-      <a href="./players.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-en="Players">Игроки</span></a>
-      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-en="Cards">Карты</span></a>
-      <a href="./settings.html?from=camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-en="Settings">Настройки</span></a>
+    <nav class="app-nav" aria-label="Gwent pages" data-i18n-aria-label>
+      <a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5M6 4l14 14-2 2L4 6zM4 18l2 2"/></svg><span data-i18n>Game</span></a>
+      <a href="./camera.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l1-2h6l1 2h4a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n>Camera</span></a>
+      <a href="./players.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 14a5 5 0 0 1 6 5v2"/></svg><span data-i18n>Players</span></a>
+      <a href="./cards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="m5 5-3 1 3 14M11 8h5M11 12h5M11 16h3"/></svg><span data-i18n>Cards</span></a>
+      <a href="./settings.html?from=camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-i18n>Settings</span></a>
     </nav>
-    <script src="./card-ids.js"></script>
-    <script src="./legacy-ru.js"></script>
+    <script src="./locales/ru.js"></script>
+    <script src="./locales/cards-ru.js"></script>
     <script src="./catalog-en.js"></script>
     <script src="./locale.js"></script>
     <script src="./field-layouts.js"></script>

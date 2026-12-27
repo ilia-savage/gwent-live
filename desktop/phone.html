@@ -13,27 +13,27 @@
   </style>
 </head>
 <body><main>
-  <header><div id="connection-state" class="connection-state" data-ru="Доступ выключен">Access is off</div><h1 data-ru="Подключить телефон">Connect a phone</h1><p data-ru="Телефон снимает поле или показывает счёт игрокам. Подключите его к той же домашней сети, что и компьютер.">Use a phone as the board camera or a player screen. Connect it to the same home network as this PC.</p></header>
+  <header><div id="connection-state" class="connection-state" data-i18n>Access is off</div><h1 data-i18n>Connect a phone</h1><p data-i18n>Use a phone as the board camera or a player screen. Connect it to the same home network as this PC.</p></header>
   <section id="off">
-    <h2 data-ru="Выберите домашнюю сеть">Choose your home network</h2>
-    <div class="network-select"><div><label for="ip" data-ru="Адрес ПК в домашней сети">PC address on your home network</label><select id="ip"></select></div><button id="enable" data-ru="Включить доступ">Enable access</button></div>
-    <p data-ru="Выберите адрес Wi-Fi или Ethernet. Если Windows спросит, разрешите Gwent Live доступ в частных сетях.">Choose your Wi-Fi or Ethernet address. If Windows asks, allow Gwent Live on private networks.</p>
+    <h2 data-i18n>Choose your home network</h2>
+    <div class="network-select"><div><label for="ip" data-i18n>PC address on your home network</label><select id="ip"></select></div><button id="enable" data-i18n>Enable access</button></div>
+    <p data-i18n>Choose your Wi-Fi or Ethernet address. If Windows asks, allow Gwent Live on private networks.</p>
   </section>
   <section id="on" hidden>
-    <div class="network-bar"><strong id="origin"></strong><button id="disable" class="quiet" data-ru="Отключить доступ">Turn off access</button></div>
+    <div class="network-bar"><strong id="origin"></strong><button id="disable" class="quiet" data-i18n>Turn off access</button></div>
     <div class="phone-steps">
-      <section class="phone-step"><div class="step-heading"><span aria-hidden="true">1</span><h2 data-ru="Подготовьте телефон">Prepare your phone</h2></div>
-        <p data-ru="При первом подключении установите сертификат Gwent Live. Это нужно для безопасной работы камеры в Safari.">On the first connection, install the Gwent Live certificate. Safari needs a trusted connection to use the camera.</p>
-        <button id="certificate" data-ru="Сохранить сертификат">Save certificate</button>
-        <details class="certificate-guide"><summary data-ru="Как установить на iPhone">How to install on iPhone</summary><p data-ru="Передайте сертификат на телефон через доверенный канал и установите профиль. Затем включите полное доверие к Gwent Live: Настройки → Основные → Об этом устройстве → Доверие сертификатам.">Transfer the certificate to the phone through a trusted channel and install the profile. Then enable full trust for Gwent Live: Settings → General → About → Certificate Trust Settings.</p><p data-ru="Повторять этот шаг для того же адреса не нужно.">You only need to do this once for this address.</p></details>
+      <section class="phone-step"><div class="step-heading"><span aria-hidden="true">1</span><h2 data-i18n>Prepare your phone</h2></div>
+        <p data-i18n>On the first connection, install the Gwent Live certificate. Safari needs a trusted connection to use the camera.</p>
+        <button id="certificate" data-i18n>Save certificate</button>
+        <details class="certificate-guide"><summary data-i18n>How to install on iPhone</summary><p data-i18n>Transfer the certificate to the phone through a trusted channel and install the profile. Then enable full trust for Gwent Live: Settings → General → About → Certificate Trust Settings.</p><p data-i18n>You only need to do this once for this address.</p></details>
       </section>
-      <section class="phone-step"><div class="step-heading"><span aria-hidden="true">2</span><h2 data-ru="Выберите роль телефона">Choose the phone’s role</h2></div>
-        <div class="role-options"><button data-role="camera" aria-pressed="false"><strong data-ru="Камера">Camera</strong><small data-ru="Распознаёт карты на поле">Recognizes cards on the board</small></button><button data-role="players" aria-pressed="false"><strong data-ru="Игроки">Players</strong><small data-ru="Счёт, пас и подсказки">Scores, pass buttons and hints</small></button></div>
-        <div id="invite" hidden><img id="qr" width="240" height="240" alt="QR"><label for="url" data-ru="Ссылка для подключения">Pairing link</label><input id="url" readonly aria-label="Pairing link"><p data-ru="Отсканируйте QR камерой телефона и подтвердите подключение в Safari. Ссылка одноразовая, действует пять минут.">Scan the QR with your phone and confirm in Safari. This link works once and expires in five minutes.</p></div>
+      <section class="phone-step"><div class="step-heading"><span aria-hidden="true">2</span><h2 data-i18n>Choose the phone’s role</h2></div>
+        <div class="role-options"><button data-role="camera" aria-pressed="false"><strong data-i18n>Camera</strong><small data-i18n>Recognizes cards on the board</small></button><button data-role="players" aria-pressed="false"><strong data-i18n>Players</strong><small data-i18n>Scores, pass buttons and hints</small></button></div>
+        <div id="invite" hidden><img id="qr" width="240" height="240" alt="QR"><label for="url" data-i18n>Pairing link</label><input id="url" readonly aria-label="Pairing link"><p data-i18n>Scan the QR with your phone and confirm in Safari. This link works once and expires in five minutes.</p></div>
       </section>
     </div>
-    <section class="paired-section"><h2 data-ru="Подключённые устройства">Paired devices</h2><p id="devices-empty" data-ru="Устройств пока нет. Выберите роль и отсканируйте QR-код.">No devices yet. Choose a role and scan its QR code.</p><ul id="devices"></ul></section>
+    <section class="paired-section"><h2 data-i18n>Paired devices</h2><p id="devices-empty" data-i18n>No devices yet. Choose a role and scan its QR code.</p><ul id="devices"></ul></section>
   </section>
   <p id="status" role="status"></p>
-  </main><script src="phone.js"></script>
+  </main><script src="locales/ru.js"></script><script src="locale.js"></script><script src="phone.js"></script>
 </body></html>

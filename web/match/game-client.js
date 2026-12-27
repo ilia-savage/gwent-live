@@ -6,7 +6,7 @@
     async function request(path,options={},timeout=26000){
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
       if(!options.method)poll=controller;
-      try{const response=await fetch(path,{...options,cache:'no-store',signal:controller.signal});const value=await response.json();if(!response.ok){const e=new Error((root.GwentLocale?.serverError?.(value.error) ?? value.error) || root.GwentLocale?.text('Ошибка сервера','Server error') || 'Server error');e.permanent=response.status<500;throw e;}return value;}
+      try{const response=await fetch(path,{...options,cache:'no-store',signal:controller.signal});const value=await response.json();if(!response.ok){const e=new Error((root.GwentLocale?.serverError?.(value.error) ?? value.error) || root.GwentLocale?.text('Server error') || 'Server error');e.permanent=response.status<500;throw e;}return value;}
       finally{clearTimeout(timer);if(poll===controller)poll=null;}
     }
     function command(action){const commandId=id();const task=tail.then(async()=>{let last;for(let attempt=0;attempt<3;attempt++){try{const value=await request('/api/game/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:commandId,action,viewOnly})},10000);accept(value);return value;}catch(error){last=error;if(error.permanent)throw error;connected=false;onConnection(false,error.message);if(attempt<2)await new Promise(r=>setTimeout(r,800*(attempt+1)));}}throw last;});tail=task.catch(()=>{});return task;}

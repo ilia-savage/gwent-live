@@ -68,40 +68,21 @@
   };
   function leaderEffect(card){
     if(!card)return physicalLeader;
-    if(!(card._editedDescription??card._edited)&&Object.hasOwn(leaderEffects,card.id))return leaderEffects[card.id];
-    return legacy.leaderEffect(card);
+    return Object.hasOwn(leaderEffects,card.id) ? leaderEffects[card.id] : physicalLeader;
   }
 
-  const legacy=typeof module!=='undefined'?require('./legacy-ru'):root.GwentLegacyRu;
-  const identity=card=>card.registryId||card.cardId||card.id;
-  // Older manual cards may have no catalog identity.
-  function matches(card, id, fallback){
-    const key=identity(card);
-    if(key===id)return true;
-    if(key && Object.hasOwn(cardIds.en,key))return false;
-    return fallback(card.name||'');
-  }
-  const cardIds=typeof module!=='undefined'?require('./card-ids'):root.GwentCardIds;
-  const isYoung=card=>matches(card,'young-berserker-skellige',name=>/young berserker/i.test(name)||legacy.young(name));
-  const isDecoy=card=>has(card,'decoy')||matches(card,'decoy-neutral',name=>/^decoy$/i.test(name)||legacy.decoy(name));
-  const isCow=card=>identity(card)==='retail-2025-cow'||matches(card,'cow-neutral',name=>/^cow$/i.test(name)||legacy.cow(name));
-  const isScorch=card=>matches(card,'scorch-neutral',name=>/^scorch$/i.test(name)||legacy.scorch(name));
+  const identity = card => card.registryId || card.cardId || card.id;
+  const isYoung = card => identity(card) === 'young-berserker-skellige';
+  const isDecoy = card => identity(card) === 'decoy-neutral' || has(card,'decoy');
+  const isCow = card => ['cow-neutral','retail-2025-cow'].includes(identity(card));
+  const isScorch = card => identity(card) === 'scorch-neutral' || has(card,'scorch');
+
   function scorchRow(card){
-    if(card.type!=='unit')return null;
-    if(card.scorchRow && !card._editedDescription)return card.scorchRow;
-    // Older pinned catalogs and custom cards may only have a description.
-    const text=card.description||'';
-    if(/siege/i.test(text))return 'siege';
-    if(/ranged/i.test(text))return 'ranged';
-    if(/close combat|melee/i.test(text))return 'melee';
-    return legacy.scorchRow(text);
+    return card.type === 'unit' ? card.scorchRow || null : null;
   }
   function weatherFor(card){
-    if(card.type!=='weather')return [];
-    if(Array.isArray(card.weather))return card.weather.filter(w=>['frost','fog','rain','clear'].includes(w));
-    const byName={'clear weather':['clear'],'skellige storm':['fog','rain'],'biting frost':['frost'],'impenetrable fog':['fog'],'torrential rain':['rain']};
-    const key=String(card.name).toLowerCase();
-    return Object.hasOwn(byName,key)?byName[key]:legacy.weatherFor(card);
+    if(card.type !== 'weather' || !Array.isArray(card.weather)) return [];
+    return card.weather.filter(w=>['frost','fog','rain','clear'].includes(w));
   }
   function scorchTargets(cards,optionsFor,player=null,row=null){const eligible=cards.filter(c=>!isHero(c)&&(!player||c.player===player)&&(!row||c.row===row)&&(!c.type||c.type==='unit'));if(row&&cards.filter(c=>c.player===player&&c.row===row).reduce((s,c)=>s+scoreCard(c,cards.filter(o=>o.player===c.player&&o.row===c.row),optionsFor(c)),0)<10)return [];const values=eligible.map(c=>({id:c.id,power:scoreCard(c,cards.filter(o=>o.player===c.player&&o.row===c.row),optionsFor(c))})),max=Math.max(0,...values.map(c=>c.power));return max>0?values.filter(c=>c.power===max).map(c=>c.id):[];}
   const api = { scoreCard, scoreRow, has, isHero, isYoung, isDecoy, isCow, isScorch, scorchRow, weatherFor, scorchTargets, leaderEffect };

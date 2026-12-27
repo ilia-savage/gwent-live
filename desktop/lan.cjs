@@ -10,12 +10,12 @@ const pages = { camera: '/camera.html', players: '/players.html' };
 const fieldLayouts = new Set(require('../web/playmats/field-layouts').ids());
 const common = new Set([
   '/webapp.css', '/webapp.js', '/locale.js', '/catalog-en.js', '/field-layouts.js', '/field-layout-picker.js',
-  '/hint-feed.js', '/card-ids.js', '/legacy-ru.js', '/game-client.js', '/favicon.png', '/companion-icon.svg', '/offline.html', '/sw.js',
+  '/hint-feed.js', '/locales/ru.js', '/locales/cards-ru.js', '/rules.js', '/game-client.js', '/favicon.png', '/companion-icon.svg', '/offline.html', '/sw.js',
   '/settings.html', '/settings.js', '/preferences.js', '/styles.css', '/card-audio.js'
 ]);
 const playerAssets = new Set(['/players.css', '/players.js', '/data/card-sounds.json']);
 const cameraAssets = new Set([
-  '/camera.css', '/calibration.css', '/catalog-full.js', '/rules.js',
+  '/camera.css', '/calibration.css', '/catalog-full.js',
   '/game-model.js', '/camera-game.js', '/geometry.js', '/camera-warp.js', '/occupancy.js',
   '/vision-client.js', '/calibration.js', '/recognition.js', '/registry-client.js', '/api/camera-settings', '/api/cards', '/api/cards/reference-profile', '/api/health'
 ]);
@@ -166,7 +166,7 @@ async function startLan({ ip, port = 4179, identity, backend, desktopToken, pair
           res.writeHead(303, { Location: pages[device.role] }).end();
           return;
         }
-        if (route === '/manifest.webmanifest') {
+        if (route === '/manifest.webmanifest' || route === '/manifest-ru.webmanifest') {
           const name = camera ? 'Gwent Live Camera' : 'Gwent Live Players';
           const manifest = { name, short_name: name, id: pages[device.role], start_url: pages[device.role],
             scope: '/', display: 'standalone', background_color: '#190a09', theme_color: '#190a09',

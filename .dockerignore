@@ -11,7 +11,6 @@
 !game/*.js
 !data/
 !data/recognition-registry.json
-!data/legacy-ru.json
 !LICENSE
 **/__pycache__/
 **/*.pyc

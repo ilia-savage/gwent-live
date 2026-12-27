@@ -5,7 +5,7 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
   if(typeof document==='undefined')return;
   const $=id=>document.getElementById(id),sides=['top','bottom'];
   const locale=globalThis.GwentLocale;
-  const t=locale?.text||((ru)=>ru);
+  const t=locale?.text||((english)=>english);
   const playerName=locale?.playerName||((name)=>name);
   const rowName=locale?.row||((row)=>({melee:'close combat',ranged:'ranged',siege:'siege'}[row]||''));
   const feed=new HintFeed();
@@ -25,8 +25,8 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
     restart.querySelector('svg').toggleAttribute('hidden',ended);
     const restartLabel=restart.querySelector('.new-match-label');
     restartLabel.hidden=!ended;
-    restartLabel.textContent=t('Новая партия','New match');
-    const restartTitle=ended?restartLabel.textContent:t('Перезапустить партию','Restart match');
+    restartLabel.textContent=t("New match");
+    const restartTitle=ended?restartLabel.textContent:t("Restart match");
     restart.setAttribute('aria-label',restartTitle);
     restart.title=restartTitle;
   }
@@ -37,7 +37,7 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
     const v=doc.view;
     updatePassButtons(v);
     if(!v){
-      $('match-message').textContent=t('Подключите телефон с камерой или начните новую партию.','Connect a camera phone or start a new match.');
+      $('match-message').textContent=t("Connect a camera phone or start a new match.");
       return;
     }
     const name=side=>playerName(v.players[side].name);
@@ -51,18 +51,18 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
         gem.className='gem'+(i<player.lives?'':' lost');
         return gem;
       }));
-      gems.setAttribute('aria-label',t('Жизней: ','Lives: ')+player.lives);
-      $(side+'-first').textContent=v.round===1&&v.startingPlayer===side?t('Первый ход за вами','You play first'):'';
+      gems.setAttribute('aria-label',t("Lives: ")+player.lives);
+      $(side+'-first').textContent=v.round===1&&v.startingPlayer===side?t("You play first"):'';
       const button=$(side+'-pass');
-      button.textContent=t('ПАС','PASS')+(player.passed?' ✓':'');
+      button.textContent=t("PASS")+(player.passed?' ✓':'');
       button.classList.toggle('passed',player.passed);
     }
-    $('round').textContent=t('Раунд ','Round ')+v.round;
+    $('round').textContent=t("Round ")+v.round;
     $('next-round').hidden=v.phase!=='round-ended';
-    let message=v.startingPlayer&&v.round===1?t('Первый ход: ','Plays first: ')+name(v.startingPlayer):'';
+    let message=v.startingPlayer&&v.round===1?t("Plays first: ")+name(v.startingPlayer):'';
     if(v.result){
-      message=v.result.winner?t('Раунд выиграл: ','Round winner: ')+name(v.result.winner):t('Ничья в раунде','Round drawn');
-      if(v.phase==='match-ended')message=v.result.matchWinner?t('Матч выиграл: ','Match winner: ')+name(v.result.matchWinner):t('Матч окончен: ничья','Match drawn');
+      message=v.result.winner?t("Round winner: ")+name(v.result.winner):t("Round drawn");
+      if(v.phase==='match-ended')message=v.result.matchWinner?t("Match winner: ")+name(v.result.matchWinner):t("Match drawn");
     }
     $('match-message').textContent=message;
     renderHints(v);
@@ -81,7 +81,7 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
         const panel=document.createElement('article');
         panel.className='hint '+(hint.ability||'');
         const title=document.createElement('b');
-        title.textContent=(locale?locale.hintTitle(hint):hint.sourceName)||t('Подсказка','Hint');
+        title.textContent=(locale?locale.hintTitle(hint):hint.sourceName)||t("Hint");
         const body=document.createElement('p');
         body.textContent=locale?locale.hintText(hint):hint.text;
         panel.append(title,body);
@@ -89,15 +89,15 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
           const targets=document.createElement('ul');
           for(const card of hint.targetInfo){
             const item=document.createElement('li');
-            const owner=card.player===side?t('ваша','yours'):t('противника','opponent’s');
-            const status=card.present?'':t(' · уже убрана',' · already removed');
-            item.textContent=[locale?locale.cardName(card):card.name,t('сила ','strength ')+card.power,owner,rowName(card.row)].join(' · ')+status;
+            const owner=card.player===side?t("yours"):t("opponent’s");
+            const status=card.present?'':t(" · already removed");
+            item.textContent=[locale?locale.cardName(card):card.name,t("strength ")+card.power,owner,rowName(card.row)].join(' · ')+status;
             targets.append(item);
           }
           panel.append(targets);
         }
         const button=document.createElement('button');
-        button.textContent=requiresAction(hint)?t('Карты убраны','Cards removed'):t('Скрыть','Dismiss');
+        button.textContent=requiresAction(hint)?t("Cards removed"):t("Dismiss");
         button.onclick=()=>act({type:'ack',id:hint.id});
         panel.append(button);
         list.append(panel);
@@ -105,7 +105,7 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
       if(!list.children.length){
         const body=document.createElement('p');
         body.className='quiet';
-        body.textContent=t('Ожидаю карты со способностями.','Hints appear when a card with an ability is played.');
+        body.textContent=t("Hints appear when a card with an ability is played.", {}, "players");
         list.append(body);
       }
       if(hasNew)list.scrollTop=0;
@@ -118,7 +118,7 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
     onState:render,
     onConnection(connected){
       online=connected;
-      $('connection').textContent=connected?t('Синхронизировано','Synced'):t('Нет связи · показан последний счёт','Offline · showing last known score');
+      $('connection').textContent=connected?t("Synced"):t("Offline · showing last known score");
       $('connection').classList.toggle('offline',!connected);
       updatePassButtons(current?.view);
     }
@@ -128,5 +128,5 @@ if(typeof module!=='undefined')module.exports={HintFeed,requiresAction,scorchRes
   globalThis.addEventListener?.('pageshow',event=>{if(event.persisted)session=connect();});
   for(const side of sides)$(side+'-pass').onclick=()=>act({type:'pass',player:side});
   $('next-round').onclick=()=>act({type:'next-round'});
-  $('new-game').onclick=()=>{if(confirm(t('Перезапустить партию на всех устройствах? Счёт, жизни и раунды сбросятся.','Restart the shared match on all devices? Scores, lives and rounds will reset.')))act({type:'new-game'});};
+  $('new-game').onclick=()=>{if(confirm(t("Restart the shared match on all devices? Scores, lives and rounds will reset.")))act({type:'new-game'});};
 })();

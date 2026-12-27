@@ -55,7 +55,7 @@
   }
 
   function validate(name,value){
-    const fallback=name==='field-layout'&&root.document?.documentElement?.lang==='en'
+    const fallback=name==='field-layout'&&root.document?.documentElement?.lang!=='ru'
       ?'retail-2025':defaults[name];
     if(choices[name])return choices[name].includes(String(value))?String(value):fallback;
     if(ranges[name]){

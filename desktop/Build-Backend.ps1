@@ -50,7 +50,7 @@ try {
         }
     }
     New-Item -ItemType Directory -Path (Join-Path $Internal 'data') -Force | Out-Null
-    Copy-Item -LiteralPath @('data/recognition-registry.json','data/legacy-ru.json') -Destination (Join-Path $Internal 'data')
+    Copy-Item -LiteralPath @('data/recognition-registry.json') -Destination (Join-Path $Internal 'data')
     if ($MediaPack.Count) {
         $PackDirectory = Join-Path $Internal 'bundled-packs'
         New-Item -ItemType Directory -Path $PackDirectory -Force | Out-Null

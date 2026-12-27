@@ -128,7 +128,7 @@ class Tracker{
 const api={filesFor,Tracker,EFFECTS,effectFiles:[...fallbackEffects.keys()],ManifestCache,playSequence,decodePcmWav,fallbackCue};
 if(typeof module!=='undefined')module.exports=api;
 if(typeof document==='undefined'||document.documentElement?.dataset?.phoneRole==='camera')return;
-const locale=root.GwentLocale,t=locale?.text||((ru)=>ru);
+const locale=root.GwentLocale,t=locale?.text||((english)=>english);
 let manifest={cards:{}},ctx=null,gain=null,enabled=false,source=null,queue=[],busy=false,generation=0;
 let finishPlaying=null,lastEvent='';
 const buffers=new Map(),tracker=new Tracker(),buttons=[...document.querySelectorAll('[data-match-audio]')];
@@ -158,7 +158,7 @@ function rememberAudio(value){
 const voiceLanguage=()=>{
   const selected=languageSelect?.value||prefs?.get('voice-language');
   if(['ru','en','off'].includes(selected))return selected;
-  return document.documentElement?.lang?.startsWith('en')?'en':'ru';
+  return document.documentElement?.lang==='ru'?'ru':'en';
 };
 if(languageSelect)languageSelect.onchange=()=>{void loadVoices(true);};
 const describe=(text,show=false)=>{
@@ -167,12 +167,12 @@ const describe=(text,show=false)=>{
     status.hidden=!!buttons.length&&!show;
   }
 };
-const voiceCache=new ManifestCache(async()=>{const controller=typeof AbortController==='function'?new AbortController():null,timer=controller?setTimeout(()=>controller.abort(),8000):null;try{const response=await fetch('/data/card-sounds.json',{cache:'no-store',...(controller?{signal:controller.signal}:{})});if(!response.ok)throw new Error(t('Не удалось обновить список реплик','Could not refresh card voices'));return await response.json();}finally{if(timer!==null)clearTimeout(timer);}});
+const voiceCache=new ManifestCache(async()=>{const controller=typeof AbortController==='function'?new AbortController():null,timer=controller?setTimeout(()=>controller.abort(),8000):null;try{const response=await fetch('/data/card-sounds.json',{cache:'no-store',...(controller?{signal:controller.signal}:{})});if(!response.ok)throw new Error(t("Could not refresh card voices"));return await response.json();}finally{if(timer!==null)clearTimeout(timer);}});
 function stop(){generation++;queue=[];if(source){try{source.stop();}catch{}source=null;}finishPlaying?.();}
 function setVolume(){if(gain)gain.gain.value=Number(volume?.value??prefs?.get('sound-volume')??65)/100;}
 function renderToggle(){
   for(const button of buttons){
-    button.textContent=resumeRequested?t('Выключить звук','Disable audio'):t('Включить звук','Enable audio');
+    button.textContent=resumeRequested?t("Disable audio"):t("Enable audio");
     button.setAttribute('aria-label',button.textContent);
     button.title=button.textContent;
     button.setAttribute('aria-pressed',String(resumeRequested));
@@ -180,7 +180,7 @@ function renderToggle(){
 }
 async function unlock(){
   const Audio=root.AudioContext||root.webkitAudioContext;
-  if(!Audio)throw new Error(t('Этот браузер не поддерживает игровые звуки.','This browser does not support game audio.'));
+  if(!Audio)throw new Error(t("This browser does not support game audio."));
   ctx||=new Audio();
   if(!gain){gain=ctx.createGain();gain.connect(ctx.destination);}
   setVolume();
@@ -189,9 +189,9 @@ async function unlock(){
   const silence=ctx.createBufferSource();silence.buffer=ctx.createBuffer(1,1,ctx.sampleRate);silence.connect(gain);silence.start();
   let timer;
   try{
-    await Promise.race([resume,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(t('Нажмите значок динамика ещё раз','Tap the speaker icon again'))),1500);})]);
+    await Promise.race([resume,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(t("Tap the speaker icon again"))),1500);})]);
   }finally{clearTimeout(timer);}
-  if(ctx.state!=='running')throw new Error(t('Нажмите значок динамика ещё раз','Tap the speaker icon again'));
+  if(ctx.state!=='running')throw new Error(t("Tap the speaker icon again"));
 }
 async function bufferFor(file){
   if(buffers.has(file))return buffers.get(file);
@@ -201,7 +201,7 @@ async function bufferFor(file){
       const response=await fetch('/'+file.split('/').map(encodeURIComponent).join('/'),{...(controller?{signal:controller.signal}:{})});
       const cue=response.status===404?fallbackCue(file,ctx):null;
       if(cue)return cue;
-      if(!response.ok)throw new Error(t('Звук недоступен: HTTP ','Audio unavailable: HTTP ')+response.status);
+      if(!response.ok)throw new Error(t("Audio unavailable: HTTP ")+response.status);
       const bytes=await response.arrayBuffer();
       try{return await ctx.decodeAudioData(bytes.slice(0));}catch(error){if(/\.wav$/i.test(file))return decodePcmWav(bytes,ctx);throw error;}
     }finally{if(timer!==null)clearTimeout(timer);}
@@ -221,12 +221,12 @@ async function drain(){
     await loadVoices();
     if(!valid())continue;
     const files=filesFor(job.event,manifest,Math.random,voiceLanguage());
-    await playSequence(files,{load:bufferFor,valid,onError:(error,file)=>describe(t('Не удалось проиграть ','Could not play ')+file.split('/').at(-1)+': '+error.message),play:async buffer=>{
+    await playSequence(files,{load:bufferFor,valid,onError:(error,file)=>describe(t("Could not play ")+file.split('/').at(-1)+': '+error.message),play:async buffer=>{
         if(ctx.state!=='running'){
           let timer;
-          try{await Promise.race([ctx.resume(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(t('Аудиоустройство не отвечает','The audio device is not responding'))),1500);})]);}catch{}finally{clearTimeout(timer);}
+          try{await Promise.race([ctx.resume(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(t("The audio device is not responding"))),1500);})]);}catch{}finally{clearTimeout(timer);}
           if(!valid())return;
-          if(ctx.state!=='running'){enabled=false;stop();renderToggle();describe(t('Браузер приостановил звук. Нажмите кнопку звука.','The browser paused audio. Tap the audio button.'),true);return;}
+          if(ctx.state!=='running'){enabled=false;stop();renderToggle();describe(t("The browser paused audio. Tap the audio button."),true);return;}
         }
         await new Promise((resolve,reject)=>{
           const playing=ctx.createBufferSource();source=playing;playing.buffer=buffer;playing.connect(gain);
@@ -239,7 +239,7 @@ async function drain(){
           try{playing.start();}catch(error){finish();reject(error);}
         });
     }});
-  }}catch(error){describe(t('Ошибка игровых звуков: ','Game audio error: ')+error.message);}finally{busy=false;if(queue.length)void drain();}
+  }}catch(error){describe(t("Game audio error: ")+error.message);}finally{busy=false;if(queue.length)void drain();}
 }
 function enqueue(events,preview=false){
   if(!enabled&&!preview)return;
@@ -248,21 +248,21 @@ function enqueue(events,preview=false){
   for(const event of events){if(event.kind==='round')queue=[];queue.push({at:Date.now(),event,preview});}
   queue=queue.slice(-5);void drain();
 }
-async function preview(card){try{await unlock();stop();enqueue([{...card,cardId:card.registryId||card.id,kind:'card',weather:root.GwentRules?.weatherFor(card)||[]}],true);describe(t('Проверка: ','Testing: ')+(locale?locale.cardName(card):card.name));}catch(e){describe(e.message,true);}}
+async function preview(card){try{await unlock();stop();enqueue([{...card,cardId:card.registryId||card.id,kind:'card',weather:root.GwentRules?.weatherFor(card)||[]}],true);describe(t("Testing: ")+(locale?locale.cardName(card):card.name));}catch(e){describe(e.message,true);}}
 function observeState(state){
-  try{const previous=tracker.gameId,events=tracker.update(state);if(previous!==tracker.gameId)stop();if(events.length){const event=events.at(-1);lastEvent=(locale?locale.cardName(event):event.name)||event.kind;describe(t('Событие: ','Event: ')+lastEvent+' · '+(enabled?t('воспроизведение','playing'):t('звуки выключены','audio off')));}enqueue(events);}
-  catch(error){describe(t('Ошибка получения игровых звуков: ','Could not read game audio events: ')+error.message);}
+  try{const previous=tracker.gameId,events=tracker.update(state);if(previous!==tracker.gameId)stop();if(events.length){const event=events.at(-1);lastEvent=(locale?locale.cardName(event):event.name)||event.kind;describe(t("Event: ")+lastEvent+' · '+(enabled?t("playing"):t("audio off")));}enqueue(events);}
+  catch(error){describe(t("Could not read game audio events: ")+error.message);}
 }
 root.GwentAudio={preview,observeState,hasVoice:id=>!!voiceCards(manifest,voiceLanguage())[id]?.files?.length};
 renderToggle();
 async function resumeAudio(){
   if(!resumeRequested)return;
   const token=++activation;
-  try{await unlock();if(token!==activation||!resumeRequested)return;enabled=true;renderToggle();describe(t('Звук включён','Audio on'));}
-  catch(e){if(token!==activation)return;enabled=false;renderToggle();describe(t('Коснитесь страницы, чтобы возобновить звук. ','Tap the page to resume audio. ')+e.message,true);}
+  try{await unlock();if(token!==activation||!resumeRequested)return;enabled=true;renderToggle();describe(t("Audio on"));}
+  catch(e){if(token!==activation)return;enabled=false;renderToggle();describe(t("Tap the page to resume audio. ")+e.message,true);}
 }
 async function toggleAudio(){
-  if(resumeRequested){activation++;enabled=false;rememberAudio(false);stop();renderToggle();describe(t('Звук выключен','Audio off'));return;}
+  if(resumeRequested){activation++;enabled=false;rememberAudio(false);stop();renderToggle();describe(t("Audio off"));return;}
   rememberAudio(true);renderToggle();await resumeAudio();
 }
 for(const button of buttons)button.onclick=toggleAudio;
@@ -287,9 +287,9 @@ async function loadVoices(report=false){
     manifest=await voiceCache.get();
     if(report){
       const count=Object.values(voiceCards(manifest,voiceLanguage())).filter(entry=>entry.files?.length).length;
-      describe(voiceLanguage()==='off'?t('Реплики выключены','Voices off'):t(`Реплики для ${count} карт`,`Voice lines for ${count} cards`));
+      describe(voiceLanguage()==='off'?t("Voices off", {}, "card-audio"):t("Voice lines for {count} cards", {count}));
     }
-  }catch{if(report)describe(t('Не удалось обновить реплики','Could not refresh voices'));}
+  }catch{if(report)describe(t("Could not refresh voices"));}
 }
 root.addEventListener('gwent-registry-updated',()=>{voiceCache.invalidate();buffers.clear();void loadVoices(!!languageSelect);});root.addEventListener('focus',()=>{voiceCache.invalidate();void loadVoices();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){voiceCache.invalidate();void loadVoices();}});void loadVoices(!!languageSelect);
 })(globalThis);

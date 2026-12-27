@@ -12,9 +12,9 @@ const { interfaces, startLan } = require('./lan.cjs');
 const { loadIdentity } = require('./lan-cert.cjs');
 const { startupProgress } = require('./startup-progress.cjs');
 
+const desktopLocale = require('./locale.js');
 app.setName('Gwent Live');
-// Keep the existing profile when upgrading from Gwent Tabletop Companion.
-app.setPath('userData', path.join(app.getPath('appData'), 'Gwent Tabletop Companion'));
+app.setPath('userData', path.join(app.getPath('appData'), 'Gwent Live'));
 const dataOverride = app.commandLine.getSwitchValue('user-data-dir');
 if (dataOverride) app.setPath('userData', path.resolve(dataOverride));
 const origin = 'http://127.0.0.1:4178';
@@ -39,7 +39,7 @@ function updateStartup(stage) {
 }
 
 async function openStartup() {
-  const ru = app.getLocale().startsWith('ru');
+  const {code} = desktopLocale(app.getLocale());
   startupWindow = new BrowserWindow({
     width: 460, height: 280, resizable: false, maximizable: false, minimizable: true,
     show: false, autoHideMenuBar: true, title: 'Gwent Live',
@@ -59,17 +59,18 @@ async function openStartup() {
       throw new Error('Startup status is restricted to the loading window');
     return startupStatus;
   });
-  await startupWindow.loadFile(path.join(__dirname, 'startup.html'), { query: { lang: ru ? 'ru' : 'en' } });
+  await startupWindow.loadFile(path.join(__dirname, 'startup.html'), { query: { lang: code } });
   if (!closing) { startupWindow.show(); updateStartup('launch'); }
 }
 
 
 function installPhoneMenu(desktopToken) {
-  const label = app.getLocale().startsWith('ru') ? 'Подключить телефон' : 'Connect a phone';
+  const {t} = desktopLocale(app.getLocale());
+  const label = t('Connect a phone');
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'Gwent Live', submenu: [
       { label, click: () => openPhoneSettings() },
-      { label: app.getLocale().startsWith('ru') ? 'Открыть в браузере' : 'Open in browser', click: async () => {
+      { label: t('Open in browser'), click: async () => {
         try {
           const response = await fetch(origin + '/api/desktop/browser', {method:'POST', headers:{Cookie:'gwent_desktop=' + desktopToken}, signal:AbortSignal.timeout(5000)});
           if (!response.ok) throw new Error('Could not open the local server in a browser');
@@ -87,7 +88,7 @@ function installPhoneMenu(desktopToken) {
     if (phoneWindow) { phoneWindow.focus(); return; }
     phoneWindow = new BrowserWindow({
       parent: window, width: 840, height: 850, minWidth: 420, minHeight: 540,
-      title: language === 'ru' ? 'Подключить телефон' : language === 'en' ? 'Connect a phone' : label,
+      title: desktopLocale(language || app.getLocale()).t('Connect a phone'),
       autoHideMenuBar: true,
       webPreferences: {
         partition: 'gwent-phone-settings', preload: path.join(__dirname, 'phone-preload.cjs'),
@@ -106,7 +107,7 @@ function installPhoneMenu(desktopToken) {
     const senderUrl = new URL(event.senderFrame.url);
     if (senderUrl.origin !== origin || !['/index.html', '/settings.html'].includes(senderUrl.pathname))
       throw new Error('Phone setup is restricted to the local game window');
-    openPhoneSettings(language === 'en' ? 'en' : 'ru');
+    openPhoneSettings(desktopLocale(language).code);
   });
 
   const status = () => ({ interfaces: interfaces(), origin: lan?.origin, devices: lan?.devices() ?? [] });
@@ -121,7 +122,7 @@ function installPhoneMenu(desktopToken) {
       try {
         const [identity, pairPage, pairScript] = await Promise.all([
           loadIdentity(path.join(app.getPath('userData'), 'lan-certificates'), value),
-          readFile(path.join(__dirname, 'pair.html')), readFile(path.join(__dirname, 'pair.js'))
+          readFile(path.join(__dirname, 'pair.html')), Promise.all(['locales/ru.js', 'locale.js', 'pair.js'].map(file => readFile(path.join(__dirname, file), 'utf8'))).then(parts => parts.join('\n'))
         ]);
         const certificate = new X509Certificate(identity.ca);
         if (closing) return status();
@@ -145,7 +146,7 @@ function installPhoneMenu(desktopToken) {
       if (contents?.getURL().startsWith(origin + '/')) {
         try {
           preferences = await contents.executeJavaScript(`({
-            language: localStorage.getItem('gwent-ui-language') || 'ru',
+            language: localStorage.getItem('gwent-ui-language') || 'en',
             fieldLayout: localStorage.getItem('gwent-field-layout')
           })`);
         } catch { /* The game window may be navigating. */ }
@@ -277,9 +278,9 @@ async function openGame() {
 function showError(error) {
   if (closing) return;
   startupWindow?.hide();
-  const ru = app.getLocale().startsWith('ru');
-  const title = ru ? 'Не удалось запустить Gwent Live' : 'Could not start Gwent Live';
-  const details = ru ? 'Журнал сервера' : 'Server log';
+  const {t} = desktopLocale(app.getLocale());
+  const title = t("Could not start Gwent Live");
+  const details = t("Server log");
   dialog.showErrorBox(title, `${error.message}\n\n${details}: ${path.join(app.getPath('logs'), 'backend.log')}`);
   app.quit();
 }

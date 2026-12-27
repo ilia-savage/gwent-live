@@ -26,8 +26,8 @@
     if(input!==layout)input[checkbox?'checked':'value']=prefs.get(name);
     input.addEventListener(input.type==='range'?'input':'change',()=>{
       status.textContent=prefs.set(name,input[checkbox?'checked':'value'])
-        ?(prefs.isShared(name)?t('Сохраняю настройки камеры на сервере…','Saving camera settings to the server…'):t('Настройки сохранены.','Settings saved.'))
-        :t('Не удалось сохранить настройки на устройстве.','Could not save settings on this device.');
+        ?(prefs.isShared(name)?t("Saving camera settings to the server…"):t("Settings saved."))
+        :t("Could not save settings on this device.");
       if(name==='sound-volume')updateVolume();
     });
   }
@@ -41,7 +41,7 @@
     const selected=prefs.get('field-layout');
     if(layout.value!==selected)layoutPreview.selectLayout(selected);
     if(event.detail.referenceProfile&&event.detail.referenceProfile!=='all'&&!document.getElementById('reference-profile').disabled)document.getElementById('reference-profile').value=event.detail.referenceProfile;
-    status.textContent=event.detail.saved===false?t('Нет связи: изменения сохранены на устройстве и ожидают синхронизации.','Offline: changes are saved on this device and waiting to sync.'):t('Настройки камеры синхронизированы.','Camera settings synced.');
+    status.textContent=event.detail.saved===false?t("Offline: changes are saved on this device and waiting to sync."):t("Camera settings synced.");
   });
   const profile=document.getElementById('reference-profile');
   if(role!=='players'){
@@ -53,9 +53,9 @@
       profile.disabled=true;
       try{
         profile.value=await prefs.referenceProfile(profile.value);
-        status.textContent=t('Пакет выбран. Индекс камеры обновляется.','Reference pack selected. The camera index is updating.');
+        status.textContent=t("Reference pack selected. The camera index is updating.");
       }catch{
-        status.textContent=t('Не удалось выбрать пакет эталонов.','Could not select the reference pack.');
+        status.textContent=t("Could not select the reference pack.");
         try{profile.value=await prefs.referenceProfile();}catch{}
       }finally{profile.disabled=false;}
     };

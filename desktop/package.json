@@ -19,6 +19,8 @@
     "productName": "Gwent Live",
     "files": [
       "main.cjs",
+      "locale.js",
+      "locales/ru.js",
       "lan.cjs",
       "lan-cert.cjs",
       "game-preload.cjs",

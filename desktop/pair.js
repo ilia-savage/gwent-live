@@ -1,19 +1,18 @@
 'use strict';
 
-const ru = navigator.language.startsWith('ru');
-const t = (en, russian) => ru ? russian : en;
+const {t, code: uiLanguage} = globalThis.desktopLocale(navigator.language);
 const title = document.getElementById('title');
 const message = document.getElementById('message');
 const button = document.getElementById('pair');
 const code = location.hash.slice(1);
 const valid = /^[A-Za-z0-9_-]{32}$/.test(code);
-document.documentElement.lang = ru ? 'ru' : 'en';
-document.title = title.textContent = t('Connect to Gwent Live', 'Подключение к Gwent Live');
+document.documentElement.lang = uiLanguage;
+document.title = title.textContent = t("Connect to Gwent Live");
 message.textContent = valid
-  ? t('Confirm that you want to connect this device.', 'Подтвердите подключение этого устройства.')
-  : t('Scan a new QR code in the Windows app.', 'Отсканируйте новый QR-код из приложения Windows.');
+  ? t("Confirm that you want to connect this device.")
+  : t("Scan a new QR code in the Windows app.");
 button.hidden = !valid;
-button.textContent = t('Connect', 'Подключить');
+button.textContent = t("Connect");
 
 function hasSavedCalibration() {
   return new Promise(resolve => {
@@ -58,7 +57,7 @@ button.onclick = async () => {
     await applyDefaults(invitation);
     location.replace(invitation.page);
   } catch {
-    message.textContent = t('Connection failed. Request a new QR code.', 'Подключиться не удалось. Создайте новый QR-код.');
+    message.textContent = t("Connection failed. Request a new QR code.");
     button.hidden = true;
   }
 };

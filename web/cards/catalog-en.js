@@ -2,7 +2,7 @@
 ((root)=>{
   'use strict';
   // Presentation only: never alias or remove edition-specific game records.
-  const legacyCounterparts = {
+  const editionCounterparts = {
   "geralt-of-rivia-neutral": "retail-2025-geralt",
   "cirilla-fiona-elen-riannon-neutral": "retail-2025-ciri",
   "hjalmar-skellige": "retail-2025-hjalmar",
@@ -21,7 +21,7 @@
 };
   function deck(profile,language='en'){return profile==='en'||profile==='ru'?profile:language==='ru'?'ru':'en';}
   function visible(card,profile,language='en'){
-    return deck(profile,language)==='ru'?!card.id.startsWith('retail-2025-'):!Object.hasOwn(legacyCounterparts,card.id);
+    return deck(profile,language)==='ru'?!card.id.startsWith('retail-2025-'):!Object.hasOwn(editionCounterparts,card.id);
   }
   root.GwentCatalogView={deck,visible,filter:(cards,profile,language)=>cards.filter(card=>visible(card,profile,language))};
 })(globalThis);

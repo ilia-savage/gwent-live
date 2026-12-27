@@ -13,7 +13,7 @@ import uuid
 import zipfile
 import zlib
 from pathlib import Path
-from backend.card_ids import ALIASES, LEGACY, canonical_id, migrate_ids, normalize_card
+
 
 # OpenCV checks this while reading image headers, before allocating pixels.
 os.environ.setdefault('OPENCV_IO_MAX_IMAGE_PIXELS', '30000000')
@@ -33,10 +33,6 @@ PACK_IMAGE = re.compile(r'images/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,119}\.(?:jpe?g|png|
 ARTWORK_IMAGE = re.compile(r'media/artwork-[0-9]{3}\.png')
 PACK_AUDIO = re.compile(r'audio/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,119}\.(?:mp3|wav)', re.I)
 VOICE_FIELDS = {'ru':'voices', 'en':'englishVoices'}
-CLASSIC_KAMBI = 'kambi-skellige'
-RETAIL_KAMBI = 'retail-2025-kambi'
-# The published retail sample originally used the classic card ID.
-RETAIL_KAMBI_FILE = 'reference-f84adc7177bea90ad98363ea3fa1ac42d20e34b14eb593876208a23f9cdf0410.jpg'
 LEADER_BACK_FACTIONS = {
     '__back_nilfgaard': 'Nilfgaard',
     '__back_northern_realms': 'Northern Realms',
@@ -106,7 +102,7 @@ def read_pack(archive, folder, limit, format_name):
     if (not isinstance(document, dict) or document.get('format') != format_name
             or type(document.get('version')) is not int or document['version'] != 1):
         raise ReferencePackError('manifest')
-    return files, migrate_ids(document)
+    return files, document
 
 
 def read_reference_pack(archive):
@@ -168,58 +164,30 @@ class RegistryStore:
         self.directory.mkdir(parents=True, exist_ok=True)
         self.media = self.directory / 'media'
         self.media.mkdir(exist_ok=True)
-        self.base = migrate_ids(cards)
+        self.base = copy.deepcopy(cards)
         self.base_refs = self.optional_manifest('user-references.json', [])
         self.base_refs.extend(self.optional_manifest('retail-references.json', []))
         self.base_voices = self.optional_manifest('card-sounds.json', {'language':'ru', 'cards':{}})
         self.english_voices = self.optional_manifest('card-sounds-en.json', {'cards':{}})
         for card in self.base:
-            normalize_card(card)
-            if not card.get('images'):
-                card['images'] = LEGACY['cards'].get(card['id'], {}).get('images', [])
             card['images'] = [path for path in card.get('images', []) if self.has_asset(path)]
         self.base_refs = [entry for entry in self.base_refs if self.has_asset(entry['image'])]
         self.lock = threading.RLock()
         self.db = sqlite3.connect(self.directory/'registry.sqlite3', check_same_thread=False)
         self.db.execute('CREATE TABLE IF NOT EXISTS catalogue (id INTEGER PRIMARY KEY CHECK(id=1),revision INTEGER NOT NULL,overrides TEXT NOT NULL)')
         row = self.db.execute('SELECT revision,overrides FROM catalogue WHERE id=1').fetchone()
-        self.revision, self.overrides = (row[0], migrate_ids(json.loads(row[1]))) if row else (0, {})
-        if row and json.loads(row[1]) != self.overrides:
-            with self.db:
-                self.revision += 1
-                self.db.execute('UPDATE catalogue SET revision=?,overrides=? WHERE id=1',
-                                (self.revision, json.dumps(self.overrides, ensure_ascii=False)))
+        self.revision, self.overrides = (row[0], json.loads(row[1])) if row else (0, {})
         self.db.execute('CREATE TABLE IF NOT EXISTS reference_packs (id TEXT PRIMARY KEY)')
         self.db.execute('CREATE TABLE IF NOT EXISTS artwork_candidates (card_id TEXT NOT NULL, photo BLOB NOT NULL)')
-        with self.db:
-            for old, new in ALIASES.items():
-                self.db.execute('UPDATE artwork_candidates SET card_id=? WHERE card_id=?', (new, old))
         self.db.execute('CREATE TABLE IF NOT EXISTS reference_sources (path TEXT PRIMARY KEY, profile TEXT NOT NULL)')
         self.db.execute('CREATE TABLE IF NOT EXISTS reference_settings (id INTEGER PRIMARY KEY CHECK(id=1), profile TEXT NOT NULL)')
         self.db.execute('CREATE TABLE IF NOT EXISTS camera_settings (id INTEGER PRIMARY KEY CHECK(id=1), settings TEXT NOT NULL)')
         self.db.commit()
         self.artwork_revision = 0
-        self._import_reference_pack('retail-2025-rulebook-v1', 'data/reference-images/retail-2025/')
-        self._import_reference_pack('retail-2025-rulebook-v2', 'data/reference-images/retail-2025-rulebook-v2/')
-        self._migrate_retail_kambi()
-
-    def _migrate_retail_kambi(self):
-        path = 'media/'+RETAIL_KAMBI_FILE
-        old_references = self.overrides.get(CLASSIC_KAMBI, {}).get('references', [])
-        if path not in old_references or not any(card['id']==RETAIL_KAMBI for card in self.base):
-            return
-        updated = copy.deepcopy(self.overrides)
-        retail_references = updated.setdefault(RETAIL_KAMBI, {}).setdefault('references', [])
-        if path not in retail_references:
-            if len(retail_references) >= REFERENCES_PER_CARD:
-                return
-            retail_references.append(path)
-        updated[CLASSIC_KAMBI]['references'].remove(path)
-        self._commit_pack(updated, [], self.directory)
 
     def optional_manifest(self, name, default):
         try:
-            return migrate_ids(json.loads((self.root/'data'/name).read_text(encoding='utf-8')))
+            return json.loads((self.root/'data'/name).read_text(encoding='utf-8'))
         except FileNotFoundError:
             return default
 
@@ -229,32 +197,6 @@ class RegistryStore:
             return True
         except (ValueError, OSError):
             return False
-
-    def _import_reference_pack(self, pack_id, prefix):
-        """Append new shipped scans once, even to cards edited before the import.
-
-        Saved editor records contain explicit reference lists. Without this
-        migration they would hide newly shipped scans. Later manual deletions
-        remain authoritative; voices, covers and all rules are left untouched.
-        """
-        entries=[e for e in self.base_refs if e['image'].startswith(prefix)]
-        if not entries or self.db.execute('SELECT 1 FROM reference_packs WHERE id=?',(pack_id,)).fetchone():
-            return
-        updated=copy.deepcopy(self.overrides)
-        changed=False
-        for entry in entries:
-            card=updated.get(entry['cardId'])
-            if card is not None and 'references' in card and entry['image'] not in card['references']:
-                self.resolve(entry['image'])
-                card['references'].append(entry['image'])
-                changed=True
-        with self.db:
-            if changed:
-                self.db.execute('INSERT OR REPLACE INTO catalogue VALUES (1,?,?)',(self.revision+1,json.dumps(updated,ensure_ascii=False)))
-            self.db.execute('INSERT INTO reference_packs VALUES (?)',(pack_id,))
-        if changed:
-            self.overrides=updated
-            self.revision+=1
 
     def cards(self):
         with self.lock:
@@ -266,7 +208,6 @@ class RegistryStore:
                 if key in cards and card.keys() <= {'references', 'recognitionEnabled', *VOICE_FIELDS.values()}:
                     cards[key] = {**base, **copy.deepcopy(card)}
                     continue
-                card = normalize_card(dict(card, id=key))
                 cards[key] = {**base, **copy.deepcopy(card), '_edited': True,
                               '_editedName': card.get('name', base.get('name')) != base.get('name'),
                               '_editedDescription': card.get('description', base.get('description')) != base.get('description')}
@@ -538,7 +479,7 @@ class RegistryStore:
                     if sum(e.file_size for e in entries)>768_000_000 or sum(e.compress_size for e in entries)>CATALOG_PACK_LIMIT:raise ReferencePackError('size')
                     info=files.get('manifest.json')
                     if not info or info.file_size>CATALOG_MANIFEST_LIMIT:raise ReferencePackError('manifest')
-                    manifest=migrate_ids(json.loads(archive.read(info)))
+                    manifest=json.loads(archive.read(info))
                     if not isinstance(manifest,dict) or manifest.get('format')!='gwent-catalog-pack' or type(manifest.get('version')) is not int or manifest['version']!=1:raise ReferencePackError('manifest')
                     rows=manifest.get('cards');backs=manifest.get('backs',{});profiles=manifest.get('profiles',{})
                     if not isinstance(rows,list) or not 1<=len(rows)<=500 or not isinstance(backs,dict) or set(backs)-LEADER_BACK_FACTIONS.keys() or not isinstance(profiles,dict):raise ReferencePackError('manifest')
@@ -687,8 +628,6 @@ class RegistryStore:
                             raise ReferencePackError('card', card_id)
                         raw = archive.read(name)
                         filename = 'reference-'+hashlib.sha256(raw).hexdigest()+'.jpg'
-                        if card_id == CLASSIC_KAMBI and filename == RETAIL_KAMBI_FILE and RETAIL_KAMBI in known:
-                            card_id = RETAIL_KAMBI
                         owner = owners.setdefault(filename, card_id)
                         if owner != card_id:
                             raise ReferencePackError('duplicate', name)
@@ -782,7 +721,6 @@ class RegistryStore:
         self.revision += 1
 
     def learn_reference(self, card_id, variant, revision, blob):
-        card_id = canonical_id(card_id)
         photo = normalize_photo(blob)
         path = 'media/reference-'+hashlib.sha256(photo).hexdigest()+'.jpg'
         with self.lock:
@@ -874,7 +812,6 @@ class RegistryStore:
                 return {'added':len(added), 'cards':affected, 'language':language}
 
     def validate(self, raw):
-        raw = migrate_ids(raw)
         if not isinstance(raw,dict):raise ValueError('Missing card')
         key=raw.get('id')
         if not isinstance(key,str) or not re.fullmatch(r'[\w-]{3,160}',key) or key.startswith('__'):

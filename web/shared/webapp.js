@@ -6,7 +6,7 @@
     document.documentElement.classList.add('paired-phone');
     document.documentElement.dataset.phoneRole=phoneRole;
   }
-  // Keep internal navigation in the installed app, including older saved links.
+  // Keep internal navigation in the installed app.
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(standalone){
     document.documentElement.classList.add('standalone');
