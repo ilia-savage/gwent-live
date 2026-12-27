@@ -100,6 +100,26 @@ npm run package:windows
 
 The unsigned NSIS installer appears in `desktop/dist/`. To run the desktop app without installing it, use `npm start` from `desktop/` after building the backend and running `npm ci`. The desktop app uses the existing Gwent Tabletop Companion profile if one is present.
 
+### Publish a Windows release
+
+The [Windows release workflow](https://github.com/ilia-savage/gwent-live/actions/workflows/windows-release.yml) builds on a fresh GitHub-hosted Windows runner. Use **Run workflow** on `main` to test packaging without publishing. The installer is available as a workflow artifact for three days.
+
+To publish from a reviewed, clean checkout on `main`, update the version in both desktop package files, commit the change, then push the matching tag. For example, for the next beta after `0.1.0-beta.31` run these commands in PowerShell from the repository root.
+
+```powershell
+npm --prefix desktop version 0.1.0-beta.32 --no-git-tag-version
+git diff -- desktop/package.json desktop/package-lock.json
+git add desktop/package.json desktop/package-lock.json
+git commit -m "Prepare Gwent Live 0.1.0-beta.32"
+git push origin main
+git tag v0.1.0-beta.32
+git push origin refs/tags/v0.1.0-beta.32
+```
+
+A tag like `v1.0.0` creates a stable release. A suffix like `-beta.32` creates a prerelease. The workflow checks the tag against the package version, extracts the installer, verifies the bundled assets, and checks the SHA-256 digest again before publishing. Only the installer is uploaded to the release. GitHub also provides source archives of the tagged commit.
+
+Review all tracked files **before pushing**. The checks catch common private file types and unexpected build inputs, but cannot identify personal information embedded in ordinary source files or catalog entries. The download link at the top of this README is version-specific. Update it after publishing the build you want to recommend.
+
 ## Build a local Docker image
 
 ```sh
