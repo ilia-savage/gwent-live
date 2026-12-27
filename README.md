@@ -1,10 +1,70 @@
-# Gwent Live
+<p align="center">
+  <img src="web/favicon.png" width="80" alt="">
+</p>
 
-An unofficial companion for tabletop Gwent. The browser app and Windows desktop app share a Python server and a Node.js rules engine. English and Russian interfaces are included.
+<h1 align="center">Gwent Live</h1>
 
-## Run locally
+<p align="center">
+  An unofficial scorekeeper for tabletop Gwent.<br>
+  Play with physical cards while Gwent Live tracks row scores, rounds, and lives.
+</p>
 
-Install Python 3.12 and Node.js 22.23.4 with npm. Run the following commands from the repository root. The browser app needs no npm install.
+<p align="center">
+  <strong><a href="https://github.com/ilia-savage/gwent-live/releases/download/v0.1.0-beta.31/Gwent-Live-0.1.0-beta.31-Windows-x64.exe">Download Gwent Live for Windows x64 (.exe)</a></strong><br>
+  <sub>v0.1.0-beta.31 · 194 MB · Unsigned beta · <a href="https://github.com/ilia-savage/gwent-live/releases/tag/v0.1.0-beta.31">Release notes and SHA-256 checksum</a></sub>
+</p>
+
+## Play your first match
+
+The Windows installer includes everything you need for manual scoring. You can start with just your cards and a PC.
+
+1. Run the installer and open **Gwent Live**. Choose English or Russian.
+2. Select **Manually**, click **Next**, then choose **Start match**.
+3. On **Game**, choose **Add a card**. Enter the card name, check the side and row, then choose **Add card**.
+4. As you play, use the weather controls or select **Horn** beside a row. Choose **End round** to settle the round. If you use the **Players** screen, the round ends automatically when both players pass.
+
+<p align="center">
+  <img src="docs/screenshots/game.png" width="680" alt="Round one with Rowan at 65 and Avery at 73. The board shows all six row totals and each card’s adjusted strength.">
+</p>
+
+## Features
+
+- **See how each score adds up.** Check individual strength changes from weather, Commander's Horn, Tight Bond, and Morale Boost. In the match above, Rowan's Horn doubles the ranged row from 12 to 24.
+- **Share one screen across the table.** The **Players** view faces each score toward the person reading it. Both players can see their lives, read ability reminders, and pass from their side.
+- **Choose how to add cards.** Pick cards from the built-in catalog or set up a camera to recognize cards on your board.
+- **Customize your collection.** Edit cards and add your own recognition photos in **Cards**. Built-in sound cues work without an optional voice pack.
+
+| Choose a board layout | Put a phone between the players |
+| :---: | :---: |
+| ![Setup wizard showing manual and camera modes and the zones on the 2025 board](docs/screenshots/board-setup.png) | ![Players view with opposing scores, Medic reminders, and a Pass button for each player](docs/screenshots/players.png) |
+
+## Connect a phone
+
+To use a phone as a shared scoreboard or an overhead camera, connect it and your Windows PC to the same trusted home network.
+
+1. In the desktop app, open **Connect a phone**, select the Wi-Fi or Ethernet address of your PC, and choose **Enable access**.
+2. On first use, choose **Save certificate** and follow the in-app instructions to install the Gwent Live certificate from your PC on the phone.
+3. Choose **Players** for the scoreboard or **Camera** for recognition. Scan the one-time QR code with your phone and confirm the connection. The code expires after five minutes.
+
+## Set up camera recognition
+
+You'll need a camera with a steady view of the whole board and **your own reference photos** of the cards. The installer doesn't include a photo collection.
+
+1. Open **Settings → Run the setup wizard**. Choose **With a camera** and select the layout that matches your board. Check the row and leader positions in the preview.
+2. Choose **On this device** or **On a separate phone**. For a phone, follow the [pairing steps](#connect-a-phone) above.
+3. Choose **Import reference photos (ZIP)** if you have a collection. To add one card at a time, open **Cards**, select a card, add **Recognition photos**, enable **Recognize with camera**, and choose **Save card**.
+4. On **Camera**, frame the empty board, mark its four corners, and check that the zones line up. Capture the empty board before placing both leaders.
+
+The board layout is shared across devices. Calibrate on the device running the camera and repeat calibration if you move it.
+
+## Run from source
+
+Install Python 3.12 and Node.js 22.23.4 with npm. The browser app uses a Python server and a Node.js rules engine. You can skip `npm install` for the browser app.
+
+```sh
+git clone https://github.com/ilia-savage/gwent-live.git
+cd gwent-live
+```
 
 ### Windows PowerShell
 
