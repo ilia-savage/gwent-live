@@ -335,6 +335,8 @@ globalThis.GwentTranslations.ru = {
     "fast scan": "быстрый поиск",
     "Find and play the matching Muster units from your deck and hand.": "Найдите и выложите подходящие отряды с этой способностью из колоды и руки.",
     "Find by artwork": "Искать по иллюстрации",
+    "No matching cards": "Карты не найдены",
+    "Skip to editor": "Перейти к редактору",
     "Find cards": "Поиск карт",
     "For example, Geralt of Rivia": "Например, Геральт из Ривии",
     "Found: {found}. Remembered and counted: {length}. References searched: {pool} of {references}. {scopeNote}{timing} {mode}. Cards are confirmed after 2–4 checks. A card is removed after three checks show its place is empty.": "Найдено сейчас: {found}. В памяти и счёте: {length}. Эталонов в поиске: {pool} из {references}. {scopeNote}{timing} {mode}. Подтверждение каждой карты: 2–4 проверки; удаление — только после трёх проверок пустого места.",

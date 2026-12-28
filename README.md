@@ -38,6 +38,17 @@ The Windows installer includes everything you need for manual scoring. You can s
 | :---: | :---: |
 | ![Setup wizard showing manual and camera modes and the zones on the 2025 board](docs/screenshots/board-setup.png) | ![Players view with opposing scores, Medic reminders, and a Pass button for each player](docs/screenshots/players.png) |
 
+## Browse and edit cards
+
+Open **Cards** and search by name or faction. Each result shows its strength and faction. Select a card to edit its stats, abilities, or media, then choose **Save card**. If you add your own cover or recognition photo, a preview appears beside the card name.
+
+<p align="center">
+  <img src="docs/screenshots/cards.png" width="73%" alt="Desktop card editor with the shared catalog beside the stats and abilities for Mysterious Elf.">
+  <img src="docs/screenshots/cards-mobile.png" width="22%" alt="Narrow layout with a search for Geralt, one matching card, and the Save card button.">
+</p>
+
+**Keyboard shortcuts** — Press **Tab** from search to enter the results. Use **↑** and **↓** to move, **Home** or **End** to jump to the first or last result, and **Enter** to select. Press **Tab** again to leave the list.
+
 ## Connect a phone
 
 To use a phone as a shared scoreboard or an overhead camera, connect it and your Windows PC to the same trusted home network.

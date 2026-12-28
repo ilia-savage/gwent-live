@@ -79,7 +79,65 @@ async function rebuildIndex(){if(busy)return;lock(true);lastIndexError=null;try{
 
 function fileUrl(path){return '/api/cards/file/'+path.split('/').map(encodeURIComponent).join('/');}
 function visibleCards(){return globalThis.GwentCatalogView.filter(doc.cards,doc.referenceProfile,english?'en':'ru');}
-function list(){if(!doc)return;const query=searchKey($('search').value);$('count').textContent=visibleCards().length;$('card-list').replaceChildren();for(const card of visibleCards().filter(c=>searchKey([c.name,cardName(c),c.faction,faction(c.faction)].join(' ')).includes(query))){const b=document.createElement('button');b.type='button';b.className='card-choice'+(selected===card.id?' active':'');b.textContent=cardName(card);const small=document.createElement('small');small.textContent=(faction(card.faction)||t("No faction"))+' · '+card.power;b.append(small);b.onclick=async()=>{if(busy||!await confirmEdits())return;select(doc.cards.find(c=>c.id===card.id)||card);};$('card-list').append(b);}}
+function cardChoice(card){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='card-choice';
+  if(selected===card.id)button.setAttribute('aria-current','true');
+
+  const strength=document.createElement('span');
+  strength.className='strength';
+  strength.textContent=card.power;
+  strength.title=t("Strength");
+  button.setAttribute('aria-label',[cardName(card),faction(card.faction)||t("No faction"),strength.title+' '+card.power].join(', '));
+  const name=document.createElement('span');
+  name.textContent=cardName(card);
+  const group=document.createElement('small');
+  group.textContent=faction(card.faction)||t("No faction");
+  name.append(group);
+  button.append(strength,name);
+  button.onclick=async()=>{
+    if(busy||!await confirmEdits())return;
+    select(doc.cards.find(c=>c.id===card.id)||card);
+    const current=$('card-list').querySelector('[aria-current]');
+    current?.focus({preventScroll:true});
+    form.closest('.workspace').scrollTop=0;
+  };
+  return button;
+}
+
+function list(){
+  if(!doc)return;
+  const query=searchKey($('search').value);
+  const cards=visibleCards();
+  const matches=query?cards.filter(c=>searchKey([c.name,cardName(c),c.faction,faction(c.faction)].join(' ')).includes(query)):cards;
+  $('count').textContent=matches.length;
+  $('no-results').hidden=matches.length!==0;
+  const buttons=matches.map(cardChoice);
+  const current=buttons.find(button=>button.hasAttribute('aria-current'))||buttons[0];
+  for(const button of buttons)button.tabIndex=button===current?0:-1;
+  $('card-list').replaceChildren(...buttons);
+}
+// Keep the full catalog one Tab stop away from the editor. Enter still checks unsaved edits.
+$('card-list').onkeydown=event=>{
+  const list=event.currentTarget;
+  const button=event.target;
+  if(button.parentElement!==list||event.altKey||event.ctrlKey||event.metaKey)return;
+  const targets={
+    ArrowUp:button.previousElementSibling,
+    ArrowDown:button.nextElementSibling,
+    Home:list.firstElementChild,
+    End:list.lastElementChild
+  };
+  if(!Object.hasOwn(targets,event.key))return;
+  event.preventDefault();
+  const next=targets[event.key];
+  if(!next)return;
+  button.tabIndex=-1;
+  next.tabIndex=0;
+  next.focus();
+};
+
 const voiceLanguage=$('voice-edit-language');
 voiceLanguage.value=(document.documentElement.lang==='ru'?'ru':'en');
 const voiceField=()=>voiceLanguage.value==='en'?'englishVoices':'voices';
@@ -89,6 +147,13 @@ function visibleReference(path){
   return profile==='all'||source==='personal'||source===profile;
 }
 function media(){
+  const preview=$('card-preview');
+  const path=draft.images?.[0]||draft.references?.find(visibleReference);
+  preview.hidden=!path;
+  preview.onerror=()=>{preview.hidden=true;};
+  if(path)preview.src=fileUrl(path);
+  else preview.removeAttribute('src');
+
   for(const [field,id,audio]of [['images','covers',false],['references','references',false],[voiceField(),'voices',true]]){
     const host=$(id);
     const paths=draft[field]??=[];
@@ -159,7 +224,7 @@ async function upload(event,field,kind){
   finally{lock(false);}
 }
 
-$('cover-upload').onchange=e=>upload(e,'images','image');$('reference-upload').onchange=e=>upload(e,'references','image');$('voice-upload').onchange=e=>upload(e,voiceField(),'audio');$('search').oninput=list;
+$('cover-upload').onchange=e=>upload(e,'images','image');$('reference-upload').onchange=e=>upload(e,'references','image');$('voice-upload').onchange=e=>upload(e,voiceField(),'audio');$('search').oninput=()=>{list();$('card-list').scrollTop=0;};
 for(const label of document.querySelectorAll('.catalog-transfers label.upload'))label.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();const input=label.querySelector('input');if(!input.disabled)input.click();}};
 function transferStatus(message,error=false){$('transfer-status').textContent=message;$('transfer-status').classList.toggle('error',error);if(error)notify('transfer-error',t("Import and export"),message,{tone:'error'});else dismissNotice('transfer-error');}
 let pendingCatalog=null;
