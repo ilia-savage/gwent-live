@@ -6,6 +6,7 @@ Var removeGwentConfiguration
 
 LangString removeConfigurationPrompt 1033 "Also delete all Gwent Live settings and saved data?$\r$\n$\r$\nThis removes matches, calibration, imported card photos, voices and phone certificates. Choose No to keep them for a later installation."
 !include "${__FILEDIR__}\locales\ru.nsh"
+!include "${__FILEDIR__}\locales\pl.nsh"
 
 !endif
 

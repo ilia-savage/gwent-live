@@ -15,6 +15,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from http.cookies import CookieError, SimpleCookie
 from urllib.parse import urlsplit, unquote, parse_qs
 from backend.game_store import GameStore
+from backend.retail_illustrations import MIN_POINTS, RetailIllustrations, illustration_hits, thumbnail, unresolved_features
 
 from backend.registry_store import RegistryStore, Conflict, ReferencePackError, REFERENCE_PACK_LIMIT, CATALOG_PACK_LIMIT, LEADER_BACK_FACTIONS
 from backend.mat_calibration import orient_mat
@@ -22,7 +23,7 @@ from backend.leader_back_recognition import LeaderBackTemplates
 from backend.reference_features import ReferenceFeatures
 from backend.recognition_index import RecognitionIndex
 from backend.vision_acceleration import (
-    foreground_mask, feature_bounds, find_repeat_copy, find_frame_repeat, inside_card, CudaMatcher, MatTracker, KnownFeatureCache
+    foreground_masks, feature_bounds, find_repeat_copy, find_frame_repeat, inside_card, CudaMatcher, MatTracker, KnownFeatureCache
 )
 
 import cv2
@@ -94,7 +95,7 @@ def recognition_scope(cards,state):
     return {'cardIds':ids,'factions':sorted(factions)}
 
 class Recognizer:
-    def __init__(self, cards, entries=None, media_root=None, *, artwork=None, profile='all'):
+    def __init__(self, cards, entries=None, media_root=None, *, artwork=None, profile='all', illustrations=()):
         self.sift = cv2.SIFT_create(nfeatures=700, contrastThreshold=.025)
         self.refs = []
         reference_features = ReferenceFeatures(media_root)
@@ -102,6 +103,7 @@ class Recognizer:
         self.fiend_templates = {}
         self.left_templates = {}
         self.artwork_only = artwork is not None
+        self.illustrations = RetailIllustrations(illustrations, cards)
         signatures = {}
         for card in cards:
             signature=(card.get('power'),card.get('row'),bool(card.get('hero') or card.get('ability')=='hero'),tuple(sorted(set(card.get('abilities',[])+[card.get('ability','none')])-{'none','hero'})))
@@ -150,6 +152,9 @@ class Recognizer:
                     continue
                 index = len(self.refs)
                 self.refs.append({'id': card['id'], 'kind':card.get('type'),'faction':card.get('faction'), 'size': image.shape[::-1], 'points': np.float32(reference_points)})
+                # The fiend pair shares art and requires the printed strength.
+                if profile == 'en' and artwork is None and card['id'] not in self.fiend_templates and card.get('type') != 'leader-back':
+                    self.refs[-1]['illustration'] = thumbnail(image)
                 descriptors.append(desc)
                 owners.extend((index, i) for i in range(len(desc)))
         self.owners = owners
@@ -183,8 +188,8 @@ class Recognizer:
             self.matcher.train()
         self.cpu_scope=None
         self.known_features=KnownFeatureCache()
-    def scan(self, image, reference=None,card_ids=None,verify_known=True):
-        if not self.refs:
+    def scan(self, image, reference=None,card_ids=None,verify_known=True,*,retail_art=False):
+        if not self.refs and not (retail_art and self.illustrations.count):
             self.last_profile={'backend':'cpu','searchReferences':0,'featuresMs':0,'matchingMs':0,'geometryMs':0,'features':0}
             return []
         started = time.perf_counter()
@@ -192,7 +197,7 @@ class Recognizer:
         group_count=len(allowed) if allowed is not None else len(set(self.groups))
         used_gpu=self.gpu is not None and group_count>1
         search_references=sum(allowed is None or g in allowed for g in self.groups)
-        mask = foreground_mask(image, reference)
+        mask, occupied_pixels = foreground_masks(image, reference)
         foreground_coverage=round(float(np.count_nonzero(mask))/mask.size,3) if mask is not None else 1.
         gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
         # Normalize the opponent's half before feature extraction. Both halves
@@ -245,7 +250,7 @@ class Recognizer:
                 used_gpu=False
                 reused={}
                 matched=self.cpu_matches(desc,allowed)
-        else:matched=self.cpu_matches(desc,allowed,single_card=group_count==1)
+        else:matched=self.cpu_matches(desc,allowed,single_card=group_count==1) if self.refs else []
         for query,train in matched:
             group=int(self.owner_groups[train])
             groups.setdefault(group, []).append((self.source_points[train],query))
@@ -385,6 +390,19 @@ class Recognizer:
                 if result is not None:
                     record(reference,*result,catalog_match=False)
                     break
+        art_features = 0
+        if retail_art:
+            free = unresolved_features(gray.shape, occupied_pixels, points, found)
+            art_features = int(np.count_nonzero(free))
+            if art_features >= MIN_POINTS:
+                if self.illustrations.count:
+                    hits = self.illustrations.search(gray, points, desc, found, card_ids, free)
+                else:
+                    candidates = ((q, index) for q, index in matched if free[q])
+                    hits = illustration_hits(gray, self.refs, self.owners, points, candidates, found)
+                for ref, polygon, queries, score in hits:
+                    record(ref, polygon, queries, catalog_match=False)
+                    found[-1].update(method='retail-art', confidence=round(score, 3))
         known_cards=sum(sum(q in reused for q in card['_queries'])>=6 for card in found)
         if used_gpu:
             known.remember(points,desc,dict(matched),radii,catalog_verified)
@@ -395,6 +413,8 @@ class Recognizer:
         for card in found:
             for key in ['_center','_polygon','_area','_queries']:card.pop(key,None)
         self.last_profile={'featuresMs':round((extracted-started)*1000),'matchingMs':round((matched_at-extracted)*1000),'geometryMs':round((time.perf_counter()-matched_at)*1000),'features':len(points),'foreground':mask is not None,'backend':'cuda' if used_gpu else 'cpu'}
+        if retail_art:
+            self.last_profile['retailArtFeatures'] = art_features
         self.last_profile['searchReferences']=search_references
         self.last_profile['foregroundCoverage']=foreground_coverage
         self.last_profile.update(knownFeatures=len(reused),knownCards=known_cards,fullCheck=full_check)
@@ -614,10 +634,14 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(request,dict):raise ValueError('Expected a JSON object')
             if route == '/api/camera-settings':
                 if type(request.get('seed',False)) is not bool:raise ValueError('Invalid seed flag')
-                self.json_response(REGISTRY.camera_settings(request.get('settings'),request.get('seed',False)));return
+                patch = request.get('settings')
+                result = REGISTRY.camera_settings(patch, request.get('seed', False))
+                if patch and patch.get('retail-art') and result['referenceProfile'] == 'en':
+                    INDEX.request()
+                self.json_response(result);return
             if route == '/api/cards/reference-profile':
                 with REGISTRY_MUTATION:
-                    REGISTRY.set_reference_profile(request.get('profile'))
+                    REGISTRY.set_reference_profile(request.get('profile'), seed=request.get('seed') is True)
                     INDEX.profile_changed()
                 self.json_response({'profile':REGISTRY.reference_profile()});return
             if route == '/api/vision/learn':
@@ -676,6 +700,7 @@ class Handler(BaseHTTPRequestHandler):
                         if not preview and (result['cards'] or result['backs']):INDEX.request()
                     elif route == '/api/cards/artwork-pack':
                         result = REGISTRY.import_artwork_pack(upload)
+                        if result.get('retail'):INDEX.request()
                     elif route == '/api/cards/voice-pack':
                         result = REGISTRY.import_voice_pack(upload)
                         if result['added']:
@@ -858,17 +883,23 @@ class Handler(BaseHTTPRequestHandler):
                             if card:
                                 fields=('id','name','nameEn','type','row','power','faction','description','descriptionEn','abilities','ability','weather','hero','agile','_editedName','_editedDescription')
                                 hit['card']={key:card[key] for key in fields if key in card}
-                    result = {'suggestions':suggestions,'revision':revision}
+                    result = {'suggestions':suggestions,'revision':revision,
+                              'referenceProfile':REGISTRY.reference_profile() if REGISTRY else 'all'}
                 else:
                     recognizer = INDEX.for_scan()
                     if recognizer is None:
                         self.json_response({'error':'Updating the selected reference index'},503);return
                     scope=None if request.get('fullSearch') is True else recognition_scope(REGISTRY.cards() if REGISTRY else CARDS,GAME_STORE.read().get('state') if GAME_STORE else None)
-                    found=recognizer.scan(image,reference,card_ids=scope['cardIds'] if scope else None,verify_known=request.get('verifyKnown',request.get('fullSearch') is not True) is not False)
+                    settings = REGISTRY.camera_settings() if REGISTRY else {}
+                    retail_art = settings.get('referenceProfile') == 'en' and settings['settings'].get('retail-art', False)
+                    if retail_art and not recognizer.refs and recognizer.illustrations.count and recognizer.illustrations.matcher is None:
+                        self.json_response({'error':'Updating the selected reference index'},503);return
+                    found=recognizer.scan(image,reference,retail_art=retail_art,card_ids=scope['cardIds'] if scope else None,verify_known=request.get('verifyKnown',request.get('fullSearch') is not True) is not False)
                     if request.get('leaderZones'):
                         found.extend(recognizer.back_templates.scan(image, request['leaderZones'], found))
                     recognizer.last_profile['scopeFactions']=scope['factions'] if scope else []
                     result={'cards':found,'references':len(recognizer.refs),'profile':recognizer.last_profile,
+                            'retailIllustrations':recognizer.illustrations.count if retail_art else 0,
                             'artworkAvailable':bool(REGISTRY and REGISTRY.has_artwork())}
             self.json_response({**result,'processingMs':round((time.perf_counter()-started)*1000)})
         except (ValueError, KeyError, cv2.error) as error:

@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Gwent Live",
+  "short_name": "Gwent Live",
+  "description": "Punktacja, rozpoznawanie kart i katalog do planszowego Gwinta",
+  "lang": "pl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#190a09",
+  "theme_color": "#190a09",
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kamera planszy",
+      "url": "./camera.html"
+    },
+    {
+      "name": "Gracze",
+      "url": "./players.html"
+    },
+    {
+      "name": "Edytor kart",
+      "url": "./cards.html"
+    }
+  ]
+}

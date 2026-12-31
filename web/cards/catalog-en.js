@@ -23,5 +23,11 @@
   function visible(card,profile,language='en'){
     return deck(profile,language)==='ru'?!card.id.startsWith('retail-2025-'):!Object.hasOwn(editionCounterparts,card.id);
   }
-  root.GwentCatalogView={deck,visible,filter:(cards,profile,language)=>cards.filter(card=>visible(card,profile,language))};
+  // The artwork pack uses the original IDs. Only adapt the suggestion for review.
+  function artworkCandidate(hit,cards,profile,language){
+    const original=hit.card||cards.find(card=>card.id===hit.cardId);
+    if(!original||deck(profile,language)!=='en'||!Object.hasOwn(editionCounterparts,original.id))return original;
+    return cards.find(card=>card.id===editionCounterparts[original.id])||original;
+  }
+  root.GwentCatalogView={deck,visible,artworkCandidate,filter:(cards,profile,language)=>cards.filter(card=>visible(card,profile,language))};
 })(globalThis);

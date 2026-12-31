@@ -1,6 +1,6 @@
 {
   "name": "gwent-tabletop-companion",
-  "version": "0.1.0-beta.33",
+  "version": "0.1.0-beta.34",
   "description": "An unofficial companion for physical Gwent games",
   "author": "Ilya (ilia-savage)",
   "license": "MIT",
@@ -21,6 +21,7 @@
       "main.cjs",
       "locale.js",
       "locales/ru.js",
+      "locales/pl.js",
       "lan.cjs",
       "lan-cert.cjs",
       "game-preload.cjs",
@@ -63,7 +64,8 @@
       "include": "installer.nsh",
       "installerLanguages": [
         "en_US",
-        "ru_RU"
+        "ru_RU",
+        "pl_PL"
       ]
     }
   },

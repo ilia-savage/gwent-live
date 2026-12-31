@@ -63,7 +63,13 @@
         </label>
         <label id="reference-profile-setting" hidden><span data-i18n>Card references used on all cameras</span>
           <select id="reference-profile"><option value="en" data-i18n>English retail deck and personal references</option><option value="ru" data-i18n>Russian deck and personal references</option><option value="personal" data-i18n>Personal references only</option></select>
+          <small data-i18n>For decks without their own photos, use English retail references. If artwork suggestions are installed, confirm any suggested card on the Camera page.</small>
         </label>
+        <div id="retail-art-setting" hidden>
+          <label><input type="checkbox" id="retail-art" data-preference="retail-art" aria-describedby="retail-art-help" disabled> <span data-i18n>Auto-identify by retail artwork (experimental)</span></label>
+          <p id="retail-art-status" role="status" hidden></p>
+          <p id="retail-art-help" data-i18n>For other languages with the same artwork. Select English retail and import the retail artwork ZIP in Cards. After four matching scans, cards count automatically. Check the score for mistakes.</p>
+        </div>
         <label><input id="camera-alert-setting" type="checkbox" data-preference="tracking-sound"> <span data-i18n>Sound an alert when the board is lost</span></label>
         <label><span data-i18n>Recognition detail</span>
           <select id="recognition-resolution" data-preference="recognition-resolution"><option value="960" data-i18n>High</option><option value="720" data-i18n>Fast</option></select>
@@ -90,7 +96,9 @@
       <a href="./settings.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg><span data-i18n>Settings</span></a>
   </nav>
   <script src="./locales/ru.js"></script>
+  <script src="./locales/pl.js"></script>
   <script src="./locales/cards-ru.js"></script>
+  <script src="./locales/cards-pl.js"></script>
   <script src="./rules.js"></script>
     <script src="./catalog-en.js"></script>
   <script src="./locale.js"></script>

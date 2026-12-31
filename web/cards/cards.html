@@ -22,7 +22,7 @@
 </div>
 <div class="pack-kind">
   <h3 data-i18n>Import artwork suggestions</h3>
-  <p data-i18n>Load an experimental artwork ZIP for the English retail edition. It replaces the previous suggestion pack. The camera offers suggestions on request for unidentified cards and waits for manual confirmation.</p>
+  <p data-i18n>Retail artwork ZIPs support experimental automatic recognition. Game artwork ZIPs provide manual suggestions. Each ZIP replaces only its own type.</p>
   <label class="upload" role="button" tabindex="0"><span data-i18n>Choose artwork ZIP</span><input id="artwork-pack" type="file" accept=".zip,application/zip" disabled></label>
 </div>
 <div class="pack-kind">
@@ -45,11 +45,18 @@
 <p id="no-results" hidden role="status" data-i18n>No matching cards</p>
 <div id="card-list" role="toolbar" aria-orientation="vertical" aria-label="Cards" data-i18n-aria-label></div></aside>
 <section class="workspace">
-<div class="sync"><p id="status" role="status" aria-live="polite" data-i18n="cards">Connecting to server…</p><p id="index-status"></p></div>
 <form id="editor" tabindex="-1">
 <div class="form-head" data-enter>
-<img id="card-preview" alt="" hidden>
-<h2 id="title" data-i18n>Choose a card</h2><button id="save" type="submit" data-i18n>Save card</button></div>
+  <img id="card-preview" alt="" hidden>
+  <div class="card-heading">
+    <h2 id="title" data-i18n>Choose a card</h2>
+    <div class="sync"><p id="status" role="status" aria-live="polite" data-i18n="cards">Connecting to server…</p><p id="index-status"></p></div>
+  </div>
+  <button id="save" type="submit">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+    <span data-i18n>Save card</span>
+  </button>
+</div>
 <fieldset id="fields" disabled><legend data-i18n>Card details</legend><div class="grid">
 <label><span data-i18n>Card name</span><input name="name" required maxlength="160"></label><label><span data-i18n>Permanent ID</span><input name="id" required maxlength="160"><small data-i18n>This permanent English ID links the card to its references and stays fixed after creation.</small></label>
 <label><span data-i18n>Faction</span><input name="faction" list="factions" maxlength="80"><datalist id="factions"><option>Neutral</option><option>Nilfgaard</option><option>Northern Realms</option><option>Monsters</option><option>Scoia’tael</option><option>Skellige</option><option>Special</option></datalist></label>
@@ -59,7 +66,15 @@
 <label><span data-i18n>Description or ability text</span><textarea name="description" rows="3" maxlength="6000"></textarea></label>
 <p id="english-description" hidden></p>
 <div class="notice" data-i18n>Base leaders use their card ID. Custom leader descriptions are displayed as instructions. Additional mechanics require changes to the game rules.</div>
-<h3 data-i18n>Abilities</h3><div id="abilities" class="toggles"></div><h3 data-i18n>Weather effect</h3><div id="weather" class="toggles"></div><small data-i18n>Set the effect explicitly when editing a weather card.</small>
+<section class="effects" aria-labelledby="abilities-heading">
+  <h3 id="abilities-heading" data-i18n>Abilities</h3>
+  <div id="abilities" class="toggles"></div>
+</section>
+<section class="effects" aria-labelledby="weather-heading">
+  <h3 id="weather-heading" data-i18n>Weather effect</h3>
+  <div id="weather" class="toggles"></div>
+  <small data-i18n>Set the effect explicitly when editing a weather card.</small>
+</section>
 <section class="media-section"><h3 data-i18n>In-game cover</h3><p data-i18n>The cover appears in the game. Reference photos are uploaded separately. JPG, PNG or WebP, up to 12 MB.</p><label class="upload"><span data-i18n>Upload cover</span><input id="cover-upload" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="covers" class="media-grid"></div></section>
 <section class="media-section"><h3><span data-i18n>Recognition photos</span> <span id="reference-count"></span></h3><p data-i18n>Up to 32 photos per card. Keep the whole card in frame, close up, with minimal glare and background. You can add photos taken in different lighting. The camera handles upside-down cards.</p><label class="upload"><span data-i18n>Add photos</span><input id="reference-upload" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="references" class="media-grid"></div></section>
 <section class="media-section"><h3><span data-i18n>Voice lines</span> <span id="voice-count"></span></h3><label><span data-i18n>Voice language</span> <select id="voice-edit-language"><option value="en">English</option><option value="ru" data-i18n>Russian</option></select></label><p data-i18n>Up to 30 MP3 or WAV files per language, up to 12 MB each. The game chooses a random voice line when the card is played. Ability and unit effects play separately.</p><label class="upload"><span data-i18n>Add voice lines</span><input id="voice-upload" type="file" accept="audio/mpeg,audio/wav,.mp3,.wav" multiple></label><div id="voices"></div></section>
@@ -88,7 +103,9 @@
       </div>
     </dialog>
     <script src="./locales/ru.js"></script>
+    <script src="./locales/pl.js"></script>
     <script src="./locales/cards-ru.js"></script>
+    <script src="./locales/cards-pl.js"></script>
     <script src="./rules.js"></script>
     <script src="./catalog-en.js"></script>
     <script src="./locale.js"></script>

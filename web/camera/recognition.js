@@ -65,8 +65,8 @@
         used.add(track);track.emptyCount=0;track.seen=tick;
         if(track.confirmed&&track.cardId===match.cardId)track.held=false;
         track.history=[...track.history,match.cardId].slice(-5);
-        const count=track.history.filter(id=>id===match.cardId).length,required=match.method==='template'?3:match.inliers>=12&&match.confidence>=.79?2:match.inliers<7?4:3;
-        if(count>=required){const polygon=track.confirmed&&track.cardId===match.cardId?steadyPolygon(track.polygon,match.polygon):match.polygon;Object.assign(track,match,{polygon,confirmed:true,held:false});}
+        const count=track.history.filter(id=>id===match.cardId).length,required=match.method==='retail-art'?4:match.method==='template'?3:match.inliers>=12&&match.confidence>=.79?2:match.inliers<7?4:3;
+        if(count>=required){const polygon=track.confirmed&&track.cardId===match.cardId?steadyPolygon(track.polygon,match.polygon):match.polygon;Object.assign(track,match,{method:match.method,polygon,confirmed:true,held:false});}
         else if(!track.confirmed)Object.assign(track,match,{held:false});
       }
       for(const track of tracks){if(!used.has(track)){track.history=[...track.history,null].slice(-5);track.held=true;track.emptyCount=empty||regionEmpty?.(track.polygon)===true?track.emptyCount+1:0;}}
@@ -99,7 +99,7 @@
     showRecognitionIssue(info.state==='paused'?t("Camera stopped"):t("Checking board alignment"),text,'tracking');
   }
   root.addEventListener('gwent-camera-error',event=>showRecognitionIssue(t("Camera unavailable"),event.detail.message,'tracking'));
-  function reportError(stage,error){const detail={stage,name:error.name||'Error',message:error.message,stack:error.stack||''};(root.GwentVision??={}).lastError=detail;const output=$('vision-error-detail'),panel=$('vision-errors');if(output&&panel){output.textContent=new Date().toLocaleTimeString('ru-RU')+' · '+JSON.stringify(detail,null,2);panel.hidden=false;}}
+  function reportError(stage,error){const detail={stage,name:error.name||'Error',message:error.message,stack:error.stack||''};(root.GwentVision??={}).lastError=detail;const output=$('vision-error-detail'),panel=$('vision-errors');if(output&&panel){output.textContent=new Date().toLocaleTimeString(document.documentElement.lang)+' · '+JSON.stringify(detail,null,2);panel.hidden=false;}}
   let trackingBlocked=!!root.GwentTracking&&root.GwentTracking.state!=='ready',resumeAfterTracking=false;
   function trackingStatus(info){trackingAdvice(info);const blocked=info.state!=='ready';if(blocked){resumeAfterTracking||=$('recognition-auto').checked;$('recognition-auto').checked=false;session++;latest=null;root.GwentRecognitionBoxes=null;message(info.reason||t("Set up the board first. The score is saved."));}else if(resumeAfterTracking){$('recognition-auto').checked=true;resumeAfterTracking=false;message(t("Tracking recovered. Automatic recognition has resumed."));}trackingBlocked=blocked;if(blocked)schedule.reset();$('recognition-auto').disabled=blocked;$('recognition-once').disabled=blocked;}
   root.addEventListener('gwent-tracking-status',event=>trackingStatus(event.detail));if(root.GwentTracking)trackingStatus(root.GwentTracking);
@@ -234,7 +234,7 @@
         if(resultPanels.get(zone.id)!==panel||!latest.occupied.some(reading=>reading.id===zone.id&&reading.occupied))continue;
         const candidates=new Map();
         for(const hit of result.suggestions.slice().sort((a,b)=>b.inliers-a.inliers)){
-          const card=hit.card||registry.find(c=>c.id===hit.cardId);
+          const card=root.GwentCatalogView.artworkCandidate(hit,registry,result.referenceProfile,locale.language);
           if(card&&assignZone(hit.polygon,frame.zones)?.id===zone.id&&
               !panel.matches.some(match=>samePlace(match.polygon,hit.polygon))&&!candidates.has(card.id))candidates.set(card.id,{card,hit});
         }
@@ -287,16 +287,22 @@
         panel.pending=(panel.pending||0)+1;
         if(!panel.looked&&panel.pending>=2&&!panel.review.childElementCount)targets.push([zone,panel]);
       }
-      panel.matches=matches;panel.div.hidden=false;panel.confirm.hidden=!matches.some(m=>m.card.type!=='leader-back');const text=zoneLabel(zone)+': '+(matches.length?matches.map(m=>cardName(m.card)+(m.held?t(" · remembered"):m.confirmed?'':(m.method==='template'?t(" · by emblem"):(' · '+m.inliers+t(" matches"))))+(m.confirmed?(m.card.type==='leader-back'?t(" · confirmed"):t(" · counted")):t(" · awaiting confirmation"))).join(', '):t("object detected, card unknown"))+(manualZones.has(zone.id)?t(" · manual correction"):'');if(panel.text.textContent!==text)panel.text.textContent=text;
+      panel.matches=matches;panel.div.hidden=false;panel.confirm.hidden=!matches.some(m=>m.card.type!=='leader-back');const text=zoneLabel(zone)+': '+(matches.length?matches.map(m=>cardName(m.card)+(m.method==='retail-art'?t(" · retail artwork"):'')+(m.held?t(" · remembered"):m.confirmed?'':(m.method==='template'?t(" · by emblem"):(' · '+m.inliers+t(" matches"))))+(m.confirmed?(m.card.type==='leader-back'?t(" · confirmed"):t(" · counted")):t(" · awaiting confirmation"))).join(', '):t("object detected, card unknown"))+(manualZones.has(zone.id)?t(" · manual correction"):'');if(panel.text.textContent!==text)panel.text.textContent=text;
     }
     for(const [id,panel] of resultPanels)if(!visible.has(id)){panel.div.hidden=true;panel.suggestions.replaceChildren();panel.looked=false;panel.pending=0;}
     const metrics=$('recognition-metrics');if(metrics?.closest('details')?.open)metrics.textContent=[...grouped.values()].flat().map(m=>cardName(m.card)+': '+(m.method==='template'?t("emblem match "):m.inliers+t(" matches · estimate "))+Math.round(m.confidence*100)+'%'+(m.held?t(" · previous frame"):'')).join('; ');
     return targets;
   }
-  async function scan(){if(busy)return;if(trackingBlocked){message(root.GwentTracking?.reason||t("Set up the board first. The score is saved.", {}, "recognition"));return;}if(!latest||performance.now()-lastUsable>1500){message(t("Connect the camera, capture the empty board and wait for a stable frame."));return;}busy=true;lastScan=performance.now();schedule.record(lastScan,latest.motionSample);const run=session,frame={...latest,zones:latest.zones,occupied:latest.occupied};let stage='game';message(t("Looking for cards…"));try{await ensureGame();stage='capture';const image=await capture(frame);if(run!==session||trackingBlocked)return;stage='server';const leaderZones=frame.zones.filter(z=>z.id.endsWith('-leader')).map(z=>[z.x,z.y,z.w,z.h]);const result=await root.GwentVision.post('/api/vision/scan',{image,leaderZones,...(frame.emptyReference?{reference:frame.emptyReference}:{})},25000);stage='apply';if(run!==session||trackingBlocked||!latest||performance.now()-lastUsable>2000||latest.revision!==frame.revision)return;if(result.references===0&&!result.artworkAvailable){$('recognition-auto').checked=false;message(t("Add reference images in Cards to enable recognition."));showRecognitionIssue(t("No reference images"),$('recognition-status').textContent,'recognition');return;}const grouped=new Map(),updates=[];let found=0;
+  let profileReady=false;
+  async function ensureProfile(){
+    if(profileReady||!root.GwentPreferences)return;
+    await root.GwentPreferences.referenceProfile();
+    profileReady=true;
+  }
+  async function scan(){if(busy)return;if(trackingBlocked){message(root.GwentTracking?.reason||t("Set up the board first. The score is saved.", {}, "recognition"));return;}if(!latest||performance.now()-lastUsable>1500){message(t("Connect the camera, capture the empty board and wait for a stable frame."));return;}busy=true;lastScan=performance.now();schedule.record(lastScan,latest.motionSample);const run=session,frame={...latest,zones:latest.zones,occupied:latest.occupied};let stage='game';message(t("Looking for cards…"));try{await ensureGame();stage='server';await ensureProfile();stage='capture';const image=await capture(frame);if(run!==session||trackingBlocked)return;stage='server';const leaderZones=frame.zones.filter(z=>z.id.endsWith('-leader')).map(z=>[z.x,z.y,z.w,z.h]);const result=await root.GwentVision.post('/api/vision/scan',{image,leaderZones,...(frame.emptyReference?{reference:frame.emptyReference}:{})},25000);stage='apply';if(run!==session||trackingBlocked||!latest||performance.now()-lastUsable>2000||latest.revision!==frame.revision)return;if(!result.references&&!result.retailIllustrations&&!result.artworkAvailable){$('recognition-auto').checked=false;message(t("Add reference images in Cards to enable recognition."));showRecognitionIssue(t("No reference images"),$('recognition-status').textContent,'recognition');return;}const grouped=new Map(),updates=[];let found=0;
     for(const item of result.cards){const card=item.kind==='leader-back'?{id:item.cardId,type:'leader-back',faction:item.faction,name:t("Card back · ")+factionName(item.faction)}:game.registry().find(c=>c.id===item.cardId),zone=card?assignZone(item.polygon,frame.zones,card):null;if(!card||!zone||!usable(card,zone))continue;if(!grouped.has(zone.id))grouped.set(zone.id,[]);grouped.get(zone.id).push({...item,card});found++;}
     for(const zone of frame.zones){const matches=grouped.get(zone.id)||[],occupied=frame.occupied.find(r=>r.id===zone.id)?.occupied;
-      if(!result.references&&!manualZones.has(zone.id))continue;
+      if(!result.references&&!result.retailIllustrations&&!manualZones.has(zone.id))continue;
       const reading=frame.occupied.find(r=>r.id===zone.id),empty=controlEmpty(zone.id,reading),old=stable.get(zone.id),emptyCount=empty?(old?.empty||0)+1:0;stable.set(zone.id,{...old,empty:emptyCount});if(!empty)clearedControls.delete(zone.id);
       const tracks=memory.update(zone.id,matches,frame.regionEmpty,empty),confirmed=tracks.filter(t=>t.confirmed),prior=accepted.get(zone.id)||[];
       grouped.set(zone.id,tracks);
@@ -306,8 +312,8 @@
       if(signature!==oldSignature||emptyCount>=3&&!clearedControls.has(zone.id)){updates.push({zoneId:zone.id,entries:confirmed.filter(m=>m.card.type!=='leader-back').map(m=>({cardId:m.cardId}))});if(emptyCount>=3)clearedControls.add(zone.id);}
       accepted.set(zone.id,confirmed);
     }
-    const audioObserved=[...grouped].map(([zoneId,tracks])=>({zoneId,entries:tracks.filter(m=>m.card.type!=='leader-back'&&!m.held&&(m.confirmed||m.inliers>=9&&m.confidence>=.75)).map(m=>({cardId:m.cardId}))}));
-    stage='score';if(result.references){if(game.applyCameraBatch)await game.applyCameraBatch(updates,audioObserved);else for(const update of updates){if(update.leaderBack)await game.observeLeaderBack?.(update.zoneId.split('-')[0],update.leaderBack);else await game.applyCamera(update.zoneId,update.entries);}}if(run!==session)return;
+    const audioObserved=[...grouped].map(([zoneId,tracks])=>({zoneId,entries:tracks.filter(m=>m.card.type!=='leader-back'&&!m.held&&(m.confirmed||m.method!=='retail-art'&&m.inliers>=9&&m.confidence>=.75)).map(m=>({cardId:m.cardId}))}));
+    stage='score';if(result.references||result.retailIllustrations){if(game.applyCameraBatch)await game.applyCameraBatch(updates,audioObserved);else for(const update of updates){if(update.leaderBack)await game.observeLeaderBack?.(update.zoneId.split('-')[0],update.leaderBack);else await game.applyCamera(update.zoneId,update.entries);}}if(run!==session)return;
     root.GwentTrackingMasks={revision:frame.revision,polygons:[...grouped.values()].flat().filter(m=>m.confirmed).map(m=>m.polygon)};
     root.GwentRecognitionBoxes={time:performance.now(),revision:frame.revision,boxes:[...grouped.values()].flat().map(m=>({polygon:m.polygon,name:cardName(m.card).split(' (')[0]+(m.held?t(" · remembered", {}, "recognition"):''),confidence:m.confidence,confirmed:m.confirmed,held:m.held}))};
     const elapsed=Math.round(performance.now()-lastScan),timing=Number.isFinite(result.processingMs)?t(" Server: {processingMs} ms{profile}. Other delay: {delay} ms.", {processingMs: result.processingMs, profile: result.profile ? t(' · {backend} (features {features} ms, matching {matching} ms)', {backend: result.profile.backend==='cuda'?'GPU':'CPU', features: result.profile.featuresMs, matching: result.profile.matchingMs}) : '', delay: Math.max(0,elapsed-result.processingMs)}):'';

@@ -7,9 +7,13 @@ import numpy as np
 
 
 def foreground_mask(image, reference):
-    """Conservative empty-board subtraction, at preview scale, not card identity."""
+    return foreground_masks(image, reference)[0]
+
+
+def foreground_masks(image, reference):
+    """Return the padded SIFT mask and the actual changed pixels at preview scale."""
     if reference is None:
-        return None
+        return None, None
     size = (min(480, image.shape[1]), min(680, image.shape[0]))
     scene = cv2.GaussianBlur(cv2.resize(image, size), (5, 5), 0).astype(np.int16)
     empty = cv2.GaussianBlur(cv2.resize(reference, size), (5, 5), 0).astype(np.int16)
@@ -25,12 +29,13 @@ def foreground_mask(image, reference):
     difference=np.max(np.maximum(np.maximum(corrected-high,low-corrected),0),axis=2)
     mask = (difference > 28).astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    mask = cv2.dilate(mask, np.ones((17, 17), np.uint8))
+    occupied = mask
+    mask = cv2.dilate(occupied, np.ones((17, 17), np.uint8))
     # Misalignment/strong lighting must fall back to full-image recognition,
     # not silently discard cards. Dilate includes edges of partly covered cards.
     if np.count_nonzero(mask) / mask.size > .82:
-        return None
-    return cv2.resize(mask, image.shape[1::-1], interpolation=cv2.INTER_NEAREST)
+        return None, None
+    return cv2.resize(mask, image.shape[1::-1], interpolation=cv2.INTER_NEAREST), occupied
 
 
 def feature_bounds(mask, start, end, width):

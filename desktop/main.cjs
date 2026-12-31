@@ -122,7 +122,7 @@ function installPhoneMenu(desktopToken) {
       try {
         const [identity, pairPage, pairScript] = await Promise.all([
           loadIdentity(path.join(app.getPath('userData'), 'lan-certificates'), value),
-          readFile(path.join(__dirname, 'pair.html')), Promise.all(['locales/ru.js', 'locale.js', 'pair.js'].map(file => readFile(path.join(__dirname, file), 'utf8'))).then(parts => parts.join('\n'))
+          readFile(path.join(__dirname, 'pair.html')), Promise.all(['locales/ru.js', 'locales/pl.js', 'locale.js', 'pair.js'].map(file => readFile(path.join(__dirname, file), 'utf8'))).then(parts => parts.join('\n'))
         ]);
         const certificate = new X509Certificate(identity.ca);
         if (closing) return status();

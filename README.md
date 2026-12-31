@@ -18,7 +18,7 @@
 
 The Windows installer includes everything you need for manual scoring. You can start with just your cards and a PC.
 
-1. Run the installer and open **Gwent Live**. Choose English or Russian.
+1. Run the installer and open **Gwent Live**. Choose your interface language. The current installer supports English and Russian. Polish is available when running from source.
 2. Select **Manually**, click **Next**, then choose **Start match**.
 3. On **Game**, choose **Add a card**. Enter the card name, check the side and row, then choose **Add card**.
 4. As you play, use the weather controls or select **Horn** beside a row. Choose **End round** to settle the round. If you use the **Players** screen, the round ends automatically when both players pass.
@@ -142,10 +142,20 @@ The default image uses CPU matching. For a compatible NVIDIA Linux host, build w
 
 ## Localization
 
-English is the default interface and the fallback for missing translations. The interface language, recognition profile, and voice language are independent.
+English is the default interface and the fallback for missing translations. Polish is available in the source build. The interface language, recognition profile, and voice language are independent.
+
+Polish uses English retail photos and personal references by default. A selected deck stays shared across cameras when you change languages. For a Polish box, choose the retail board and install English reference photos. With an artwork pack installed, the camera can also suggest unidentified cards. Check the printed details before confirming a suggestion and saving a personal reference. Automatic voice playback uses English for Polish. No Polish scans or voices are bundled.
+
+### Experimental retail artwork matching
+
+In a source build, choose **Cards → Import and export → Import artwork suggestions** and select a retail illustration ZIP. In **Settings → Camera and recognition**, select **English retail deck and personal references** and enable **Auto-identify by retail artwork (experimental)**. The switch is off by default and shared by all cameras. Allow the index to finish preparing before playing.
+
+Full-card matches take priority. With a calibrated empty board, the camera checks artwork only in changed areas left unexplained by those matches. If the empty-board comparison is unreliable, the camera keeps the wider search. Without a retail artwork ZIP, the experiment uses the illustration areas of existing reference photos in the English profile. The extra pass checks the illustration on unmatched cards and counts a match after four agreeing scans in the last five. Identical or changed illustrations can cause mistakes. Check the score and correct the card on the Camera page if needed. Fiend and Bovine Defense Force still need full references. The separate video game artwork pack remains suggestion-only.
+
+### Adding translations
 
 - Browser pages use English text with `data-i18n` or `data-i18n-aria-label`, `data-i18n-placeholder`, `data-i18n-title`, and `data-i18n-alt`. Scripts use `GwentLocale.text('Step {step} of 3', {step})`. Keep placeholders intact. For different translations of the same phrase, use a context such as `data-i18n="cards"` or `text('Muster', {}, 'cards')` and the key `cards|Muster`.
-- `web/locales/ru.js` contains messages, factions, and errors. `web/locales/cards-ru.js` maps English card IDs to display labels. `web/locales/ru.webmanifest` provides localized install text.
+- `web/locales/pl.js` and `web/locales/ru.js` contain messages, factions, and errors. Each `cards-<language>.js` maps English card IDs to display labels. `<language>.webmanifest` provides localized install text.
 - To add a browser language, copy those resources under a new language code, register the paths in `web/assets.json` and load the scripts before `locale.js` on the relevant pages. The language selector reads the registered languages. Include new files in the offline cache, phone gateway allowlist, and release checks.
 - Desktop messages and installer prompts live in `desktop/locales/`. Register additional desktop languages in `desktop/locale.js`, the desktop pages and pairing script, `desktop/package.json`, and `desktop/installer.nsh`.
 

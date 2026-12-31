@@ -80,7 +80,7 @@ def normalize_photo(blob):
     return cv2.imencode('.jpg', image, [cv2.IMWRITE_JPEG_QUALITY, 95])[1].tobytes()
 
 
-def read_pack(archive, folder, limit, format_name):
+def read_pack(archive, folder, limit, *formats):
     entries = archive.infolist()
     files = {entry.filename: entry for entry in entries if not entry.is_dir()}
     if (len(entries) > limit + 2 or
@@ -99,7 +99,7 @@ def read_pack(archive, folder, limit, format_name):
         document = json.loads(archive.read(manifest))
     except (ValueError, RecursionError) as error:
         raise ReferencePackError('manifest') from error
-    if (not isinstance(document, dict) or document.get('format') != format_name
+    if (not isinstance(document, dict) or document.get('format') not in formats
             or type(document.get('version')) is not int or document['version'] != 1):
         raise ReferencePackError('manifest')
     return files, document
@@ -183,6 +183,8 @@ class RegistryStore:
         self.db.execute('CREATE TABLE IF NOT EXISTS reference_settings (id INTEGER PRIMARY KEY CHECK(id=1), profile TEXT NOT NULL)')
         self.db.execute('CREATE TABLE IF NOT EXISTS camera_settings (id INTEGER PRIMARY KEY CHECK(id=1), settings TEXT NOT NULL)')
         self.db.commit()
+        self.db.execute('CREATE TABLE IF NOT EXISTS retail_illustrations (card_id TEXT NOT NULL, photo BLOB NOT NULL)')
+        self.illustration_revision = 0
         self.artwork_revision = 0
 
     def optional_manifest(self, name, default):
@@ -261,9 +263,9 @@ class RegistryStore:
     def camera_settings(self, patch=None, seed=False):
         choices = {'field-layout': {'retail-2025','classic','manual','manual-retail','manual-paired','nlg-wood','nlg-geralt','nlg-ciri','nlg-northern-realms','nlg-nilfgaard','nlg-monsters','nlg-scoiatael','nlg-skellige','nlg-paired'},
                    'recognition-resolution': {'960','720'}, 'vision-fps': {'10','15','30'}}
-        booleans = {'vision-align','zones-auto','tracking-sound'}
+        booleans = {'vision-align','zones-auto','tracking-sound','retail-art'}
         if patch is not None:
-            if not isinstance(patch, dict) or not patch or len(patch)>7: raise ValueError('Invalid camera settings')
+            if not isinstance(patch, dict) or not patch or len(patch)>len(choices)+len(booleans)+1: raise ValueError('Invalid camera settings')
             for key, value in patch.items():
                 if key in choices:
                     if not isinstance(value,str) or value not in choices[key]: raise ValueError('Invalid camera setting: '+key)
@@ -285,10 +287,19 @@ class RegistryStore:
             row = self.db.execute('SELECT profile FROM reference_settings WHERE id=1').fetchone()
             return row[0] if row else 'all'
 
-    def set_reference_profile(self, profile):
+    def set_reference_profile(self, profile, *, seed=False):
         if not isinstance(profile, str) or profile not in REFERENCE_PROFILES:
             raise ValueError('Unknown reference profile')
         with self.lock, self.db:
+            # Setup and paired cameras can race with an explicit choice in Settings.
+            if seed:
+                if self.reference_profile() != 'all':
+                    return
+                if profile == 'ru':
+                    sources = self.reference_profiles()
+                    installed = {sources.get(entry['image']) for entry in self.reference_entries()}
+                    if 'ru' not in installed and 'en' in installed:
+                        profile = 'en'
             self.db.execute('INSERT OR REPLACE INTO reference_settings VALUES (1,?)', (profile,))
 
     def reference_entries(self, profile='all'):
@@ -312,12 +323,17 @@ class RegistryStore:
                 images.setdefault(card_id, []).append(photo)
             return self.artwork_revision, images
 
+    def retail_illustrations(self):
+        with self.lock:
+            return list(self.db.execute('SELECT card_id, photo FROM retail_illustrations ORDER BY rowid'))
+
     def import_artwork_pack(self, source):
         known = {card['id'] for card in self.cards()}
         photos, filenames, total = [], set(), 0
         try:
             with zipfile.ZipFile(source) as archive:
-                files, manifest = read_pack(archive, 'media', REFERENCE_PACK_ENTRIES, 'gwent-retail-artwork-candidates')
+                files, manifest = read_pack(archive, 'media', REFERENCE_PACK_ENTRIES, 'gwent-retail-artwork-candidates', 'gwent-retail-illustrations')
+                retail = manifest['format'] == 'gwent-retail-illustrations'
                 rows = manifest.get('candidates')
                 if manifest.get('edition') != 'retail-2025' or not isinstance(rows, list) or not 1 <= len(rows) <= REFERENCE_PACK_ENTRIES:
                     raise ReferencePackError('manifest')
@@ -345,6 +361,12 @@ class RegistryStore:
         except (zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError, RuntimeError) as error:
             raise ReferencePackError('archive') from error
         with self.lock:
+            if retail:
+                with self.db:
+                    self.db.execute('DELETE FROM retail_illustrations')
+                    self.db.executemany('INSERT INTO retail_illustrations VALUES (?,?)', photos)
+                self.illustration_revision += 1
+                return {'added':len(photos), 'cards':len({key for key, _ in photos}), 'retail':True}
             with self.db:
                 self.db.execute('DELETE FROM artwork_candidates')
                 self.db.executemany('INSERT INTO artwork_candidates VALUES (?,?)', photos)
@@ -410,6 +432,8 @@ class RegistryStore:
                     result = self.import_reference_pack(source, bundled=True)
                 elif kind == 'gwent-voice-pack':
                     result = self.import_voice_pack(source, bundled=True)
+                elif kind == 'gwent-retail-illustrations':
+                    result = self.import_artwork_pack(source)
                 elif kind == 'gwent-retail-artwork-candidates':
                     result = self.import_artwork_pack(source) if not self.has_artwork() else {'added':0}
                 else:

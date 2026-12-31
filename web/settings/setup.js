@@ -38,12 +38,14 @@
       try{
         const response=await fetch('/api/health',{cache:'no-store'});
         if(!response.ok)return;
-        const {references,referenceProfile}=await response.json();
+        const {references,referenceProfile,artworkAvailable,retailIllustrations}=await response.json();
         profilesAvailable=typeof referenceProfile==='string';
         if(!Number.isInteger(references))return;
         readiness.hidden=false;
         readiness.textContent=references>0
           ?t("References in the index: {references}. If your cards look different, import a pack for your deck.", {references})
+          :retailIllustrations&&prefs.get("retail-art")?t("Retail illustrations loaded: {count}.",{count:retailIllustrations})
+          :artworkAvailable?t("Only artwork suggestions are available. Confirm each suggestion before saving a reference.")
           :t("No references are ready yet. Import a ZIP so the camera can recognize cards.");
       }catch{}finally{checkingReferences=false;}
     }
@@ -98,8 +100,8 @@
             syncLayout();
           }
           const profile=root.GwentFieldLayouts.get(layout.value).referenceProfile;
-          if(profilesAvailable&&!prefs.get('setup-complete')&&profile){
-            await prefs.referenceProfile(profile);
+          if(profilesAvailable&&!prefs.get('setup-complete')){
+            await prefs.suggestReferenceProfile(profile);
           }
           if(layoutChosen&&layout.value!==prefs.get('field-layout'))prefs.set('field-layout',layout.value);
           prefs.set('camera-device',device.value);

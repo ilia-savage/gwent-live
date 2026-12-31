@@ -1,0 +1,1 @@
+LangString removeConfigurationPrompt 1045 "Czy usunąć też wszystkie ustawienia i zapisane dane Gwent Live?$\r$\n$\r$\nUsunięte zostaną gry, kalibracja, wgrane wzorce, nagrania i certyfikaty telefonów. Wybierz „Nie”, aby zachować je do następnej instalacji."

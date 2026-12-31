@@ -33,7 +33,10 @@
   }
   const playerName = name => ['Top player', 'Bottom player'].includes(name) ? text(name) : name;
   const faction = name => lookup(factions, name) ?? name;
-  const searchKey = value => value.trim().toLowerCase().replace(/[’‘]/g, "'");
+  function searchKey(value) {
+    const key = value.trim().toLowerCase().replace(/[’‘]/g, "'");
+    return language === 'pl' ? key.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l') : key;
+  }
   const factionNames = ['Northern Realms', 'Nilfgaard', 'Scoia’tael', 'Monsters', 'Skellige', 'Neutral', 'Special'];
   function canonicalFaction(name) {
     const key = searchKey(name);

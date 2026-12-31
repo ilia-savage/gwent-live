@@ -78,7 +78,7 @@ function registryConflict(revision){
 async function rebuildIndex(){if(busy)return;lock(true);lastIndexError=null;try{const result=await api('/api/cards/reindex',{});index(result.index);}catch(error){status(error.message,true);notify('index',t("Could not rebuild references"),error.message,{tone:'error',label:t("Retry"),action:rebuildIndex});}finally{lock(false);}}
 
 function fileUrl(path){return '/api/cards/file/'+path.split('/').map(encodeURIComponent).join('/');}
-function visibleCards(){return globalThis.GwentCatalogView.filter(doc.cards,doc.referenceProfile,english?'en':'ru');}
+function visibleCards(){return globalThis.GwentCatalogView.filter(doc.cards,doc.referenceProfile,globalThis.GwentLocale.language);}
 function cardChoice(card){
   const button=document.createElement('button');
   button.type='button';
@@ -162,6 +162,7 @@ function media(){
       if(field==='references'&&!visibleReference(path))continue;
       const item=document.createElement('div');
       item.className=audio?'voice':'media-item';
+      const label=audio?t("Voice line {number}",{number:i+1}):field==='images'?t("Cover"):t("Reference ")+(i+1);
       if(audio){
         const player=document.createElement('audio');
         player.controls=true;
@@ -171,7 +172,7 @@ function media(){
       }else{
         const img=document.createElement('img');
         img.src=fileUrl(path);
-        img.alt=field==='images'?t("Cover"):t("Reference ")+(i+1);
+        img.alt=label;
         img.loading='lazy';
         item.append(img);
       }
@@ -179,10 +180,12 @@ function media(){
       link.href=fileUrl(path);
       link.target='_blank';
       link.rel='noopener';
-      link.textContent=path.split('/').at(-1);
+      link.title=path.split('/').at(-1);
+      link.textContent=label;
       const remove=document.createElement('button');
       remove.type='button';
       remove.textContent=t("Detach");
+      remove.setAttribute('aria-label',remove.textContent+' · '+label);
       remove.onclick=()=>{
         paths.splice(i,1);
         dirty=true;
@@ -199,7 +202,20 @@ function media(){
 }
 function select(card,isNew=false){dismissNotice('upload');selected=card.id;draft=structuredClone(card);draft.references||=[];draft.voices||=[];draft.images=(draft.images||[]).slice(0,1);dirty=isNew;fields.disabled=false;for(const name of ['id','name','faction','description','power','type','row'])form.elements.namedItem(name).value=draft[name]??(name==='row'?'melee':'');form.elements.namedItem('id').readOnly=!isNew;displayedName=cardName(draft)||'';displayedDescription=cardDescription(draft)||'';form.elements.namedItem('name').value=displayedName;form.elements.namedItem('description').value=displayedDescription;for(const name of ['hero','agile','recognitionEnabled'])form.elements.namedItem(name).checked=name==='hero'?!!(draft.hero||draft.ability==='hero'):draft[name]??(name==='recognitionEnabled');for(const input of document.querySelectorAll('input[name=abilities]'))input.checked=(draft.abilities||[]).includes(input.value)||draft.ability===input.value;const weather=GwentRules.weatherFor(draft);for(const input of document.querySelectorAll('input[name=weather]'))input.checked=weather.includes(input.value);$('title').textContent=isNew?t("New card"):cardName(draft);const description=$('english-description');description.hidden=true;description.textContent='';form.elements.namedItem('faction').value=faction(draft.faction)||'';media();list();status(isNew?t("Enter the card details and save."):t("Edits will be saved when you submit."));}
 async function load(){lock(true);try{doc=await api('/api/cards');dismissNotice('conflict');dismissNotice('save-error');index(doc.index);const available=visibleCards();const card=available.find(c=>c.id===selected)||available[0];if(card)select(card);list();status(t("Loaded from server · revision ")+doc.revision);}catch(error){status(error.message,true);}finally{lock(false);}}
-function readForm(){const next={...draft};for(const name of ['id','name','faction','description','type','row'])next[name]=form.elements.namedItem(name).value.trim();if(english){if(next.name!==displayedName)next.nameEn=next.name;if(next.description!==displayedDescription)next.descriptionEn=next.description;next.name=draft.name||next.name;next.description=draft.description||'';}next.faction=canonicalFaction(next.faction);next.power=Number(form.elements.namedItem('power').value);for(const name of ['hero','agile','recognitionEnabled'])next[name]=form.elements.namedItem(name).checked;for(const name of ['abilities','weather'])next[name]=[...document.querySelectorAll('input[name='+name+']:checked')].map(i=>i.value);return next;}
+function readForm(){
+  const next={...draft};
+  for(const name of ['id','name','faction','description','type','row'])next[name]=form.elements.namedItem(name).value.trim();
+  if(english){
+    if(next.name!==displayedName)next.nameEn=next.name;
+    if(next.description!==displayedDescription)next.descriptionEn=next.description;
+    next.name=draft.name||next.name;
+    next.description=draft.description||'';
+  }else{
+    // Localized display values must never become catalog edits on an unrelated save.
+    if(next.name===displayedName)next.name=draft.name;
+    if(next.description===displayedDescription)next.description=draft.description;
+  }
+  next.faction=canonicalFaction(next.faction);next.power=Number(form.elements.namedItem('power').value);for(const name of ['hero','agile','recognitionEnabled'])next[name]=form.elements.namedItem(name).checked;for(const name of ['abilities','weather'])next[name]=[...document.querySelectorAll('input[name='+name+']:checked')].map(i=>i.value);return next;}
 form.oninput=event=>{if(event.target===voiceLanguage||event.target.type==='file')return;dirty=true;status(t("Unsaved changes."));};
 async function saveCard(){if(busy||!draft||!form.reportValidity())return false;const card=readForm();lock(true);try{doc=await api('/api/cards/save',{revision:doc.revision,card});select(doc.cards.find(c=>c.id===card.id));dirty=false;dismissNotice('conflict');dismissNotice('save-error');index(doc.index);status(t("Saved on server · revision ")+doc.revision+t(". Card stats take effect in the next match."));return true;}catch(error){status(error.message,true);notify('save-error',t("Card not saved"),error.message,{tone:'error',label:error.status===409?t("Reload catalog"):t("Retry save"),action:error.status===409?()=> $('reload').onclick():saveCard});return false;}finally{lock(false);}}
 form.onsubmit=async event=>{event.preventDefault();await saveCard();};
@@ -279,7 +295,9 @@ async function importPack(event){
     if(card)select(card);
     index(doc.index);
     const {added,cards}=doc.import;
-    const summary=artwork
+    const summary=doc.import.retail
+      ?t("Loaded {added} retail illustrations for {cards} cards. Enable automatic identification in Settings.", {added, cards})
+      :artwork
       ?t("Loaded {added} artwork images for {cards} cards. Suggestions are available on the Camera page.", {added, cards})
       :voice
       ?added?t("Voice lines added: {added} · cards updated: {cards}.", {added, cards})

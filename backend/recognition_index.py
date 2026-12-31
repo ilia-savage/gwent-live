@@ -27,6 +27,8 @@ class RecognitionIndex:
         with self._lock:
             matcher = self._matcher
             return {'ok': True, 'references': len(matcher.refs),
+                    'retailIllustrations': matcher.illustrations.count,
+                    'retailArtReady': matcher.illustrations.matcher is not None,
                     'matcher': 'cuda' if matcher.gpu is not None else 'cpu',
                     'gpuFallback': matcher.gpu_error, 'referenceProfile': self._profile}
 
@@ -85,16 +87,22 @@ class RecognitionIndex:
             cards = [dict(card, images=[]) for card in registry.cards()
                      if card.get('recognitionEnabled', True)]
             entries = registry.reference_entries(profile)
+            art_revision = registry.illustration_revision if profile == 'en' else None
 
-        signature = json.dumps([profile, entries, cards], sort_keys=True)
+        signature = json.dumps([profile, entries, cards, art_revision], sort_keys=True)
         if force or signature != self._signature:
-            candidate = self._factory(cards, entries, registry.directory, profile=profile)
+            illustrations = registry.retail_illustrations() if profile == 'en' else []
+            candidate = self._factory(cards, entries, registry.directory, profile=profile, illustrations=illustrations)
         else:
             candidate = self._matcher
 
+        if profile == 'en' and registry.camera_settings()['settings'].get('retail-art'):
+            candidate.illustrations.prepare()
+
         # Never hold the registry or queue lock while waiting for a scan to finish.
         with self._scan_lock, registry.lock, self._lock:
-            if revision != registry.revision or profile != registry.reference_profile():
+            if (revision != registry.revision or profile != registry.reference_profile()
+                    or (profile == 'en' and art_revision != registry.illustration_revision)):
                 self._pending = True
                 self._force |= force
                 return

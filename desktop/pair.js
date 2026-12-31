@@ -37,7 +37,7 @@ function hasSavedCalibration() {
 
 async function applyDefaults({ page, language, fieldLayout }) {
   try {
-    if ((language === 'en' || language === 'ru') && localStorage.getItem('gwent-ui-language') === null)
+    if ((language === globalThis.desktopLocale(language).code) && localStorage.getItem('gwent-ui-language') === null)
       localStorage.setItem('gwent-ui-language', language);
     if (page === '/camera.html' && typeof fieldLayout === 'string' && /^(classic|retail-2025|manual|nlg-[a-z-]+)$/.test(fieldLayout) &&
         localStorage.getItem('gwent-field-layout') === null && !await hasSavedCalibration() &&

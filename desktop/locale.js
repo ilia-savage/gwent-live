@@ -1,6 +1,6 @@
 (function(root) {
   'use strict';
-  const translations = typeof module === 'undefined' ? (root.desktopTranslations || {}) : {ru: require('./locales/ru.js')};
+  const translations = typeof module === 'undefined' ? (root.desktopTranslations || {}) : {ru: require('./locales/ru.js'), pl: require('./locales/pl.js')};
   function desktopLocale(language) {
     const requested = String(language).split('-')[0];
     const code = Object.hasOwn(translations, requested) ? requested : 'en';

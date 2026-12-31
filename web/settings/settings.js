@@ -41,23 +41,53 @@
     const selected=prefs.get('field-layout');
     if(layout.value!==selected)layoutPreview.selectLayout(selected);
     if(event.detail.referenceProfile&&event.detail.referenceProfile!=='all'&&!document.getElementById('reference-profile').disabled)document.getElementById('reference-profile').value=event.detail.referenceProfile;
+    updateRetailArt();
     status.textContent=event.detail.saved===false?t("Offline: changes are saved on this device and waiting to sync."):t("Camera settings synced.");
   });
   const profile=document.getElementById('reference-profile');
+  const retailArt=document.getElementById('retail-art');
+  const retailStatus=document.getElementById('retail-art-status');
+  let statusRequest=0,refreshStatus;
+  async function updateRetailArt(){
+    clearTimeout(refreshStatus);
+    const request=++statusRequest;
+    retailArt.disabled=profile.disabled||profile.value!=='en';
+    if(retailArt.disabled||!retailArt.checked||role==='players'){
+      retailStatus.hidden=true;
+      return;
+    }
+    try{
+      const response=await fetch('/api/health',{cache:'no-store'});
+      if(!response.ok)return;
+      const health=await response.json();
+      if(request!==statusRequest)return;
+      retailStatus.hidden=false;
+      const preparing=health.referenceProfile!=='en'||(health.retailIllustrations&&!health.retailArtReady);
+      if(preparing)refreshStatus=setTimeout(updateRetailArt,2000);
+      retailStatus.textContent=preparing
+        ?t("The recognition index is updating. You can set up your camera now.")
+        :health.retailIllustrations?t("Retail illustrations loaded: {count}.",{count:health.retailIllustrations})
+        :health.references?t("Using illustration areas from your reference photos.")
+        :t("No references are ready yet. Import a ZIP so the camera can recognize cards.");
+    }catch{if(request===statusRequest)retailStatus.hidden=true;}
+  }
+  retailArt.addEventListener('change',updateRetailArt);
   if(role!=='players'){
     prefs.referenceProfile().then(value=>{
       profile.value=value;
       document.getElementById('reference-profile-setting').hidden=false;
+      document.getElementById('retail-art-setting').hidden=false;
+      updateRetailArt();
     }).catch(()=>{});
     profile.onchange=async()=>{
-      profile.disabled=true;
+      profile.disabled=true;updateRetailArt();
       try{
         profile.value=await prefs.referenceProfile(profile.value);
         status.textContent=t("Reference pack selected. The camera index is updating.");
       }catch{
         status.textContent=t("Could not select the reference pack.");
         try{profile.value=await prefs.referenceProfile();}catch{}
-      }finally{profile.disabled=false;}
+      }finally{profile.disabled=false;updateRetailArt();}
     };
   }
 })(globalThis);

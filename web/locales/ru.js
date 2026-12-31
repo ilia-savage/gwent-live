@@ -12,6 +12,15 @@ globalThis.GwentTranslations.ru = {
     "Special": "Специальные"
   },
   "messages": {
+    "Using illustration areas from your reference photos.": "Используются области иллюстраций на эталонных фотографиях.",
+    "Auto-identify by retail artwork (experimental)": "Распознавать по иллюстрации (экспериментально)",
+    "For other languages with the same artwork. Select English retail and import the retail artwork ZIP in Cards. After four matching scans, cards count automatically. Check the score for mistakes.": "Для колод на других языках с теми же иллюстрациями. Выберите английскую колоду и импортируйте ZIP с иллюстрациями настольного издания в разделе «Карты». После четырёх совпадений карты засчитываются автоматически. Проверяйте счёт.",
+    "Retail artwork ZIPs support experimental automatic recognition. Game artwork ZIPs provide manual suggestions. Each ZIP replaces only its own type.": "Иллюстрации настольного издания используются для экспериментального распознавания. Иллюстрации из видеоигры требуют подтверждения. ZIP заменяет только пакет того же типа.",
+    "Loaded {added} retail illustrations for {cards} cards. Enable automatic identification in Settings.": "Загружено иллюстраций настольного издания: {added}. Карт: {cards}. Включите автоматическое распознавание в настройках.",
+    " \u00b7 retail artwork": " · по иллюстрации",
+    "Retail illustrations loaded: {count}.": "Иллюстраций настольного издания: {count}.",
+    "For decks without their own photos, use English retail references. If artwork suggestions are installed, confirm any suggested card on the Camera page.": "Если для вашей колоды нет фотографий, используйте английские эталоны. Если установлен пакет иллюстраций, подтверждайте предложенные карты на странице камеры.",
+    "Only artwork suggestions are available. Confirm each suggestion before saving a reference.": "Доступны только подсказки по иллюстрациям. Подтвердите каждую карту перед сохранением эталона.",
     " · {backend} (features {features} ms, matching {matching} ms)": " · {backend} (признаки {features} мс, поиск {matching} мс)",
     " · already removed": " · уже убрана",
     " · awaiting confirmation": " · ожидает подтверждения",
@@ -756,6 +765,7 @@ globalThis.GwentTranslations.ru = {
     "Uploading ": "Загрузка ",
     "Use leader’s faction": "По лидеру",
     "Voice language": "Язык реплик",
+    "Voice line {number}": "Реплика {number}",
     "Voice lines": "Реплики",
     "Voice lines · English": "Реплики · English",
     "Voice lines · Russian": "Реплики · Русский",

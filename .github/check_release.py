@@ -59,6 +59,7 @@ def check_source():
                 "web/assets.json", "web/favicon.png", "web/companion-icon.svg", "web/manifest.webmanifest",
                 "desktop/package.json", "desktop/package-lock.json", "desktop/icon.ico",
                 "desktop/Build-Backend.ps1", "desktop/installer.nsh",
+                "desktop/locales/pl.js", "desktop/locales/pl.nsh", "web/locales/pl.webmanifest",
                 "desktop/locales/ru.js", "desktop/locales/ru.nsh", "web/locales/ru.webmanifest",
             } or re.fullmatch(r"backend/\w+\.py|game/[\w-]+\.js|web/[\w/-]+\.(js|css|html)|desktop/[\w-]+\.(cjs|js|html)", name),
                     f"Unexpected build input: {name}")

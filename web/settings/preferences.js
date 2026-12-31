@@ -8,6 +8,7 @@
     'vision-fps':'15',
     'vision-align':true,
     'zones-auto':true,
+    'retail-art':false,
     'vision-threshold':28,
     'tracking-sound':true,
     'sound-volume':65,
@@ -24,7 +25,7 @@
   };
   const ranges={'vision-threshold':[15,65],'sound-volume':[0,100]};
   const current=new Map();
-  const shared=new Set(['field-layout','recognition-resolution','vision-fps','vision-align','zones-auto','vision-threshold','tracking-sound']);
+  const shared=new Set(['field-layout','recognition-resolution','vision-fps','vision-align','zones-auto','vision-threshold','tracking-sound','retail-art']);
   const pending=new Map();let syncing=false,writing=null,serial=0,lastProfile;
   const canSync=typeof root.fetch==='function'&&typeof root.setInterval==='function'&&root.document?.documentElement?.dataset?.phoneRole!=='players'&&!/(__Host-gwent_mode=players)/.test(root.document?.cookie||'');
   function notify(detail){if(root.dispatchEvent&&root.CustomEvent)root.dispatchEvent(new root.CustomEvent('gwent-preferences',{detail}));}
@@ -49,7 +50,7 @@
   async function sync(){
     if(!canSync||syncing||writing)return;syncing=true;
     try{let result=await requestSettings();
-      if([...shared].some(key=>!Object.hasOwn(result.settings||{},key)))result=await requestSettings({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seed:true,settings:Object.fromEntries([...shared].map(key=>[key,get(key)]))})});
+      if([...shared].some(key=>!Object.hasOwn(result.settings||{},key)))result=await requestSettings({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seed:true,settings:Object.fromEntries([...shared].map(key=>[key,key==='retail-art'?false:get(key)]))})});
       applyRemote(result);
     }catch{notify({changed:[],saved:false});}finally{syncing=false;void flush();}
   }
@@ -77,18 +78,22 @@
     if(shared.has(name)&&canSync){pending.set(name,{value:next,serial:++serial});void flush();}
     return saved;
   }
-  async function referenceProfile(profile){
-    const fallback=root.document?.documentElement?.lang==='ru'?'ru':'en';
-    if(profile==='all')profile=fallback;
+  // Only physical editions belong in the shared reference setting.
+  function suggestReferenceProfile(layoutProfile){
+    const language=root.document?.documentElement?.lang;
+    return referenceProfile(root.GwentCatalogView.deck(layoutProfile,language),true);
+  }
+  async function referenceProfile(profile,seed=false){
+    if(profile==='all')return suggestReferenceProfile();
     const response=await fetch('/api/cards/reference-profile',profile===undefined?{cache:'no-store'}:{
-      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({profile})
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({profile,seed})
     });
     if(!response.ok)throw new Error('Could not access the reference profile');
     const result=await response.json();
-    if(profile===undefined&&result.profile==='all')return referenceProfile(fallback);
+    if(profile===undefined&&result.profile==='all')return suggestReferenceProfile();
     return result.profile;
   }
   const ready=canSync?sync():Promise.resolve();
-  root.GwentPreferences={get,set,referenceProfile,sync,ready,flush:async()=>{await ready;await flush();},isShared:name=>shared.has(name)};
+  root.GwentPreferences={get,set,referenceProfile,suggestReferenceProfile,sync,ready,flush:async()=>{await ready;await flush();},isShared:name=>shared.has(name)};
   if(canSync){root.setInterval(()=>pending.size?flush():sync(),3000);root.addEventListener?.('pageshow',()=>void sync());}
 })(globalThis);

@@ -1,6 +1,7 @@
 'use strict';
 
 const http = require('node:http');
+const desktopLocale = require('./locale');
 const https = require('node:https');
 const { randomBytes } = require('node:crypto');
 const { networkInterfaces } = require('node:os');
@@ -10,7 +11,7 @@ const pages = { camera: '/camera.html', players: '/players.html' };
 const fieldLayouts = new Set(require('../web/playmats/field-layouts').ids());
 const common = new Set([
   '/webapp.css', '/webapp.js', '/locale.js', '/catalog-en.js', '/field-layouts.js', '/field-layout-picker.js',
-  '/hint-feed.js', '/locales/ru.js', '/locales/cards-ru.js', '/rules.js', '/game-client.js', '/favicon.png', '/companion-icon.svg', '/offline.html', '/sw.js',
+  '/hint-feed.js', '/locales/ru.js', '/locales/cards-ru.js', '/locales/pl.js', '/locales/cards-pl.js', '/rules.js', '/game-client.js', '/favicon.png', '/companion-icon.svg', '/offline.html', '/sw.js',
   '/settings.html', '/settings.js', '/preferences.js', '/styles.css', '/card-audio.js'
 ]);
 const playerAssets = new Set(['/players.css', '/players.js', '/data/card-sounds.json']);
@@ -166,8 +167,10 @@ async function startLan({ ip, port = 4179, identity, backend, desktopToken, pair
           res.writeHead(303, { Location: pages[device.role] }).end();
           return;
         }
-        if (route === '/manifest.webmanifest' || route === '/manifest-ru.webmanifest') {
-          const name = camera ? 'Gwent Live Camera' : 'Gwent Live Players';
+        const manifestRoute = /^\/manifest(?:-(ru|pl))?\.webmanifest$/.exec(route);
+        if (manifestRoute) {
+          const {t} = desktopLocale(manifestRoute[1]);
+          const name = 'Gwent Live ' + t(camera ? 'Camera' : 'Players');
           const manifest = { name, short_name: name, id: pages[device.role], start_url: pages[device.role],
             scope: '/', display: 'standalone', background_color: '#190a09', theme_color: '#190a09',
             icons: [{ src: '/favicon.png', sizes: '512x512', type: 'image/png' }] };
@@ -235,7 +238,7 @@ async function startLan({ ip, port = 4179, identity, backend, desktopToken, pair
       const key = token();
       const expires = Date.now() + inviteAge;
       const defaults = {};
-      if (language === 'en' || language === 'ru') defaults.language = language;
+      if (language === desktopLocale(language).code) defaults.language = language;
       if (role === 'camera' && fieldLayouts.has(fieldLayout)) defaults.fieldLayout = fieldLayout;
       invites.set(key, { role, expires, defaults });
       return { url: origin + '/pair#' + key, expires };
