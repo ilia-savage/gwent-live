@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/ilia-savage/gwent-live/releases/download/v0.1.0-beta.33/Gwent-Live-0.1.0-beta.33-Windows-x64.exe">Download Gwent Live for Windows x64 (.exe)</a></strong><br>
-  <sub>v0.1.0-beta.33 · 194 MB · Unsigned beta · <a href="https://github.com/ilia-savage/gwent-live/releases/tag/v0.1.0-beta.33">Release notes and SHA-256 checksum</a></sub>
+  <strong><a href="https://github.com/ilia-savage/gwent-live/releases/download/v0.1.0-beta.34/Gwent-Live-0.1.0-beta.34-Windows-x64.exe">Download Gwent Live for Windows x64 (.exe)</a></strong><br>
+  <sub>v0.1.0-beta.34 · 194 MB · Unsigned beta · <a href="https://github.com/ilia-savage/gwent-live/releases/tag/v0.1.0-beta.34">Release notes and SHA-256 checksum</a></sub>
 </p>
 
 ## Play your first match
 
 The Windows installer includes everything you need for manual scoring. You can start with just your cards and a PC.
 
-1. Run the installer and open **Gwent Live**. Choose your interface language. The current installer supports English and Russian. Polish is available when running from source.
+1. Run the installer and open **Gwent Live**. Choose English, Polish, or Russian.
 2. Select **Manually**, click **Next**, then choose **Start match**.
 3. On **Game**, choose **Add a card**. Enter the card name, check the side and row, then choose **Add card**.
 4. As you play, use the weather controls or select **Horn** beside a row. Choose **End round** to settle the round. If you use the **Players** screen, the round ends automatically when both players pass.
@@ -115,19 +115,19 @@ The unsigned NSIS installer appears in `desktop/dist/`. To run the desktop app w
 
 The [Windows release workflow](https://github.com/ilia-savage/gwent-live/actions/workflows/windows-release.yml) builds on a fresh GitHub-hosted Windows runner. Use **Run workflow** on `main` to test packaging without publishing. The installer is available as a workflow artifact for three days.
 
-To publish from a reviewed, clean checkout on `main`, update the version in both desktop package files, commit the change, then push the matching tag. For example, for the next beta after `0.1.0-beta.33` run these commands in PowerShell from the repository root.
+To publish from a reviewed, clean checkout on `main`, update the version in both desktop package files, commit the change, then push the matching tag. For example, for the next beta after `0.1.0-beta.34` run these commands in PowerShell from the repository root.
 
 ```powershell
-npm --prefix desktop version 0.1.0-beta.34 --no-git-tag-version
+npm --prefix desktop version 0.1.0-beta.35 --no-git-tag-version
 git diff -- desktop/package.json desktop/package-lock.json
 git add desktop/package.json desktop/package-lock.json
-git commit -m "Prepare Gwent Live 0.1.0-beta.34"
+git commit -m "Prepare Gwent Live 0.1.0-beta.35"
 git push origin main
-git tag v0.1.0-beta.34
-git push origin refs/tags/v0.1.0-beta.34
+git tag v0.1.0-beta.35
+git push origin refs/tags/v0.1.0-beta.35
 ```
 
-A tag like `v1.0.0` creates a stable release. A suffix like `-beta.33` creates a prerelease. The workflow checks the tag against the package version, extracts the installer, verifies the bundled assets, and checks the SHA-256 digest again before publishing. Only the installer is uploaded to the release. GitHub also provides source archives of the tagged commit.
+A tag like `v1.0.0` creates a stable release. A suffix like `-beta.34` creates a prerelease. The workflow checks the tag against the package version, extracts the installer, verifies the bundled assets, and checks the SHA-256 digest again before publishing. Only the installer is uploaded to the release. GitHub also provides source archives of the tagged commit.
 
 Review all tracked files **before pushing**. The checks catch common private file types and unexpected build inputs, but cannot identify personal information embedded in ordinary source files or catalog entries. The download link at the top of this README is version-specific. Update it after publishing the build you want to recommend.
 
@@ -142,13 +142,13 @@ The default image uses CPU matching. For a compatible NVIDIA Linux host, build w
 
 ## Localization
 
-English is the default interface and the fallback for missing translations. Polish is available in the source build. The interface language, recognition profile, and voice language are independent.
+English is the default interface and the fallback for missing translations. The interface language, recognition profile, and voice language are independent.
 
 Polish uses English retail photos and personal references by default. A selected deck stays shared across cameras when you change languages. For a Polish box, choose the retail board and install English reference photos. With an artwork pack installed, the camera can also suggest unidentified cards. Check the printed details before confirming a suggestion and saving a personal reference. Automatic voice playback uses English for Polish. No Polish scans or voices are bundled.
 
 ### Experimental retail artwork matching
 
-In a source build, choose **Cards → Import and export → Import artwork suggestions** and select a retail illustration ZIP. In **Settings → Camera and recognition**, select **English retail deck and personal references** and enable **Auto-identify by retail artwork (experimental)**. The switch is off by default and shared by all cameras. Allow the index to finish preparing before playing.
+Choose **Cards → Import and export → Import artwork suggestions** and select a retail illustration ZIP. In **Settings → Camera and recognition**, select **English retail deck and personal references** and enable **Auto-identify by retail artwork (experimental)**. The switch is off by default and shared by all cameras. Allow the index to finish preparing before playing.
 
 Full-card matches take priority. With a calibrated empty board, the camera checks artwork only in changed areas left unexplained by those matches. If the empty-board comparison is unreliable, the camera keeps the wider search. Without a retail artwork ZIP, the experiment uses the illustration areas of existing reference photos in the English profile. The extra pass checks the illustration on unmatched cards and counts a match after four agreeing scans in the last five. Identical or changed illustrations can cause mistakes. Check the score and correct the card on the Camera page if needed. Fiend and Bovine Defense Force still need full references. The separate video game artwork pack remains suggestion-only.
 
