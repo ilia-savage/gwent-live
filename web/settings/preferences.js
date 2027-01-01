@@ -1,5 +1,7 @@
 (function(root){
   'use strict';
+  const language=root.document?.documentElement?.lang||'en';
+  const useArtwork=!['en','ru'].includes(language);
   const defaults={
     'play-mode':'camera',
     'camera-device':root.GwentDesktop?.connectPhone?'phone':'current',
@@ -8,7 +10,7 @@
     'vision-fps':'15',
     'vision-align':true,
     'zones-auto':true,
-    'retail-art':false,
+    'retail-art':useArtwork,
     'vision-threshold':28,
     'tracking-sound':true,
     'sound-volume':65,
@@ -28,6 +30,11 @@
   const shared=new Set(['field-layout','recognition-resolution','vision-fps','vision-align','zones-auto','vision-threshold','tracking-sound','retail-art']);
   const pending=new Map();let syncing=false,writing=null,serial=0,lastProfile;
   const canSync=typeof root.fetch==='function'&&typeof root.setInterval==='function'&&root.document?.documentElement?.dataset?.phoneRole!=='players'&&!/(__Host-gwent_mode=players)/.test(root.document?.cookie||'');
+  // Only an intentional language selection should update an already configured table.
+  const languageKey='gwent-pending-recognition-language';
+  if(canSync)root.document?.querySelector?.('#ui-language')?.addEventListener('change',event=>{
+    try{root.sessionStorage.setItem(languageKey,event.target.value);}catch{}
+  },true);
   function notify(detail){if(root.dispatchEvent&&root.CustomEvent)root.dispatchEvent(new root.CustomEvent('gwent-preferences',{detail}));}
   function applyRemote(result){
     const changed=[];
@@ -50,7 +57,15 @@
   async function sync(){
     if(!canSync||syncing||writing)return;syncing=true;
     try{let result=await requestSettings();
-      if([...shared].some(key=>!Object.hasOwn(result.settings||{},key)))result=await requestSettings({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seed:true,settings:Object.fromEntries([...shared].map(key=>[key,key==='retail-art'?false:get(key)]))})});
+      let selected=false;
+      try{selected=root.sessionStorage.getItem(languageKey)===language;}catch{}
+      if(selected||[...shared].some(key=>!Object.hasOwn(result.settings||{},key))){
+        const settings=Object.fromEntries([...shared].map(key=>[key,key==='retail-art'?useArtwork:get(key)]));
+        const recognitionDefault=useArtwork?'international':language;
+        result=await requestSettings({method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({seed:true,settings,recognitionDefault,selected})});
+        if(selected)try{root.sessionStorage.removeItem(languageKey);}catch{}
+      }
       applyRemote(result);
     }catch{notify({changed:[],saved:false});}finally{syncing=false;void flush();}
   }
@@ -80,10 +95,10 @@
   }
   // Only physical editions belong in the shared reference setting.
   function suggestReferenceProfile(layoutProfile){
-    const language=root.document?.documentElement?.lang;
-    return referenceProfile(root.GwentCatalogView.deck(layoutProfile,language),true);
+    return referenceProfile(useArtwork?'en':root.GwentCatalogView.deck(layoutProfile,language),true);
   }
   async function referenceProfile(profile,seed=false){
+    await ready;
     if(profile==='all')return suggestReferenceProfile();
     const response=await fetch('/api/cards/reference-profile',profile===undefined?{cache:'no-store'}:{
       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({profile,seed})

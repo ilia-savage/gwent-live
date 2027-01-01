@@ -296,7 +296,7 @@ async function importPack(event){
     index(doc.index);
     const {added,cards}=doc.import;
     const summary=doc.import.retail
-      ?t("Loaded {added} retail illustrations for {cards} cards. Enable automatic identification in Settings.", {added, cards})
+      ?t("Loaded {added} retail illustrations for {cards} cards. Check artwork recognition in Settings.", {added, cards})
       :artwork
       ?t("Loaded {added} artwork images for {cards} cards. Suggestions are available on the Camera page.", {added, cards})
       :voice

@@ -635,9 +635,15 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/camera-settings':
                 if type(request.get('seed',False)) is not bool:raise ValueError('Invalid seed flag')
                 patch = request.get('settings')
-                result = REGISTRY.camera_settings(patch, request.get('seed', False))
-                if patch and patch.get('retail-art') and result['referenceProfile'] == 'en':
-                    INDEX.request()
+                with REGISTRY_MUTATION:
+                    before = REGISTRY.camera_settings()
+                    result = REGISTRY.camera_settings(patch, request.get('seed', False),
+                        recognition_default=request.get('recognitionDefault'), selected=request.get('selected', False))
+                    if before['referenceProfile'] != result['referenceProfile']:
+                        INDEX.profile_changed()
+                    elif (result['referenceProfile'] == 'en' and result['settings'].get('retail-art')
+                          and not before['settings'].get('retail-art')):
+                        INDEX.request()
                 self.json_response(result);return
             if route == '/api/cards/reference-profile':
                 with REGISTRY_MUTATION:

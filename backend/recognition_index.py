@@ -26,7 +26,7 @@ class RecognitionIndex:
     def health(self):
         with self._lock:
             matcher = self._matcher
-            return {'ok': True, 'references': len(matcher.refs),
+            return {'ok': True, 'references': len(matcher.refs), 'indexState': self._status['state'],
                     'retailIllustrations': matcher.illustrations.count,
                     'retailArtReady': matcher.illustrations.matcher is not None,
                     'matcher': 'cuda' if matcher.gpu is not None else 'cpu',

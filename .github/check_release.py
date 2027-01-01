@@ -47,7 +47,7 @@ def check_source():
             "Expected a release or prerelease version")
     require(VERSION == lock["version"] == lock["packages"][""]["version"],
             "Desktop package versions disagree")
-    if os.getenv("GITHUB_EVENT_NAME") == "push":
+    if os.getenv("GITHUB_EVENT_NAME") == "push" and not os.environ["GITHUB_REF"].startswith("refs/heads/"):
         require(os.environ["GITHUB_REF"] == f"refs/tags/v{VERSION}", "Tag must match desktop version")
 
     tracked = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])

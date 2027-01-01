@@ -68,6 +68,12 @@ You'll need a camera with a steady view of the whole board and **your own refere
 
 The board layout is shared across devices. Calibrate on the device running the camera and repeat calibration if you move it.
 
+### Correct a single card
+
+On **Camera**, select the misidentified card in its row. The percentage shows its position from the left. Choose the correct name and press **Confirm this card**. Only that card is pinned. Other cards in the row continue to update. Select the corrected card and choose **Resume automatic recognition** to release it.
+
+For a card the camera missed entirely, choose **Add an unidentified card** and set its name and quantity. Until the camera locates it, remove it manually with **Remove card** or clear the row. Corrections are tracked on the camera during the round.
+
 ## Run from source
 
 Install Python 3.12 and Node.js 22.23.4 with npm. The browser app uses a Python server and a Node.js rules engine. You can skip `npm install` for the browser app.
@@ -96,6 +102,21 @@ python3.12 -m venv .venv
 Open [Gwent Live](http://127.0.0.1:4176/). The default server listens on loopback. Its match, catalog edits and imported media live under `.tools/`. Set `GWENT_STATE_DB` to an absolute database path to use a separate profile.
 
 The base card catalog and manual scoring work immediately. For camera recognition, add reference photos or import your own reference ZIP in **Cards**. Voice packs are optional. Built-in cues work without local audio files. Use the in-app importer to transfer media from another installation. Keep personal media and saved data outside Git.
+
+## Run regression tests
+
+[GitHub Actions](https://github.com/ilia-savage/gwent-live/actions/workflows/regression.yml) runs the suite on Windows and Linux for branch pushes and pull requests. Both platforms must pass before the Windows release workflow builds an installer.
+
+Activate the Python 3.12 environment above and use Node.js 22.23.4. From the repository root in a clean checkout, run the following commands. The npm command replaces the desktop dependencies with runtime packages only. Run `npm ci` in `desktop/` afterwards for desktop development.
+
+```sh
+npm ci --prefix desktop --omit=dev --ignore-scripts --no-audit --no-fund
+node .github/check_catalog.cjs
+node --test "tests/*.test.js" "tests/*.test.cjs"
+python -X utf8 -m unittest discover -s tests -v
+```
+
+The tests use temporary profiles and generated images. Optional local sound files and CUDA hardware have separate checks that skip when unavailable. A live phone and physical cards are still useful for checking glare, focus and motion.
 
 ## Build the Windows x64 installer
 
@@ -144,11 +165,11 @@ The default image uses CPU matching. For a compatible NVIDIA Linux host, build w
 
 English is the default interface and the fallback for missing translations. The interface language, recognition profile, and voice language are independent.
 
-Polish uses English retail photos and personal references by default. A selected deck stays shared across cameras when you change languages. For a Polish box, choose the retail board and install English reference photos. With an artwork pack installed, the camera can also suggest unidentified cards. Check the printed details before confirming a suggestion and saving a personal reference. Automatic voice playback uses English for Polish. No Polish scans or voices are bundled.
+Polish defaults to English retail photos with artwork fallback. Manual choices of deck and artwork recognition are shared across cameras and take priority over language defaults. For a Polish box, choose the retail board and install English reference photos. With an artwork pack installed, the camera can also suggest unidentified cards. Check the printed details before confirming a suggestion and saving a personal reference. Automatic voice playback uses English for Polish. No Polish scans or voices are bundled.
 
 ### Experimental retail artwork matching
 
-Choose **Cards → Import and export → Import artwork suggestions** and select a retail illustration ZIP. In **Settings → Camera and recognition**, select **English retail deck and personal references** and enable **Auto-identify by retail artwork (experimental)**. The switch is off by default and shared by all cameras. Allow the index to finish preparing before playing.
+In **Settings → Camera and recognition**, select **English retail deck and personal references**. The checkbox **Use retail artwork for unidentified cards (experimental)** controls the second pass. This fallback starts off for English and Russian and on for other interface languages. To add a dedicated illustration pack, choose **Cards → Import and export → Import artwork suggestions** and select a retail illustration ZIP. Allow the index to finish preparing before playing.
 
 Full-card matches take priority. With a calibrated empty board, the camera checks artwork only in changed areas left unexplained by those matches. If the empty-board comparison is unreliable, the camera keeps the wider search. Without a retail artwork ZIP, the experiment uses the illustration areas of existing reference photos in the English profile. The extra pass checks the illustration on unmatched cards and counts a match after four agreeing scans in the last five. Identical or changed illustrations can cause mistakes. Check the score and correct the card on the Camera page if needed. Fiend and Bovine Defense Force still need full references. The separate video game artwork pack remains suggestion-only.
 

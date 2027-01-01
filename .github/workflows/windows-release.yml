@@ -9,7 +9,10 @@ permissions:
   contents: read
 
 jobs:
+  regression:
+    uses: ./.github/workflows/regression.yml
   build:
+    needs: regression
     runs-on: windows-2025
     timeout-minutes: 40
     outputs:

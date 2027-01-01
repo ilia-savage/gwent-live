@@ -117,7 +117,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "villentretenmerth-neutral": {
     "name": "Villentretenmerth",
-    "description": "Jeśli rząd walki wręcz przeciwnika ma co najmniej 10 siły, zniszcz w nim najsilniejsze jednostki podatne na ten efekt."
+    "description": "Jeśli łączna siła jednostek przeciwnika w rzędzie bliskiego starcia wynosi co najmniej 10, odrzuć najsilniejsze z nich, pomijając bohaterów."
   },
   "bovine-defense-force-neutral": {
     "name": "Bydlęce Siły Zbrojne",
@@ -300,7 +300,7 @@ globalThis.GwentTranslations.pl.cards = {
     "description": "Mardroeme zmienia tę jednostkę w niedźwiedzia."
   },
   "clan-drummond-shieldmaiden-skellige": {
-    "name": "Tarczowniczka klanu Drummond",
+    "name": "Tarczowniczka z klanu Drummond",
     "description": "Siła pasujących jednostek w tym samym rzędzie jest mnożona przez ich liczbę."
   },
   "donar-an-hindar-skellige": {
@@ -308,7 +308,7 @@ globalThis.GwentTranslations.pl.cards = {
     "description": ""
   },
   "clan-tordarroch-armorsmith-skellige": {
-    "name": "Płatnerz klanu Tordarroch",
+    "name": "Płatnerz z klanu Tordarroch",
     "description": ""
   },
   "svanrige-skellige": {
@@ -316,7 +316,7 @@ globalThis.GwentTranslations.pl.cards = {
     "description": ""
   },
   "clan-heymaey-skald-skellige": {
-    "name": "Skald klanu Heymaey",
+    "name": "Skald z klanu Heymaey",
     "description": ""
   },
   "udalryk-skellige": {
@@ -324,7 +324,7 @@ globalThis.GwentTranslations.pl.cards = {
     "description": ""
   },
   "clan-an-craite-warrior-skellige": {
-    "name": "Wojownik klanu an Craite",
+    "name": "Wojownik z klanu an Craite",
     "description": "Siła pasujących jednostek w tym samym rzędzie jest mnożona przez ich liczbę."
   },
   "madman-lugos-skellige": {
@@ -341,7 +341,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "cow-neutral": {
     "name": "Krowa",
-    "description": "Po odrzuceniu Krowy przyzwij Bydlęce Siły Zbrojne, jednostkę walki wręcz o sile 8."
+    "description": "Po odrzuceniu Krowy przyzwij Bydlęce Siły Zbrojne, jednostkę bliskiego starcia o sile 8."
   },
   "gaunter-odimm-darkness-neutral": {
     "name": "Gaunter O’Dim: Ciemność",
@@ -469,7 +469,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "toad-monsters": {
     "name": "Ropuch",
-    "description": "Po osiągnięciu progu 10 siły zniszcz najsilniejsze podatne jednostki dystansowe przeciwnika."
+    "description": "Jeśli łączna siła jednostek przeciwnika w rzędzie dalekiego zasięgu wynosi co najmniej 10, odrzuć najsilniejsze z nich, pomijając bohaterów."
   },
   "young-berserker-skellige": {
     "name": "Młody berserker",
@@ -480,12 +480,12 @@ globalThis.GwentTranslations.pl.cards = {
     "description": "Zagraj z talii pasujące jednostki z Braterstwem."
   },
   "clan-brokvar-archer-skellige": {
-    "name": "Łucznik klanu Brokvar",
+    "name": "Łucznik z klanu Brokvar",
     "description": ""
   },
   "clan-dimun-pirate-skellige": {
-    "name": "Pirat klanu Dimun",
-    "description": "Zniszcz najsilniejsze podatne jednostki na polu bitwy. Po użyciu odrzuć Pożogę."
+    "name": "Pirat z klanu Dimun",
+    "description": "Odrzuć najsilniejsze jednostki na całym polu bitwy, pomijając bohaterów. Następnie odrzuć Pożogę."
   },
   "transformed-young-vildkaarl-skellige": {
     "name": "Przemieniony młody Vildkaarl",
@@ -545,7 +545,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "schirru-scoiatael": {
     "name": "Schirrú",
-    "description": "Po osiągnięciu progu 10 siły zniszcz najsilniejsze podatne jednostki oblężnicze przeciwnika."
+    "description": "Jeśli łączna siła jednostek przeciwnika w rzędzie oblężenia wynosi co najmniej 10, odrzuć najsilniejsze z nich, pomijając bohaterów."
   },
   "ice-giant-monsters": {
     "name": "Lodowy gigant",
@@ -581,35 +581,35 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "ciaran-aep-easnillien-scoiatael": {
     "name": "Ciaran aep Easnillien",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "vrihedd-brigade-veteran-scoiatael": {
     "name": "Weteran Brygady Vrihedd",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "barclay-els-scoiatael": {
     "name": "Barclay Els",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "dol-blathanna-scout-scoiatael": {
     "name": "Zwiadowca z Dol Blathanna",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "filavandrel-aen-fidhail-scoiatael": {
     "name": "Filavandrel aen Fidháil",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "yaevinn-scoiatael": {
     "name": "Yaevinn",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "harpy-monsters": {
     "name": "Harpia",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "celaeno-harpy-monsters": {
     "name": "Harpia Celaeno",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "olaf-skellige": {
     "name": "Olaf",
@@ -617,19 +617,19 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "torrential-rain-special": {
     "name": "Ulewny deszcz",
-    "description": "Przed innymi modyfikatorami ustaw siłę zwykłych jednostek oblężniczych obu stron na 1."
+    "description": "Po obu stronach planszy ustaw siłę zwykłych jednostek w rzędach oblężenia na 1. Następnie zastosuj pozostałe modyfikatory."
   },
   "impenetrable-fog-special": {
     "name": "Gęsta mgła",
-    "description": "Przed innymi modyfikatorami ustaw siłę zwykłych jednostek dystansowych obu stron na 1."
+    "description": "Po obu stronach planszy ustaw siłę zwykłych jednostek w rzędach dalekiego zasięgu na 1. Następnie zastosuj pozostałe modyfikatory."
   },
   "biting-frost-special": {
     "name": "Trzaskający mróz",
-    "description": "Przed innymi modyfikatorami ustaw siłę zwykłych jednostek walki wręcz obu stron na 1."
+    "description": "Po obu stronach planszy ustaw siłę zwykłych jednostek w rzędach bliskiego starcia na 1. Następnie zastosuj pozostałe modyfikatory."
   },
   "skellige-storm-skellige": {
     "name": "Sztorm na Skellige",
-    "description": "Przed innymi modyfikatorami ustaw siłę zwykłych jednostek dystansowych i oblężniczych obu stron na 1."
+    "description": "Po obu stronach planszy ustaw siłę zwykłych jednostek w rzędach dalekiego zasięgu i oblężenia na 1. Następnie zastosuj pozostałe modyfikatory."
   },
   "clear-weather-special": {
     "name": "Czyste niebo",
@@ -637,7 +637,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "scorch-neutral": {
     "name": "Pożoga",
-    "description": "Zniszcz najsilniejsze podatne jednostki na polu bitwy. Po użyciu odrzuć Pożogę."
+    "description": "Odrzuć najsilniejsze jednostki na całym polu bitwy, pomijając bohaterów. Następnie odrzuć Pożogę."
   },
   "commanders-horn-neutral": {
     "name": "Róg dowódcy",
@@ -653,7 +653,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "emhyr-var-emreis-invader-of-the-north-nilfgaard": {
     "name": "Emhyr var Emreis: Najeźdźca Północy",
-    "description": "Wskrzeszenie u obu graczy wybiera jednostkę losowo."
+    "description": "Gdy którykolwiek z graczy wskrzesza jednostkę, wybiera ją losowo."
   },
   "emhyr-var-emreis-his-imperial-majesty-nilfgaard": {
     "name": "Emhyr var Emreis: Jego Cesarska Mość",
@@ -677,15 +677,15 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "foltest-son-of-medell-northern-realms": {
     "name": "Foltest: Syn Medell",
-    "description": "Jeśli rząd dystansowy przeciwnika ma co najmniej 10 siły, zniszcz w nim najsilniejsze podatne jednostki."
+    "description": "Jeśli łączna siła jednostek przeciwnika w rzędzie dalekiego zasięgu wynosi co najmniej 10, odrzuć najsilniejsze z nich, pomijając bohaterów."
   },
   "foltest-the-steel-forged-northern-realms": {
     "name": "Foltest: Z Żelaza",
-    "description": "Jeśli rząd oblężniczy przeciwnika ma co najmniej 10 siły, zniszcz w nim najsilniejsze podatne jednostki."
+    "description": "Jeśli łączna siła jednostek przeciwnika w rzędzie oblężenia wynosi co najmniej 10, odrzuć najsilniejsze z nich, pomijając bohaterów."
   },
   "foltest-the-siegemaster-northern-realms": {
     "name": "Foltest: Mistrz oblężeń",
-    "description": "Zastosuj efekt rogu w swoim rzędzie oblężniczym, jeśli jeszcze tam nie działa."
+    "description": "Zastosuj efekt rogu w swoim rzędzie oblężenia, jeśli jeszcze tam nie działa."
   },
   "foltest-king-of-temeria-northern-realms": {
     "name": "Foltest: Król Temerii",
@@ -697,11 +697,11 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "francesca-findabair-the-beautiful-scoiatael": {
     "name": "Francesca Findabair: Piękna",
-    "description": "Zastosuj efekt rogu w swoim rzędzie dystansowym, jeśli jeszcze tam nie działa."
+    "description": "Zastosuj efekt rogu w swoim rzędzie dalekiego zasięgu, jeśli jeszcze tam nie działa."
   },
   "francesca-findabair-queen-of-dol-blathanna-scoiatael": {
     "name": "Francesca Findabair: Królowa Dol Blathanna",
-    "description": "Jeśli rząd walki wręcz przeciwnika ma co najmniej 10 siły, zniszcz w nim najsilniejsze podatne jednostki."
+    "description": "Jeśli łączna siła jednostek przeciwnika w rzędzie bliskiego starcia wynosi co najmniej 10, odrzuć najsilniejsze z nich, pomijając bohaterów."
   },
   "francesca-findabair-hope-of-the-aen-seidhe-scoiatael": {
     "name": "Francesca Findabair: Nadzieja Aen Seidhe",
@@ -717,7 +717,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "eredin-commander-of-the-red-riders-monsters": {
     "name": "Eredin: Dowódca Czerwonych Jeźdźców",
-    "description": "Zastosuj efekt rogu w swoim rzędzie walki wręcz, jeśli jeszcze tam nie działa."
+    "description": "Zastosuj efekt rogu w swoim rzędzie bliskiego starcia, jeśli jeszcze tam nie działa."
   },
   "eredin-king-of-the-wild-hunt-monsters": {
     "name": "Eredin: Król Dzikiego Gonu",
@@ -729,7 +729,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "eredin-the-treacherous-monsters": {
     "name": "Eredin: Zdradziecki",
-    "description": "Pasywna. Podwaja siłę szpiegów obu graczy."
+    "description": "Zdolność pasywna. Podwaja siłę szpiegów obu graczy."
   },
   "king-bran-skellige": {
     "name": "Król Bran",
@@ -761,11 +761,11 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "retail-2025-yaevinn": {
     "name": "Yaevinn (wersja planszowa)",
-    "description": "Zagraj w rzędzie walki wręcz lub dystansowej. Jednostka pozostaje w wybranym rzędzie."
+    "description": "Zagraj w rzędzie bliskiego starcia lub dalekiego zasięgu. Jednostka pozostaje w wybranym rzędzie."
   },
   "retail-2025-toad": {
     "name": "Ropuch (wersja planszowa)",
-    "description": "Po osiągnięciu progu 10 siły zniszcz najsilniejsze podatne jednostki dystansowe przeciwnika."
+    "description": "Jeśli łączna siła jednostek przeciwnika w rzędzie dalekiego zasięgu wynosi co najmniej 10, odrzuć najsilniejsze z nich, pomijając bohaterów."
   },
   "retail-2025-arnjolf": {
     "name": "Arnjolf: Ojcobójca",
@@ -777,31 +777,31 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "retail-2025-harald": {
     "name": "Harald an Craite: Chromy",
-    "description": "Znajdź w talii Mardroeme i od razu je zagraj."
+    "description": "Znajdź w talii kartę Mardroeme i od razu ją zagraj."
   },
   "retail-2025-emhyr-relentless": {
     "name": "Emhyr var Emreis: Bezlitosny (wersja planszowa)",
-    "description": "Weź ze stosu kart odrzuconych przeciwnika kartę inną niż bohater."
+    "description": "Weź ze stosu kart odrzuconych przeciwnika kartę, która nie jest kartą bohatera."
   },
   "retail-2025-emhyr-invader": {
     "name": "Emhyr var Emreis: Najeźdźca Północy (wersja planszowa)",
-    "description": "Pasywna. Gdy którykolwiek gracz wskrzesza jednostkę, wylosuj ją spośród dostępnych."
+    "description": "Zdolność pasywna. Gdy którykolwiek gracz wskrzesza jednostkę, wylosuj ją spośród dostępnych."
   },
   "retail-2025-emhyr-white-flame": {
     "name": "Emhyr var Emreis: Biały Płomień (wersja planszowa)",
-    "description": "Pasywna. Anuluje zdolność dowódcy przeciwnika."
+    "description": "Zdolność pasywna. Anuluje zdolność dowódcy przeciwnika."
   },
   "retail-2025-eredin-treacherous": {
     "name": "Eredin Bréacc Glas: Zdradziecki (wersja planszowa)",
-    "description": "Pasywna. Podwaja siłę szpiegów obu graczy."
+    "description": "Zdolność pasywna. Podwaja siłę szpiegów obu graczy."
   },
   "retail-2025-cow": {
     "name": "Krowa (wersja planszowa)",
-    "description": "Po odrzuceniu Krowy przyzwij Bydlęce Siły Zbrojne, jednostkę walki wręcz o sile 8."
+    "description": "Po odrzuceniu Krowy przyzwij Bydlęce Siły Zbrojne, jednostkę bliskiego starcia o sile 8."
   },
   "retail-2025-king-bran": {
     "name": "Król Bran: Zjednoczyciel (wersja planszowa)",
-    "description": "Pasywna. Twoje zwykłe jednostki pod wpływem pogody zachowują połowę siły po zaokrągleniu w dół."
+    "description": "Zdolność pasywna. Twoje zwykłe jednostki pod wpływem pogody zachowują połowę siły po zaokrągleniu w dół."
   },
   "retail-2025-francesca-daisy": {
     "name": "Francesca Findabair: Stokrotka z Dolin (wersja planszowa)",
@@ -809,7 +809,7 @@ globalThis.GwentTranslations.pl.cards = {
   },
   "retail-2025-kambi": {
     "name": "Kambi (wersja planszowa)",
-    "description": "Po odrzuceniu Kambi z pola bitwy przyzwij Hemdalla z talii pobocznej do rzędu walki wręcz."
+    "description": "Po odrzuceniu Kambi z pola bitwy przyzwij Hemdalla z talii pobocznej do rzędu bliskiego starcia."
   },
   "geralt": {
     "name": "Geralt z Rivii"

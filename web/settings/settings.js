@@ -62,7 +62,11 @@
       const health=await response.json();
       if(request!==statusRequest)return;
       retailStatus.hidden=false;
-      const preparing=health.referenceProfile!=='en'||(health.retailIllustrations&&!health.retailArtReady);
+      if(health.indexState==='error'){
+        retailStatus.textContent=t("Index rebuild failed. Retry on the Cards page.");
+        return;
+      }
+      const preparing=health.indexState==='building'||health.referenceProfile!=='en'||(health.retailIllustrations&&!health.retailArtReady);
       if(preparing)refreshStatus=setTimeout(updateRetailArt,2000);
       retailStatus.textContent=preparing
         ?t("The recognition index is updating. You can set up your camera now.")

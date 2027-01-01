@@ -260,7 +260,16 @@ class RegistryStore:
                     sources[path] = profile
             return sources
 
-    def camera_settings(self, patch=None, seed=False):
+    def _camera_values(self):
+        row = self.db.execute('SELECT settings FROM camera_settings WHERE id=1').fetchone()
+        return json.loads(row[0]) if row else {}
+
+    def _save_camera_values(self, settings):
+        self.db.execute('INSERT OR REPLACE INTO camera_settings VALUES (1,?)', (json.dumps(settings),))
+
+    def camera_settings(self, patch=None, seed=False, *, recognition_default=None, selected=False):
+        if type(selected) is not bool or recognition_default not in (None, 'en', 'ru', 'international'):
+            raise ValueError('Invalid recognition default')
         choices = {'field-layout': {'retail-2025','classic','manual','manual-retail','manual-paired','nlg-wood','nlg-geralt','nlg-ciri','nlg-northern-realms','nlg-nilfgaard','nlg-monsters','nlg-scoiatael','nlg-skellige','nlg-paired'},
                    'recognition-resolution': {'960','720'}, 'vision-fps': {'10','15','30'}}
         booleans = {'vision-align','zones-auto','tracking-sound','retail-art'}
@@ -275,17 +284,42 @@ class RegistryStore:
                     if type(value) not in (int,float) or not 15<=value<=65: raise ValueError('Invalid camera threshold')
                 else: raise ValueError('Unknown camera setting: '+key)
         with self.lock, self.db:
-            row=self.db.execute('SELECT settings FROM camera_settings WHERE id=1').fetchone()
-            settings=json.loads(row[0]) if row else {}
+            settings = self._camera_values()
             if patch is not None:
+                first = 'retail-art' not in settings
+                # Earlier releases seeded off and stored no marker for manual changes.
+                auto_art = settings.get('_autoArtwork', not settings.get('retail-art'))
                 settings.update({key:value for key,value in patch.items() if not seed or key not in settings})
-                self.db.execute('INSERT OR REPLACE INTO camera_settings VALUES (1,?)',(json.dumps(settings),))
-            return {'settings':settings, 'referenceProfile':self.reference_profile()}
+                if not seed and 'retail-art' in patch:
+                    settings['_autoArtwork'] = False
+                if seed and recognition_default and (first or selected):
+                    international = recognition_default == 'international'
+                    profile = self.reference_profile()
+                    # Existing fixed profiles and manual switches belong to the whole table.
+                    automatic = profile == 'all' or settings.get('_autoProfile')
+                    if automatic and (international or (selected and profile != 'all')):
+                        profile = self._suggested_profile('ru' if recognition_default == 'ru' else 'en')
+                        self.db.execute('INSERT OR REPLACE INTO reference_settings VALUES (1,?)', (profile,))
+                        settings['_autoProfile'] = True
+                    if auto_art:
+                        settings['retail-art'] = international and profile == 'en'
+                        settings['_autoArtwork'] = True
+                self._save_camera_values(settings)
+            return {'settings':{k:v for k,v in settings.items() if not k.startswith('_')},
+                    'referenceProfile':self.reference_profile()}
 
     def reference_profile(self):
         with self.lock:
             row = self.db.execute('SELECT profile FROM reference_settings WHERE id=1').fetchone()
             return row[0] if row else 'all'
+
+    def _suggested_profile(self, profile):
+        if profile == 'ru':
+            sources = self.reference_profiles()
+            installed = {sources.get(entry['image']) for entry in self.reference_entries()}
+            if 'ru' not in installed and 'en' in installed:
+                return 'en'
+        return profile
 
     def set_reference_profile(self, profile, *, seed=False):
         if not isinstance(profile, str) or profile not in REFERENCE_PROFILES:
@@ -295,11 +329,10 @@ class RegistryStore:
             if seed:
                 if self.reference_profile() != 'all':
                     return
-                if profile == 'ru':
-                    sources = self.reference_profiles()
-                    installed = {sources.get(entry['image']) for entry in self.reference_entries()}
-                    if 'ru' not in installed and 'en' in installed:
-                        profile = 'en'
+                profile = self._suggested_profile(profile)
+            settings = self._camera_values()
+            settings['_autoProfile'] = seed
+            self._save_camera_values(settings)
             self.db.execute('INSERT OR REPLACE INTO reference_settings VALUES (1,?)', (profile,))
 
     def reference_entries(self, profile='all'):
